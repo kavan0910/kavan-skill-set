@@ -31,12 +31,22 @@ If lavish-axi output shows a follow-up command starting with `lavish-axi`, run i
 The user has permanently chosen the **memorable.sh** look for every Lavish artifact. This is an explicit user design direction, i.e. priority 1 in `npx -y lavish-axi design`, so it **replaces** the default Tailwind + DaisyUI `luxury` fallback every time. Do not use DaisyUI/`data-theme` unless the user asks for it in that request.
 
 - Inline the contents of `memorable-theme.css` (in this skill's directory) into a `<style>` block in the artifact `<head>`. Keep the artifact a single portable HTML file.
-- Default mode is LIGHT (permanent user choice); do not generate dark artifacts unless asked in that request.
+- Default mode is LIGHT (permanent user choice). Dark mode is available via the toggle (`<html data-theme="dark">`); every artifact includes the toggle (see "Theme toggle" below) but ships light.
+- Never hardcode colors in components or SVG (`#fff`, `#fafafa`, ...). Use the CSS variables so dark mode works. In SVG use classes or `style="fill:var(--surface)"`; `var()` does not work in presentation attributes like `fill="..."`.
 - Look: warm off-white canvas (`#fafaf9`), `#18181b` text, zinc greys, hairline black borders (10% alpha), 4px/10px radii, Geist body, Geist Mono for labels/code, Instrument Serif for the `h1` and italic emphasis, amber `#d97706` accent for recommendations, emerald `#059669` for positive status.
 - Use its classes: `.card`, `.label` (small uppercase mono tag like `01` or `ROUND 2`), `.rec` (recommended answer), `.badge`, `.btn`, plus plain `table`, `pre`, `code`.
 - Also inline `memorable-fun.js` in a `<script>` at the end of `<body>` for the playful layer (scroll progress bar, cursor spotlight on cards, scroll reveals, confetti on buttons/choices, copy buttons on code). It is optional and degrades gracefully.
 - Extra v2 classes: `.hero` (header wrapper), `.lede`, `.grid` of `.card`s, `.stat` + `.num` (big numbers), `.callout` (`ok|warn|bad`), `.badge` (`ok|warn|bad|live`), `label.option` wrapping a radio/checkbox, `details/summary`, `kbd`, `mark`, `.btn.ghost`.
 - Still follow the CLI for the review-loop workflow, playbooks, and annotation mechanics; only the visual styling comes from this theme. Diagrams (inline SVG) should use the same palette: `#fafaf9` background, `#0000001a` strokes, `#18181b` text, amber for emphasis.
+
+## Theme toggle (include in every artifact)
+
+Put the script in `<head>` (avoids a flash) and the button right after `<body>`:
+
+```html
+<script>try{var t=localStorage.getItem('lavish-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<button class="theme-toggle" type="button" onclick="(function(){var r=document.documentElement,d=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=d;try{localStorage.setItem('lavish-theme',d)}catch(e){}})()">Light / Dark</button>
+```
 
 ## Request
 

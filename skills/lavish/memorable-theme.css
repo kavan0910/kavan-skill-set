@@ -28,7 +28,41 @@
   --font-serif: "Instrument Serif", Georgia, serif;
   --spring: cubic-bezier(.34, 1.56, .64, 1);
   --ease: cubic-bezier(.22, 1, .36, 1);
+  --ink-on-fg: #fff;     /* text on a --fg background (buttons) */
+  --card-grad-a: #ffffff; --card-grad-b: #fbfbfa;
+  --aurora-1: #fbbf2459; --aurora-2: #34d39940; --aurora-3: #60a5fa33;
+  --mark: #fbbf2477;
+  --spot: #f59e0b26;
+  --hover-wash: #00000008; --row-wash: #00000006;
+  --bad-soft: #e11d4814;
+  --glow: #d9770655; --glow-strong: #d97706aa;
   color-scheme: light;
+}
+/* Dark is opt-in via <html data-theme="dark"> (light stays the default). The toggle in SKILL.md sets it. */
+:root[data-theme="dark"] {
+  --bg: #000;
+  --fg: #ededed;
+  --muted: #9f9fa9;
+  --subtle: #8b8b94;
+  --surface: #09090b;
+  --surface-2: #18181b;
+  --line: #ffffff14;
+  --line-strong: #ffffff33;
+  --accent: #ffd236;
+  --accent-soft: #ffd23622;
+  --ok: #00d294;
+  --ok-soft: #00d29422;
+  --bad: #ff6b6b;
+  --info: #60a5fa;
+  --ink-on-fg: #000;
+  --card-grad-a: #0d0d10; --card-grad-b: #09090b;
+  --aurora-1: #ffd23626; --aurora-2: #00d29422; --aurora-3: #60a5fa22;
+  --mark: #ffd23655;
+  --spot: #ffd23622;
+  --hover-wash: #ffffff10; --row-wash: #ffffff08;
+  --bad-soft: #ff6b6b22;
+  --glow: #ffd23633; --glow-strong: #ffd23666;
+  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -46,9 +80,9 @@ body {
 body::before {
   content: ""; position: fixed; inset: -20% -10% auto -10%; height: 70vh; z-index: -2; pointer-events: none;
   background:
-    radial-gradient(40% 60% at 20% 20%, #fbbf2459, transparent 70%),
-    radial-gradient(35% 55% at 80% 10%, #34d39940, transparent 70%),
-    radial-gradient(40% 50% at 55% 40%, #60a5fa33, transparent 70%);
+    radial-gradient(40% 60% at 20% 20%, var(--aurora-1), transparent 70%),
+    radial-gradient(35% 55% at 80% 10%, var(--aurora-2), transparent 70%),
+    radial-gradient(40% 50% at 55% 40%, var(--aurora-3), transparent 70%);
   filter: blur(40px);
   animation: drift 18s ease-in-out infinite alternate;
 }
@@ -70,7 +104,7 @@ main, .page { max-width: 920px; margin: 0 auto; }
 h1, h2, h3 { font-weight: 500; letter-spacing: -0.025em; line-height: 1.2; margin: 0 0 .5em; }
 h1 {
   font: 400 clamp(40px, 7vw, 68px)/1.04 var(--font-serif); letter-spacing: -0.025em;
-  background: linear-gradient(100deg, #18181b 20%, var(--accent) 55%, var(--ok) 90%);
+  background: linear-gradient(100deg, var(--fg) 20%, var(--accent) 55%, var(--ok) 90%);
   background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: sheen 8s ease-in-out infinite alternate;
 }
@@ -82,7 +116,7 @@ p  { color: var(--muted); margin: 0 0 1em; }
 a  { color: var(--fg); text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: text-decoration-color .2s; }
 a:hover { text-decoration-color: var(--accent); }
 em, .serif { font-family: var(--font-serif); font-style: italic; color: var(--fg); }
-mark { background: linear-gradient(transparent 55%, #fbbf2477 0); color: inherit; padding: 0 .1em; }
+mark { background: linear-gradient(transparent 55%, var(--mark) 0); color: inherit; padding: 0 .1em; }
 
 /* small uppercase tracked labels, e.g. "01", "ROUND 2", "RECOMMENDED" */
 .label {
@@ -112,15 +146,15 @@ main > *:nth-child(n+6), .page > *:nth-child(n+6) { animation-delay: .3s; }
 .card {
   --mx: 50%; --my: 0%;
   position: relative; isolation: isolate; overflow: hidden;
-  background: linear-gradient(180deg, #ffffff, #fbfbfa);
+  background: linear-gradient(180deg, var(--card-grad-a), var(--card-grad-b));
   border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 26px; margin: 0 0 16px;
   transition: transform .35s var(--spring), border-color .25s, box-shadow .35s;
 }
 .card::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .3s;
-  background: radial-gradient(360px circle at var(--mx) var(--my), #f59e0b26, transparent 60%);
+  background: radial-gradient(360px circle at var(--mx) var(--my), var(--spot), transparent 60%);
 }
-.card:hover { border-color: var(--line-strong); transform: translateY(-3px); box-shadow: 0 18px 40px -18px #d9770655; }
+.card:hover { border-color: var(--line-strong); transform: translateY(-3px); box-shadow: 0 18px 40px -18px var(--glow); }
 .card:hover::before { opacity: 1; }
 .card .label { display: block; margin-bottom: 12px; }
 .card > :last-child { margin-bottom: 0; }
@@ -144,30 +178,30 @@ main > *:nth-child(n+6), .page > *:nth-child(n+6) { animation-delay: .3s; }
 .callout { border: 1px solid var(--line); border-left-width: 3px; border-radius: var(--radius-lg); padding: 14px 18px; margin: 0 0 16px; color: var(--fg); background: var(--surface); }
 .callout.ok   { border-left-color: var(--ok);   background: linear-gradient(90deg, var(--ok-soft), var(--surface) 60%); }
 .callout.warn { border-left-color: var(--accent); background: linear-gradient(90deg, var(--accent-soft), var(--surface) 60%); }
-.callout.bad  { border-left-color: var(--bad);  background: linear-gradient(90deg, #e11d4814, var(--surface) 60%); }
+.callout.bad  { border-left-color: var(--bad);  background: linear-gradient(90deg, var(--bad-soft), var(--surface) 60%); }
 
 .badge {
   display: inline-block; padding: 3px 8px; border: 1px solid var(--line-strong);
   border-radius: 999px; font: 500 11px/1.2 var(--font-mono);
   letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
 }
-.badge.ok { color: var(--ok); border-color: #05966955; background: var(--ok-soft); }
-.badge.warn { color: var(--accent); border-color: #d9770655; background: var(--accent-soft); }
-.badge.bad { color: var(--bad); border-color: #e11d4855; background: #e11d4814; }
+.badge.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 33%, transparent); background: var(--ok-soft); }
+.badge.warn { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 33%, transparent); background: var(--accent-soft); }
+.badge.bad { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 33%, transparent); background: var(--bad-soft); }
 .badge.live::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%;
   background: currentColor; animation: pulse 1.6s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .25; transform: scale(.7); } }
 
 .btn {
   position: relative; font: 500 12px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
-  color: #fff; background: var(--fg); border: 0; border-radius: 999px;
+  color: var(--ink-on-fg); background: var(--fg); border: 0; border-radius: 999px;
   padding: 12px 18px; cursor: pointer;
   transition: transform .25s var(--spring), box-shadow .25s, background .2s;
 }
-.btn:hover { transform: translateY(-2px) scale(1.03); background: var(--accent); box-shadow: 0 10px 28px -8px #d97706aa; }
+.btn:hover { transform: translateY(-2px) scale(1.03); background: var(--accent); box-shadow: 0 10px 28px -8px var(--glow-strong); }
 .btn:active { transform: scale(.95); }
 .btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line-strong); }
-.btn.ghost:hover { background: #00000008; box-shadow: none; border-color: var(--accent); }
+.btn.ghost:hover { background: var(--hover-wash); box-shadow: none; border-color: var(--accent); }
 .btn:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 kbd { font: 500 12px var(--font-mono); padding: 2px 7px; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 6px; background: var(--surface-2); }
@@ -221,7 +255,7 @@ th { text-align: left; font: 500 11px/1 var(--font-mono); letter-spacing: .1em;
      text-transform: uppercase; color: var(--subtle); }
 th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
 tbody tr { transition: background .2s; }
-tbody tr:hover { background: #00000006; }
+tbody tr:hover { background: var(--row-wash); }
 
 hr { border: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--line-strong), transparent); margin: 40px 0; }
 
@@ -238,3 +272,12 @@ hr { border: 0; height: 1px; background: linear-gradient(90deg, transparent, var
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* Theme toggle button: see SKILL.md "Theme toggle" for the markup. */
+.theme-toggle {
+  position: fixed; top: 14px; right: 16px; z-index: 50;
+  font: 500 11px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted); background: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: 999px; padding: 9px 12px; cursor: pointer;
+}
+.theme-toggle:hover { color: var(--fg); border-color: var(--accent); }

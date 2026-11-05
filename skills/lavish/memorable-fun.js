@@ -34,7 +34,7 @@
   targets.forEach((el) => io.observe(el));
 
   // confetti burst on .btn click (and on radio/checkbox picks, smaller)
-  const colors = ["#f59e0b", "#10b981", "#60a5fa", "#18181b"];
+  const colors = ["#f59e0b", "#10b981", "#60a5fa", "#a78bfa"];
   const burst = (x, y, n) => {
     if (reduce) return;
     for (let i = 0; i < n; i++) {

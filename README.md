@@ -14,6 +14,7 @@ light **Memorable** (memorable.sh) Lavish theme, so any machine gets the same be
 The Lavish template lives in `skills/lavish/`:
 
 - `memorable-theme.css`: v2 light theme (warm off-white, Geist / Geist Mono / Instrument Serif, amber + emerald accents)
+- Light is the default; a floating **Light / Dark** toggle (snippet in `SKILL.md`) switches to a dark palette via `<html data-theme="dark">` and remembers the choice
 - `memorable-fun.js`: optional playful layer (scroll progress, card spotlight, reveals, confetti, copy buttons)
 
 `SKILL.md` tells the agent to inline both files into each artifact so every page is a single portable HTML file.

@@ -21,15 +21,20 @@ The Lavish template lives in `skills/lavish/`:
 
 ## Install
 
-Requires Node (Lavish runs through `npx -y lavish-axi`; no global install needed).
+Requires Node 16.7 or newer (Lavish itself runs through `npx -y lavish-axi`; no global install needed).
 
 ```bash
-git clone https://github.com/kavan0910/claude-grill-lavish.git
-cd claude-grill-lavish
-./install.sh                    # global: ~/.claude/skills
-./install.sh --project ~/my-app # or per-project: ~/my-app/.claude/skills
-./install.sh --agents           # also copy to .agents/skills (Codex-style agents)
+# straight from GitHub, no publish needed
+npx github:kavan0910/claude-grill-lavish                 # global: ~/.claude/skills
+npx github:kavan0910/claude-grill-lavish --project       # this project: ./.claude/skills
+npx github:kavan0910/claude-grill-lavish --agents        # also .agents/skills (Codex-style agents)
+npx github:kavan0910/claude-grill-lavish --only lavish   # just one skill
 ```
+
+Once the package is published to npm, the same works as `npx claude-grill-lavish`.
+The repo also follows the `skills/<name>/SKILL.md` layout, so `npx skills add kavan0910/claude-grill-lavish` works too.
+
+Prefer a clone? `./install.sh` does the same as the npx command (`--project DIR`, `--agents`).
 
 Restart Claude Code, then use `/grill-me` or `/lavish`.
 

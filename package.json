@@ -1,0 +1,12 @@
+{
+  "name": "claude-grill-lavish",
+  "version": "1.0.0",
+  "description": "Install the grill-me, grilling and lavish skills (with the Memorable Lavish theme) for Claude Code with one npx command",
+  "bin": { "claude-grill-lavish": "bin/cli.js" },
+  "files": ["bin", "skills", "README.md"],
+  "engines": { "node": ">=16.7" },
+  "keywords": ["claude-code", "claude", "skills", "agent-skills", "grill-me", "lavish"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/kavan0910/claude-grill-lavish.git" },
+  "homepage": "https://github.com/kavan0910/claude-grill-lavish#readme"
+}

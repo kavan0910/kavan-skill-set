@@ -1,15 +1,24 @@
-# claude-grill-lavish
+# kavan-skill-set
 
-My `grill-me` + `grilling` + `lavish` skill setup for Claude Code, including the
-light **Memorable** (memorable.sh) Lavish theme, so any machine gets the same behaviour.
+My Claude Code skill set, including the light **Memorable** (memorable.sh) Lavish theme,
+so any machine gets the same behaviour.
 
 ## What's in here
 
-| Skill | What it does |
-|---|---|
-| `grill-me` | Slash-command entry point (`/grill-me`). Just calls `grilling`. |
-| `grilling` | Interviews you in rounds over a decision tree, each question with a recommended answer. Each round is delivered as a Lavish page. |
-| `lavish` | Renders plans/comparisons/reports as annotatable HTML via `lavish-axi`, always in the Memorable light theme. |
+| Skill | What it does | Source |
+|---|---|---|
+| `grill-me` | Slash-command entry point (`/grill-me`). Just calls `grilling`. | mine |
+| `grilling` | Interviews you in rounds over a decision tree, each question with a recommended answer. Each round is delivered as a Lavish page. | mine |
+| `lavish` | Renders plans/comparisons/reports as annotatable HTML via `lavish-axi`, always in the Memorable light theme. | mine |
+| `staff-architect` | Staff-level architecture review: maps the system, then reviews security, scalability, performance, reliability and cost. | mine |
+| `frontend-design` | Guidance for distinctive, non-templated visual design when building UI. | Anthropic (Apache-2.0, see its `LICENSE.txt`) |
+| `ui-ux-pro-max` | Searchable local UI/UX database: styles, palettes, font pairings, UX guidelines, charts, stack guides. Needs Python 3. | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT) |
+| `video-shotcraft` | Cinematic product videos from web pages with Remotion: shot cards, Ink Press template, beat sync, sound design. | [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) (Apache-2.0) |
+| `find-skills` | Helps discover and install more agent skills. | [vercel-labs/skills](https://github.com/vercel-labs/skills) |
+
+Third-party skills are vendored copies; check their upstream repos for updates.
+`video-shotcraft` ships without `node_modules`: after installing, run `npm install` in
+`~/.claude/skills/video-shotcraft/workbench` before rendering videos.
 
 The Lavish template lives in `skills/lavish/`:
 
@@ -25,14 +34,14 @@ Requires Node 16.7 or newer (Lavish itself runs through `npx -y lavish-axi`; no 
 
 ```bash
 # straight from GitHub, no publish needed
-npx github:kavan0910/claude-grill-lavish                 # global: ~/.claude/skills
-npx github:kavan0910/claude-grill-lavish --project       # this project: ./.claude/skills
-npx github:kavan0910/claude-grill-lavish --agents        # also .agents/skills (Codex-style agents)
-npx github:kavan0910/claude-grill-lavish --only lavish   # just one skill
+npx github:kavan0910/kavan-skill-set                 # global: ~/.claude/skills
+npx github:kavan0910/kavan-skill-set --project       # this project: ./.claude/skills
+npx github:kavan0910/kavan-skill-set --agents        # also .agents/skills (Codex-style agents)
+npx github:kavan0910/kavan-skill-set --only lavish   # just one skill
 ```
 
-Once the package is published to npm, the same works as `npx claude-grill-lavish`.
-The repo also follows the `skills/<name>/SKILL.md` layout, so `npx skills add kavan0910/claude-grill-lavish` works too.
+Once the package is published to npm, the same works as `npx kavan-skill-set`.
+The repo also follows the `skills/<name>/SKILL.md` layout, so `npx skills add kavan0910/kavan-skill-set` works too.
 
 Prefer a clone? `./install.sh` does the same as the npx command (`--project DIR`, `--agents`).
 

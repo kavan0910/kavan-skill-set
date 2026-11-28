@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 "use strict";
-// Installs the grill-me, grilling and lavish skills.
+// Installs every skill in skills/ (Kavan's skill set).
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
 const SKILLS = path.join(__dirname, "..", "skills");
-const HELP = `claude-grill-lavish: install the grill-me, grilling and lavish skills
+const HELP = `kavan-skill-set: install Kavan's Claude Code skill set
 
-Usage: npx claude-grill-lavish [options]
+Usage: npx kavan-skill-set [options]
 
   (default)        install globally to ~/.claude/skills
   --project [DIR]  install into DIR/.claude/skills (default DIR: current directory)

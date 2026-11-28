@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs the grill-me, grilling and lavish skills.
+# Installs every skill in skills/ (Kavan's skill set).
 # Usage: ./install.sh [--project DIR] [--agents]
 #   (default)       install globally to ~/.claude/skills
 #   --project DIR   install into DIR/.claude/skills instead

@@ -1,7 +1,7 @@
 {
   "name": "kavan-skill-set",
   "version": "1.0.0",
-  "description": "Kavan's Claude Code skill set (grilling, lavish, ui-ux-pro-max, video-shotcraft and more), installed with one npx command",
+  "description": "Kavan's Claude Code skill set (grilling, lavish, ui-master, ui-ux-pro-max, video-shotcraft and more), installed with one npx command",
   "bin": { "kavan-skill-set": "bin/cli.js" },
   "files": ["bin", "skills", "README.md"],
   "engines": { "node": ">=16.7" },

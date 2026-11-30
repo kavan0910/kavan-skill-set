@@ -19,7 +19,7 @@ Do only the steps the request needs. Read a reference file only when its row app
 | Request | Do | Load |
 |---|---|---|
 | Build a new app screen, dashboard or component | Direction → plan → build → verify | `direction.md`, then `passes.md` |
-| Build a landing page, hero, portfolio or marketing site (new or redesign) | Direction → pick a real reference → make it theirs → build → jury review | `landing.md`, then `techniques/INDEX.md` for any effect |
+| Build a landing page, hero, portfolio or marketing site (new or redesign) | Direction → pick a real reference → make it theirs → build → jury review | `landing.md` (+ `conversion.md` for a full page or its copy), then `techniques/INDEX.md` for any effect |
 | A prompt or spec for Lovable, Bolt, v0, Cursor, Manus or AI Studio | Landing steps 1–3, then the spec template | `builders.md` |
 | Redesign, unslop, "make it look less AI" | Audit → decide how much to change → direction → passes → verify | `direction.md` (tells), `passes.md` |
 | Review or critique a design | Critique format; name the UX law each problem breaks | `reviews.md`, `laws.md` |

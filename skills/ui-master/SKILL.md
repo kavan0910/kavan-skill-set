@@ -1,6 +1,6 @@
 ---
 name: ui-master
-description: One skill for all UI and UX work. Use it to design or build a page, app screen, dashboard or component, or redesign one. Also for "unslop" requests, or UI that looks AI-made or templated. Covers reviews and critiques, accessibility audits (WCAG), motion, animation, gestures and springs (Apple-style fluid interfaces), typography, color, spacing, layout, icons, UX copy, design systems and tokens, and developer handoff specs. Also signature hero effects in three.js or matter.js: particle scatter, blueprint/liquid reveal, gravity page, exploded view, jelly scroll, page road, flavor spin, photo tunnel, spiral gallery, letter portal. Use it whenever a task changes how something looks, moves, reads or is interacted with.
+description: One skill for all UI and UX work. Use it to design or build a page, app screen, dashboard or component, or redesign one. Also for "unslop" requests, or UI that looks AI-made or templated. Covers reviews and critiques, accessibility audits (WCAG), motion, animation, gestures and springs (Apple-style fluid interfaces), typography, color, spacing, layout, icons, UX copy, design systems and tokens, and developer handoff specs. Also signature hero effects in three.js or matter.js: particle scatter, blueprint/liquid reveal, gravity page, exploded view, jelly scroll, page road, flavor spin, photo tunnel, spiral gallery, letter portal. Also textured backgrounds that make designs less flat (felt, fluted glass, thermal or grainy gradients, water, graphite, blueprint grids, halftone, dither, paper, contour lines, sky, mosaics, stipple, dot grids, iridescence, paintings, ASCII). Use it whenever a task changes how something looks, moves, reads or is interacted with.
 ---
 
 # UI Master
@@ -24,6 +24,7 @@ Do only the steps the request needs. Read a reference file only when its row app
 | Accessibility audit | WCAG pass and audit format | `a11y.md`, `reviews.md` |
 | Motion, animation, gestures, sheets, drag, springs | Motion rules | `motion.md` |
 | A signature hero effect, a "wow" moment, or one of: particle scatter, blueprint reveal, gravity page, exploded view, jelly scroll, page road, flavor spin, photo tunnel, spiral gallery, letter portal | Choose the effect from the product, then build it with a still fallback | `signature-effects.md`, then `motion.md` |
+| A textured background, or a design that feels "flat": felt, fluted glass, thermal gradients, water ripples, speckled graphite, single-hue landscapes, blueprint grids, halftone, grainy gradients, grass, dithered images, paper, contour lines, cloud sky, pixel mosaics, lens distortion, stippled gradients, square-dot grids, blurred photos, iridescent shapes, impressionist paintings, ASCII | Choose the background from the product's world, then build it with plain cards on top | `backgrounds.md` |
 | UX copy: buttons, errors, empty states | Copy rules (the Copy pass) | `passes.md` §4 |
 | Design system: audit, document, extend; handoff spec | Templates | `reviews.md` |
 | Arabic, Hebrew, Persian or Urdu UI | RTL rules (they win over the passes) | `rtl.md` |
@@ -45,6 +46,7 @@ These settle conflicts between the source skills, so don't re-debate them:
 - **App surfaces stay near-neutral.** The world shows through the accent, the charts and the moments. Landing pages may tint their surfaces.
 - **Structure is information.** Numbering only for real sequences. Mono only for figures and meta. No ALL-CAPS tracked eyebrows, no "A · B · C" meta strings, no "→" on every link. Use one of these only when it encodes something true for this product.
 - **Signature effects are the one moment.** For a landing page, pick the effect from `signature-effects.md` whose mechanism acts out what the product does, and use at most one per page. The user can name one; otherwise choose it yourself and say why. Server-rendered HTML shows a still, and slow phones keep it.
+- **Textured backgrounds show the world.** Pick the one from `backgrounds.md` that is the product's own material, building it from real data where you can. Use one per page or section, on landing, hero, onboarding and empty states, never behind dense app work. Text sits on solid cards or is measured against the busiest point.
 - **Motion answers people.** At most one orchestrated moment on load. No loops on things that aren't live. Ambient motion only when it carries real state.
 - **Springs: no overshoot by default** (critically damped). Allow a little bounce only after a gesture that carried momentum, such as a flick or a throw.
 - **Interruptible beats scripted** for anything a person can touch. Animate from the current on-screen value.

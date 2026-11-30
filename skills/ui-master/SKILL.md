@@ -1,6 +1,6 @@
 ---
 name: ui-master
-description: One skill for all UI and UX work. Use it to design or build a page, app screen, dashboard or component, or redesign one. Also for "unslop" requests, or UI that looks AI-made or templated. Covers reviews and critiques, accessibility audits (WCAG), motion, animation, gestures and springs (Apple-style fluid interfaces), typography, color, spacing, layout, icons, UX copy, design systems and tokens, and developer handoff specs. Also signature hero effects in three.js or matter.js: particle scatter, blueprint/liquid reveal, gravity page, exploded view, jelly scroll, page road, flavor spin, photo tunnel, spiral gallery, letter portal. Also textured backgrounds that make designs less flat (felt, fluted glass, thermal or grainy gradients, water, graphite, blueprint grids, halftone, dither, paper, contour lines, sky, mosaics, stipple, dot grids, iridescence, paintings, ASCII). Use it whenever a task changes how something looks, moves, reads or is interacted with.
+description: One skill for all UI and UX work. Use it to design, build or redesign a page, app screen, dashboard or component; cinematic landing pages, heroes, portfolios and video heroes built from a real reference design with real media; or a detailed prompt for Lovable, Bolt, v0 or Cursor. Also for "unslop" requests or UI that looks AI-made. Covers reviews, accessibility audits (WCAG), motion, gestures and springs, typography, color, spacing, layout, icons, UX copy, design systems, handoff specs, screenshot QA. Also signature effects in three.js or matter.js (particle scatter, blueprint reveal, gravity page, exploded view, jelly scroll, photo tunnel, letter portal and more), 58 hero techniques (video loops, liquid glass, scroll stages, split text, 3D models), and textured backgrounds (felt, fluted glass, grainy gradients, halftone, dither, paper, contour lines, ASCII and more). Use it whenever a task changes how something looks, moves, reads or is interacted with.
 ---
 
 # UI Master
@@ -18,11 +18,15 @@ Do only the steps the request needs. Read a reference file only when its row app
 
 | Request | Do | Load |
 |---|---|---|
-| Build a new page, screen or component | Direction → plan → build → verify | `direction.md`, then `passes.md` |
+| Build a new app screen, dashboard or component | Direction → plan → build → verify | `direction.md`, then `passes.md` |
+| Build a landing page, hero, portfolio or marketing site (new or redesign) | Direction → pick a real reference → make it theirs → build → jury review | `landing.md`, then `techniques/INDEX.md` for any effect |
+| A prompt or spec for Lovable, Bolt, v0, Cursor, Manus or AI Studio | Landing steps 1–3, then the spec template | `builders.md` |
 | Redesign, unslop, "make it look less AI" | Audit → decide how much to change → direction → passes → verify | `direction.md` (tells), `passes.md` |
-| Review or critique a design | Critique format | `reviews.md` |
+| Review or critique a design | Critique format; name the UX law each problem breaks | `reviews.md`, `laws.md` |
+| UX psychology: why a layout works, grouping, choices, defaults, onboarding, progress, flows | The 20 Laws of UX as checkable rules | `laws.md` |
 | Accessibility audit | WCAG pass and audit format | `a11y.md`, `reviews.md` |
 | Motion, animation, gestures, sheets, drag, springs | Motion rules | `motion.md` |
+| A specific hero technique: background video, loops, scrims, liquid glass, premium buttons, split or scramble text, scroll stages, stacking cards, marquees, carousels, 3D model, shader backdrop | Take the tested recipe; don't improvise | `techniques/INDEX.md` |
 | A signature hero effect, a "wow" moment, or one of: particle scatter, blueprint reveal, gravity page, exploded view, jelly scroll, page road, flavor spin, photo tunnel, spiral gallery, letter portal | Choose the effect from the product, then build it with a still fallback | `signature-effects.md`, then `motion.md` |
 | A textured background, or a design that feels "flat": felt, fluted glass, thermal gradients, water ripples, speckled graphite, single-hue landscapes, blueprint grids, halftone, grainy gradients, grass, dithered images, paper, contour lines, cloud sky, pixel mosaics, lens distortion, stippled gradients, square-dot grids, blurred photos, iridescent shapes, impressionist paintings, ASCII | Choose the background from the product's world, then build it with plain cards on top | `backgrounds.md` |
 | UX copy: buttons, errors, empty states | Copy rules (the Copy pass) | `passes.md` §4 |
@@ -35,8 +39,8 @@ Do only the steps the request needs. Read a reference file only when its row app
 1. **See it first.** Find the files that render the screen. Run it and screenshot it so you judge what people see, not only the code. If you only have a live URL, save it with `node scripts/snapshot.mjs <url> out/original.html` (add `--dark` or `--light`). If you only have a screenshot, rebuild it as one static HTML file first.
 2. **Direction before pixels.** Write the five-line direction from `direction.md`: product, character, world, moments, signature. Derive it from what the product does and who uses it, never from trends. For a redesign, show the audit and the direction and wait for a yes before editing, unless the user said "just do it".
 3. **Plan the tokens.** 4–6 named colours, type roles and scale, spacing scale, radius, one easing curve. Then ask: would I produce this same plan for any similar product? Revise whatever would, and say what you changed.
-4. **Build in passes.** The order is spacing → color → icons → copy → type → layout → details → visuals → motion (`passes.md`). Finish each pass across the whole screen before starting the next. Keep the product's features, content and section order.
-5. **Verify.** Render and screenshot both themes, desktop and phone (at most three render rounds). For motion, capture a few frames over time or a short video. Then run the quality floor below and the template check.
+4. **Build in passes.** The order is spacing → color → icons → copy → type → layout → details → visuals → motion (`passes.md`). Each law in `laws.md` names the pass where it is checked. Finish each pass across the whole screen before starting the next. Keep the product's features, content and section order.
+5. **Verify.** Render and screenshot both themes, desktop and phone (at most three render rounds). `python3 scripts/shoot.py <file-or-url> shots/` takes desktop, mobile and first-paint shots and prints a QA report (console errors, failed requests, overflow, fonts, media). For motion, capture a few frames over time or a short video. Then run the quality floor below and the template check.
 6. **Report.** Give the direction, what changed per pass, what you checked and how, and what you didn't check.
 
 ## Decisions that are already made
@@ -45,7 +49,9 @@ These settle conflicts between the source skills, so don't re-debate them:
 - **Richness goes in one or two product moments, never in the chrome.** Chrome stays quiet: tinted neutrals, one accent covering a few percent of the screen.
 - **App surfaces stay near-neutral.** The world shows through the accent, the charts and the moments. Landing pages may tint their surfaces.
 - **Structure is information.** Numbering only for real sequences. Mono only for figures and meta. No ALL-CAPS tracked eyebrows, no "A · B · C" meta strings, no "→" on every link. Use one of these only when it encodes something true for this product.
-- **Signature effects are the one moment.** For a landing page, pick the effect from `signature-effects.md` whose mechanism acts out what the product does, and use at most one per page. The user can name one; otherwise choose it yourself and say why. Server-rendered HTML shows a still, and slow phones keep it.
+- **Landing pages start from a real reference.** A finished design (MotionSites MCP or `examples/`) plus real media beats a blank page. Keep its structure and precision; replace its copy, tokens and tells (`landing.md`).
+- **Heroes may break the app rules, once.** Parallax, cursor effects, mega type or a scrubbed video are allowed as the page's single signature on a landing page. They are never allowed in chrome or on app surfaces.
+- **Signature effects are the one moment.** For a landing page, pick the effect from `signature-effects.md` (or a hero technique from `techniques/`) whose mechanism acts out what the product does, and use at most one per page. The user can name one; otherwise choose it yourself and say why. Server-rendered HTML shows a still, and slow phones keep it.
 - **Textured backgrounds show the world.** Pick the one from `backgrounds.md` that is the product's own material, building it from real data where you can. Use one per page or section, on landing, hero, onboarding and empty states, never behind dense app work. Text sits on solid cards or is measured against the busiest point.
 - **Motion answers people.** At most one orchestrated moment on load. No loops on things that aren't live. Ambient motion only when it carries real state.
 - **Springs: no overshoot by default** (critically damped). Allow a little bounce only after a gesture that carried momentum, such as a flick or a throw.

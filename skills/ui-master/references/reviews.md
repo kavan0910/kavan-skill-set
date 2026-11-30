@@ -13,7 +13,7 @@ Severity: **Critical** blocks a task or fails AA · **Major** causes real fricti
 ```
 ## Critique: <name>  (stage: exploration | refinement | final)
 First impression (2s): what draws the eye first, whether that's right, whether the purpose is clear
-Usability: | Finding | Severity | Fix |
+Usability: | Finding | Law it breaks (laws.md) | Severity | Fix |
 Hierarchy: reading order · emphasis · whitespace · type
 Consistency: | Element | Issue | Fix |   (spacing, colour, type, behaviour of like elements)
 Accessibility: contrast · targets · readability · alt text

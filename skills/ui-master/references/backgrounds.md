@@ -59,7 +59,7 @@ Each entry lists:
   - Put a bright shape (blob or product) behind a strip of N vertical ribs, 24–40px each.
   - Each rib gets `backdrop-filter: blur(6px)` plus `background: linear-gradient(90deg, rgba(255,255,255,.18), transparent 40%, rgba(0,0,0,.25))`.
   - For real refraction, use SVG `feDisplacementMap` with a horizontal sawtooth map, scale 20–40.
-- **Notes:** honour `prefers-reduced-transparency` with a solid fallback.
+- **Notes:** honour `prefers-reduced-transparency` with a solid fallback. For a live WebGL version (swirl, cursor blob, refraction, grain), use `techniques/3d-and-webgl.md` §2.
 
 ### 3. Thermal gradients
 - **Look:**

@@ -1,1 +1,6 @@
 .DS_Store
+
+# MotionSites example prompts and media are (c) MotionSites and may not be redistributed; install them locally from github.com/Motionsites-AI/claude-skill
+skills/ui-master/examples/
+skills/ui-master/media/
+__pycache__/

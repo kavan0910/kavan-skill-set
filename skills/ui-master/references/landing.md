@@ -8,7 +8,7 @@ Why: AI landing pages look average because they start from a vague idea and no m
 
 Write the five-line direction from `direction.md`. Its "character" line is the mood. Then settle:
 - **Output.** In an existing project, build inside it, in its stack. Otherwise build one self-contained `index.html` (inline CSS and JS, pinned CDN versions). If the user wants a prompt for another builder, see `builders.md`.
-- **Scope.** A hero by default. A full page only if asked.
+- **Scope.** A hero by default. A full page only if asked. For a full page, or when the copy and sections are the job, read `conversion.md` first: offer, page type, section order and the plan you show before code.
 
 Ask only when you truly can't proceed, for example when you don't know the company's real name. Otherwise choose, and state the choice in one line.
 
@@ -50,7 +50,7 @@ These are hero-specific values. The general spacing, colour, type and motion val
 
 **Type for heroes**
 - H1 `clamp()` from 36–48px (mobile) to 72–96px (desktop), line-height 0.9–1.05, tracking −0.02 to −0.05em, weight 400–500. Scale contrast does the work: H1 at about 5–6× body.
-- Break headlines into 2–3 lines by hand (`white-space: nowrap` per line on desktop, free flow on mobile).
+- Break headlines into 2–3 lines by hand where the thought breaks (`white-space: nowrap` per line on desktop, free flow on mobile). Cap a centred headline and subhead at about 680px. Use `text-wrap: balance` on headings and `pretty` on body so no word sits alone on the last line.
 - Pairings that recur in gallery-grade work: Instrument Serif italic + Inter; Geist alone; Manrope alone; Anton + Inter (poster); Poppins + Source Serif 4 italic.
 - Mega words (14–28vw) are a signature move only, never chrome.
 
@@ -65,6 +65,8 @@ These are hero-specific values. The general spacing, colour, type and motion val
 - Order: nav → H1 → sub → CTA → secondary strip, 0.1–0.2s apart, done by about 1.5s. Base move: opacity plus translateY 20–30px (optionally blur 10px → 0), 0.6–1.1s, `cubic-bezier(.22,1,.36,1)`.
 - Media fades in over about 500ms on `loadeddata`, and/or settles from scale 1.06 to 1 over 1.8s. The media is the ambient motion; nothing else loops.
 - The rest state must be visible if JS fails. Nothing stays at opacity 0.
+- Sections below reveal once (no replay on scroll back): rise 24–32px and fade in over 600–800ms on the same curve, triggered by `IntersectionObserver` or `whileInView`, never an unthrottled scroll listener.
+- Nav: a compact bar floating just off the top edge on the page's one material. On mobile it opens a full-height blurred panel (not a dropdown), the menu icon morphs between states, and links rise 24px in reading order, 60ms apart, done within 400ms.
 
 **Failure modes**
 
@@ -105,7 +107,7 @@ python3 scripts/shoot.py index.html shots/        # or a localhost URL; needs: p
 ```
 Open `shots/desktop.png`, `shots/mobile.png` and `shots/desktop-early.png` and look at them as images. Then read the QA report.
 
-**Blocking (fix all of these):** console errors or failed requests, media that doesn't play, horizontal overflow, a white flash in the early frame, unreadable or clipped text, fonts not loaded, a broken layout at either size, placeholder copy. Then run the quality floor in `SKILL.md`.
+**Blocking (fix all of these):** console errors or failed requests, media that doesn't play, horizontal overflow, a white flash in the early frame, unreadable or clipped text, fonts not loaded, a broken layout at either size, placeholder copy. Then run the quality floor in `SKILL.md`, and for a full page the ship checks in `conversion.md` §6.
 
 **Score 1–10, as a juror who has seen a thousand landing pages this year:**
 1. First glance (the 3-second test)

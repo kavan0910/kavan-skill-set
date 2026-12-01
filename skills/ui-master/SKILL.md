@@ -1,6 +1,6 @@
 ---
 name: ui-master
-description: One skill for all UI and UX work. Use it to design, build or redesign a page, app screen, dashboard or component; cinematic landing pages, heroes, portfolios and video heroes built from a real reference design with real media; or a detailed prompt for Lovable, Bolt, v0 or Cursor. Also for "unslop" requests or UI that looks AI-made. Covers reviews, accessibility audits (WCAG), motion, gestures and springs, typography, color, spacing, layout, icons, UX copy, design systems, handoff specs, screenshot QA. Also signature effects in three.js or matter.js (particle scatter, blueprint reveal, gravity page, exploded view, jelly scroll, photo tunnel, letter portal and more), 58 hero techniques (video loops, liquid glass, scroll stages, split text, 3D models; GSAP, Lenis, React Bits), and textured backgrounds (felt, fluted glass, grainy gradients, halftone, dither, paper, contour lines, ASCII and more). Use it whenever a task changes how something looks, moves, reads or is interacted with.
+description: One skill for all UI and UX work: design, build or redesign a page, app screen, dashboard or component. Award-level landing pages, heroes and portfolios built from a real reference with real media; interactive "living subject" heroes (gaze-follow, hover reveal, scroll journeys, turntables, sound) and portfolio galleries; prompts for Lovable, Bolt, v0 or Cursor. Also "unslop" requests and UI that looks AI-made. Covers reviews, WCAG audits, motion and springs, type, color, spacing, layout, icons, UX copy, design systems, handoff specs, screenshot QA, the Laws of UX. Includes three.js and matter.js signature effects, 58 hero techniques (video loops, liquid glass, scroll stages, split text, 3D models), GSAP, Lenis and React Bits rules, and textured backgrounds (felt, fluted glass, grainy gradients, halftone, dither, paper, contour lines, ASCII and more). Use it whenever a task changes how something looks, moves, reads or is interacted with.
 ---
 
 # UI Master
@@ -20,6 +20,7 @@ Do only the steps the request needs. Read a reference file only when its row app
 |---|---|---|
 | Build a new app screen, dashboard or component | Direction → plan → build → verify | `direction.md`, then `passes.md` |
 | Build a landing page, hero, portfolio or marketing site (new or redesign) | Direction → pick a real reference → make it theirs → build → jury review | `landing.md` (+ `conversion.md` for a full page or its copy), then `techniques/INDEX.md` for any effect |
+| A hero people remember and share, an interactive or "award-level" site, a creative portfolio or works gallery, tactile light product UI | One subject, one verb, quiet chrome; asset pipeline; sound; gallery shell | `living-subject.md` (with `landing.md`) |
 | A prompt or spec for Lovable, Bolt, v0, Cursor, Manus or AI Studio | Landing steps 1–3, then the spec template | `builders.md` |
 | Redesign, unslop, "make it look less AI" | Audit → decide how much to change → direction → passes → verify | `direction.md` (tells), `passes.md` |
 | Review or critique a design | Critique format; name the UX law each problem breaks | `reviews.md`, `laws.md` |

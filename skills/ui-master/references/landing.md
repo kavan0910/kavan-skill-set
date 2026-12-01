@@ -27,7 +27,7 @@ Keep the reference's structure, layout, motion and level of detail. Replace ever
 - **Copy:** new headline, subline, nav, CTA and stats, written with the Copy pass (`passes.md` §4). Never reuse the example's brand names or text.
 - **Tokens:** rebuild the palette and type from the direction (Colour and Type passes). The reference's density and precision carry over; its colours do not.
 - **Strip the reference's tells.** Examples often use ALL-CAPS tracked eyebrows, mono labels everywhere, "→" on every link, 800–900 mega type or gradient text. Under this skill's quality floor, keep one only when it encodes something true for this product (see "Decisions" in `SKILL.md`).
-- **Signature:** keep the reference's one memorable moment and tune it to the brand. To choose a different one, use `signature-effects.md` (ten product-driven three.js and matter.js effects) or a technique from `techniques/INDEX.md`. Either way, use one per page.
+- **Signature:** keep the reference's one memorable moment and tune it to the brand. To choose a different one, use `living-subject.md` (a subject the visitor acts on: look, reveal, transform, travel into, rotate), `signature-effects.md` (ten product-driven three.js and matter.js effects) or a technique from `techniques/INDEX.md`. Either way, use one per page.
 - **Media:** see §6.
 
 ## 4. Build
@@ -111,7 +111,7 @@ Open `shots/desktop.png`, `shots/mobile.png` and `shots/desktop-early.png` and l
 
 **Score 1–10, as a juror who has seen a thousand landing pages this year:**
 1. First glance (the 3-second test)
-2. Signature
+2. Signature (one verb that changes the subject; would someone screen-record it? see `living-subject.md` §8)
 3. Typography
 4. Composition and space
 5. Colour and light

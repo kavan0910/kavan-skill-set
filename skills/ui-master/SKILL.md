@@ -26,9 +26,9 @@ Do only the steps the request needs. Read a reference file only when its row app
 | Review or critique a design | Critique format; name the UX law each problem breaks | `reviews.md`, `laws.md` |
 | UX psychology: why a layout works, grouping, choices, defaults, onboarding, progress, flows | The 20 Laws of UX as checkable rules | `laws.md` |
 | Accessibility audit | WCAG pass and audit format | `a11y.md`, `reviews.md` |
-| Motion, animation, gestures, sheets, drag, springs | Motion rules | `motion.md` |
+| Motion, animation, gestures, sheets, drag, springs; hover lifts, ripples and cursor- or pointer-reactive effects | Motion rules (pointer-reactive section for hover and cursor effects) | `motion.md` |
 | A specific hero technique: background video, loops, scrims, liquid glass, premium buttons, split or scramble text, scroll stages, stacking cards, marquees, carousels, 3D model, shader backdrop | Take the tested recipe; don't improvise | `techniques/INDEX.md` |
-| Smooth scroll, GSAP timelines or ScrollTrigger, SplitText, Flip, Vanta backgrounds, React Bits components | Pick the library by the job; check each effect against the floor | `libraries.md` |
+| Smooth scroll, GSAP timelines or ScrollTrigger, SplitText, Flip, Vanta backgrounds, React Bits components; a ready component (21st.dev), a component system (Astryx) or a pointer-reactive line figure (Hairline) | Pick the library by the job; check each effect against the floor | `libraries.md` |
 | A signature hero effect, a "wow" moment, or one of: particle scatter, blueprint reveal, gravity page, exploded view, jelly scroll, page road, flavor spin, photo tunnel, spiral gallery, letter portal | Choose the effect from the product, then build it with a still fallback | `signature-effects.md`, then `motion.md` |
 | A textured background, or a design that feels "flat": felt, fluted glass, thermal gradients, water ripples, speckled graphite, single-hue landscapes, blueprint grids, halftone, grainy gradients, grass, dithered images, paper, contour lines, cloud sky, pixel mosaics, lens distortion, stippled gradients, square-dot grids, blurred photos, iridescent shapes, impressionist paintings, ASCII | Choose the background from the product's world, then build it with plain cards on top | `backgrounds.md` |
 | UX copy: buttons, errors, empty states | Copy rules (the Copy pass) | `passes.md` §4 |
@@ -71,8 +71,8 @@ These settle conflicts between the source skills, so don't re-debate them:
 - Touch targets ≥ 44×44 (48dp on Android), with ≥ 8px between them. Respect safe areas. Inputs ≥ 16px on iOS.
 - 4px spacing grid. Equal things get equal sizes. Icons, labels and numbers each align in one column.
 - One icon set at one size and stroke. No emoji as icons.
-- Animate only transform and opacity. Honour `prefers-reduced-motion` (cross-fade instead of slide), and `prefers-reduced-transparency` and `prefers-contrast` where you use glass.
-- Responsive to 360px with no horizontal scroll. Empty, loading and error states are designed, not left blank.
+- Animate only transform and opacity. Honour `prefers-reduced-motion` (cross-fade instead of slide), and `prefers-reduced-transparency` and `prefers-contrast` where you use glass. Reveals start visible: content must show with scripts off or failing, so never ship `opacity:0` that only JavaScript undoes.
+- Responsive to 360px with no horizontal scroll: `overflow-x: clip` on `html` and `body` (never `hidden`, never `100vw` widths), `minmax(0, 1fr)` on grid tracks that hold media, and `min-width: 0; overflow-wrap: break-word` on display headings. No card inside a card. Empty, loading and error states are designed, not left blank.
 - **Template check:** swap in another product's name. If the screen still fits, push the direction harder in the copy, the visual and the signature detail.
 
 ## Design database (search, don't read)

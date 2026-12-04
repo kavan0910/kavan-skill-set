@@ -1,5 +1,7 @@
 # Motion, gestures and materials
 
+What to animate and why (a motion vocabulary from the product's verbs, the heartbeat, continuity, delight) is in `alive.md`. This file is how: durations, easing, springs, gestures and accessibility.
+
 Motion exists to show what changed and to answer what the person did. An interface feels alive when motion:
 - starts from the current on-screen value
 - inherits the person's velocity and projects momentum forward
@@ -49,6 +51,17 @@ Motion exists to show what changed and to answer what the person did. An interfa
    - Recognise competing gestures in parallel and drop the losers early.
    - Pay the double-tap delay only where double-tap actually exists.
 
+## Pointer-reactive figures and hover
+These apply to anything that answers the pointer: hover lifts, cursor-following figures, "terrain" grids, magnetic buttons.
+- **Hit areas don't move.** Test the pointer against the rest (or target) pose, never the moving one. Otherwise the lift carries the element away from the pointer, the hover drops, it falls back and the hover returns: a flicker loop. Put the lift on an inner child and keep the hit area on the still parent. For springs, pick using the target value, not the current position.
+- **Stagger by distance, not index:** `delay = |i − pointerIndex| × 30–60ms`, so the motion spreads out from the touched item instead of running down a list.
+- **Clamp the reach.** Use a falloff that reaches a floor, and clamp every lift, gap and lean. At full intensity the figure still holds together and stays inside its frame.
+- **Rest is designed.** The still frame is the thumbnail. Rest values are uneven, never flat or zero, with one bright mark showing where to look first.
+- **One highlight.** The active part changes stroke or surface step, and nothing else changes colour. Only one place is bright at a time, and the rest mark gives way when the pointer chooses something.
+- **Two clocks.** For a discrete choice (which item), use a tween of about 700ms on `cubic-bezier(.32,.72,0,1)`. For continuous input (where the pointer is), use a spring of about stiffness 100, damping 18, mass 1, because a timed ease would always be chasing a moving target. Never linear.
+- **Loops sleep.** Run the frame loop only while something is still moving or the figure is ambient and visible. Stop when it settles, pause when off-screen, and jump straight to rest under reduced motion.
+- **No words inside the figure.** Geometry carries identity. If it needs a name, put it in a small read-out beside the drawing.
+
 ## Materials and depth
 - Translucent chrome (`backdrop-filter: blur(20px) saturate(180%)` over a semi-transparent fill) floats over scrolling content.
 - Heavier materials separate structure; lighter ones mark interactive elements. Never stack light glass on light glass.
@@ -74,4 +87,4 @@ Watch it in slow motion or frame by frame. Capture a filmstrip (screenshots at 5
 - motion that replays on every data refresh (build animated elements once, and update them in place)
 
 ---
-Fluid-interface principles are adapted from Emil Kowalski's apple-design skill (MIT), which draws on Apple's WWDC talks.
+Fluid-interface principles are adapted from Emil Kowalski's apple-design skill (MIT), which draws on Apple's WWDC talks. The pointer-reactive rules are adapted from Lucas Marques's Hairline design rules (MIT).

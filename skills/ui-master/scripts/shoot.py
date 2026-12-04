@@ -4,10 +4,12 @@ Usage:
   python scripts/shoot.py path/to/index.html [out_dir] [--wait 2.5] [--full]
   python scripts/shoot.py http://localhost:5173 [out_dir]
 
-Writes desktop (1440x900) and mobile (390x844) screenshots after entrance
+Writes wide (2560x1440), desktop (1440x900), tablet (820x1180) and mobile (390x844)
+screenshots after entrance
 animations settle, plus an "early" desktop frame (0.35s) to check the first
 paint, then prints a QA report: console errors, failed requests (broken asset
-URLs), horizontal overflow, fonts, videos and images that did not load.
+URLs), horizontal overflow, unused width on big screens (content that stops
+short and leaves an empty band), fonts, videos and images that did not load.
 
 Needs Playwright:  pip install playwright && python -m playwright install chromium
 Falls back to headless Chrome (screenshots only, no QA) if Playwright is missing.
@@ -26,7 +28,7 @@ wait = float(flags[flags.index("--wait") + 1]) if "--wait" in flags else 2.5
 full = "--full" in flags
 url = target if "://" in target else Path(target).resolve().as_uri()
 
-VIEWS = [("desktop", 1440, 900), ("mobile", 390, 844)]
+VIEWS = [("wide", 2560, 1440), ("desktop", 1440, 900), ("tablet", 820, 1180), ("mobile", 390, 844)]
 
 QA_JS = """() => {
   const vw = document.documentElement.clientWidth;
@@ -37,12 +39,31 @@ QA_JS = """() => {
   const imgs = [...document.images].filter(i => i.complete && i.naturalWidth === 0).map(i => i.src.slice(0, 90));
   const fonts = [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/"/g, ''));
   const h1 = document.querySelector('h1');
+  // how much of the screen the content actually uses: where visible text and controls end
+  // (decorative layers, hidden and off-screen nodes and fixed bars don't count)
+  let right = 0, left = vw;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = walker.nextNode());) {
+    if (!n.textContent.trim()) continue;
+    const el = n.parentElement;
+    if (!el || el.closest('[aria-hidden="true"], nav, aside, header, [role="navigation"]')) continue;
+    const cs = getComputedStyle(el);
+    if (cs.position === 'fixed' || cs.visibility === 'hidden' || cs.opacity === '0') continue;
+    const rg = document.createRange(); rg.selectNodeContents(n);
+    for (const r of rg.getClientRects()) {
+      if (r.width < 2 || r.top > innerHeight * 2 || r.bottom < 0 || r.left >= vw || r.right <= 0) continue;
+      right = Math.max(right, Math.min(r.right, vw)); left = Math.min(left, Math.max(r.left, 0));
+    }
+  }
+  const unused = Math.round(vw - right);
   return {
     title: document.title,
     scrollWidth: document.documentElement.scrollWidth, viewport: vw,
     horizontalOverflow: document.documentElement.scrollWidth > vw + 1, overflowingElements: wide,
     pageHeight: document.documentElement.scrollHeight,
     videos: vids, brokenImages: imgs, fontsLoaded: [...new Set(fonts)],
+    contentSpan: {left: Math.round(left), right: Math.round(right), unusedRight: unused,
+      emptyBand: vw >= 1600 && unused > vw * 0.18 ? 'FAIL: content stops ' + unused + 'px short of the right edge. Let the layout grow with the screen (see SKILL.md, Responsive first).' : 'ok'},
     h1: h1 ? {text: h1.innerText.slice(0, 80), fontSize: getComputedStyle(h1).fontSize, font: getComputedStyle(h1).fontFamily.slice(0, 40)} : null,
   };
 }"""

@@ -69,7 +69,7 @@ Words exist to make the interface easier to understand and use. Write from the u
 - Keep the sections and their order. Proportions and alignment inside a section may change.
 - Hero options: (a) a scene, meaning one wide image from the world with the headline on its calm area and the product view rising from the bottom edge; (b) an asymmetric split with the visual taking at least half the width; (c) text over a large product view. Stacked and centred is only for a short hero with no visual.
 - Long headlines align left. One primary action and at most one secondary. Navigation: logo, links, one button, and a quiet "Log in" text link.
-- Compose the first screen as a whole, with no dead empty band.
+- Compose the first screen as a whole, with no dead empty band, at 1440 **and** at 2560. A fixed `max-width` around 1200px is the most common big-screen failure: step the content width up at ≥1700px and ≥2200px, and scale gutters, padding, chart heights and display type with it.
 - On mobile, stack in reading order with the visual after the actions, and simplify dense previews rather than shrinking them (text ≥ 11px).
 - Navigation: ≤ 5 bottom tabs on phone, predictable Back, deep links. Every screen answers: where am I, where can I go, how do I get out.
 
@@ -83,16 +83,18 @@ Words exist to make the interface easier to understand and use. Write from the u
 - The signature detail appears where it belongs and nowhere else.
 
 ## 8. Visuals
-- Remove filler: blobs, orbs, nebulas, floating cubes, glowing grids, robots, brains.
+- Remove filler: blobs, orbs, nebulas, floating cubes, robots, brains, and any texture that isn't from the product's world.
+- Then add the moment back on purpose. A texture from the product's world (a ruled ledger grid for finance, a contour map for travel), masked so it fades out, plus a slow accent aurora behind the hero summary, gives depth without becoming filler. Filler is decoration with no meaning; a world texture says what the product is. An app with no visual moment at all fails, just as one covered in blobs does.
 - Apps and dashboards rarely need generated images. Their moments come from the product: a carefully drawn chart, beautifully set figures, real content, a live status, or a physical object built in code (a payment card with a chip and a number).
 - Landing heroes get something true. With an image tool, use a wide scene from the world with calm space reserved for the text. Without one, build a product preview in code with plausible data and one moment inside it.
 - **Image prompt recipe:** subject from the world · composition (subject on one side, calm negative space where the text goes) · light and material · palette matching the ramp and accent · "no text, no logos, no UI". Match the image background to the page and mask its edges softly.
 - No tool available? Write the prompt and leave a slot of the right size, not a labelled placeholder.
 
 ## 9. Motion
-Details are in `motion.md`. In short:
+Decide what moves and why from `alive.md` (each soul verb gets one motion; only live things move on their own). Technical details are in `motion.md`. In short:
 - Remove: looping motion on things that aren't live, `transition-all`, card `hover:scale`, bounce on simple UI, parallax.
 - Keep: hover as a colour or surface change, press at scale 0.97–0.98, menus that fade and rise 6–12px from their trigger, changed numbers that tween.
+- Add (required on a redesign): one entrance choreography (the hero rises out of a slight blur, figures count up, sparklines draw in left to right with a `clip-path: inset(0 100% 0 0)` → `inset(0)` wipe (the dash trick breaks with `vector-effect: non-scaling-stroke`), cards stagger in at 40–60ms each); a pointer-following light on cards (a radial gradient at `--mx`/`--my`, with a matching masked border glow, behind `@media (hover: hover)`); and slow ambient drift (20s or longer) only inside the hero's background. All of it sits behind `prefers-reduced-motion: no-preference`.
 - One curve, `cubic-bezier(.22,1,.36,1)`. Durations: feedback 120–180ms, menus 160–220ms, entrances and sheets 300–500ms, stagger 40–60ms across at most 6 items.
 - At most one entrance on load.
 

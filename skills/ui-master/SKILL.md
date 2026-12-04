@@ -1,16 +1,35 @@
 ---
 name: ui-master
-description: One skill for all UI and UX work: design, build or redesign a page, app screen, dashboard or component. Award-level landing pages, heroes and portfolios built from a real reference with real media; interactive "living subject" heroes (gaze-follow, hover reveal, scroll journeys, turntables, sound) and portfolio galleries; prompts for Lovable, Bolt, v0 or Cursor. Also "unslop" requests and UI that looks AI-made. Covers reviews, WCAG audits, motion and springs, type, color, spacing, layout, icons, UX copy, design systems, handoff specs, screenshot QA, the Laws of UX. Includes three.js and matter.js signature effects, 58 hero techniques (video loops, liquid glass, scroll stages, split text, 3D models), GSAP, Lenis and React Bits rules, and textured backgrounds (felt, fluted glass, grainy gradients, halftone, dither, paper, contour lines, ASCII and more). Use it whenever a task changes how something looks, moves, reads or is interacted with.
+description: All UI and UX work, done like a world-class product designer: first understand the product's soul (people, purpose, verbs, world, what is live), then design every colour, component and animation to express it, make it feel alive, and test it rigorously at every size, theme and state. Build or redesign pages, app screens, dashboards and components; award-level landing pages, heroes and portfolios; interactive heroes; prompts for Lovable, Bolt, v0 or Cursor; unslop AI-looking UI. Covers reviews, WCAG audits, motion and springs, View Transitions, type, colour, layout, icons, UX copy, design systems, screenshot QA, Laws of UX, three.js effects, 58 hero techniques, GSAP and textured backgrounds. Use it whenever a task changes how something looks, moves, reads or is interacted with.
 ---
 
 # UI Master
 
-**The one rule: shape the UI around the product it shows, not around the model that built it.** AI-made UI gives itself away through defaults no one chose:
-- even rhythm everywhere
-- the same type scale on every product
-- effects spread over the chrome
+**Work as the best product designer alive would.** That designer doesn't start by moving pixels. They use the product, talk to its people (or read the evidence of them), find what it really is and how it should make someone feel, and only then design. Every colour, curve, word and animation they choose says something true about the product. The result feels alive and made by someone who loves it, because it was designed from its soul outward, then tested until it's right.
 
-A good screen could only belong to this product. Everything below serves that rule. When the user's brief names a look, the brief wins.
+**The one rule: shape the UI around the soul of the product it shows, not around the model that built it.** AI-made UI gives itself away through defaults no one chose: even rhythm everywhere, the same type scale on every product, effects spread over the chrome, motion that means nothing. A great screen could only belong to this product. When the user's brief names a look, the brief wins.
+
+**Three commitments run through everything:**
+1. **Understand before designing.** Find the soul first (`references/soul.md`). No visual decision is made before the soul brief exists.
+2. **Everything has an intent.** Each element, token and animation has a job and traces to a line of the brief (`references/intent.md`). Anything without a job goes.
+3. **Prove it.** Test at every size, theme, state and input, catch motion mid-flight, press every control, and report the evidence (`references/testing.md`). Nothing is "done" on one screenshot.
+
+## Two failures people reject on sight
+
+These come from real feedback ("its not responsive at all", "a boring simple design... slop"). Check both before you report.
+
+1. **Responsive comes first, at every size, not only phones.** A layout that stops at 1200px and leaves half of a 2560px screen empty is broken, not "restrained". Design for 360, 390, 768, 1024, 1440, 1920 and 2560 from the start:
+   - Content width grows with the screen in steps (for example 1280 → 1600 at ≥1700px → 1960 at ≥2200px), and the gutters, card padding, chart heights and type sizes grow with it. Use `clamp()` for display type and key figures.
+   - A sidebar app keeps the content next to the sidebar or centred in the space left over. It never pins a narrow column to the left.
+   - Dense rows (tabs, months, chips) scroll sideways on a phone and keep the selected item in view.
+   - Verify with `scripts/shoot.py`, which shoots wide, desktop, tablet and mobile and reports `emptyBand: FAIL` when the text stops short of the right edge. It needs Python Playwright; without it you only get screenshots, so run the same check in a browser tool or look at the 2560 shot yourself. Also capture one frame part-way through the entrance animation, because broken animations only show mid-flight.
+2. **Quiet chrome does not mean a flat screen.** "Richness only in moments" is a budget, not a ban. A redesign that is only hairlines, grey cards and one green accent reads as unfinished. Every app redesign ships these:
+   - **A signature hero moment at the value moment** from the soul brief, such as the period summary or the portfolio total: a statement headline in the product's voice, depth drawn from the product's world (a masked texture of its material, light that follows its data, a lit edge), the key figures set big, and real data drawn in (sparklines with the open period marked).
+   - **One orchestrated entrance** built from the product's verb motions (`alive.md`): for a ledger, figures count and settle and lines draw in; for a deploy tool, a status line runs and resolves. Supporting cards follow in a 40–60ms stagger, about 1.5s in total.
+   - **Living surfaces that answer the pointer:** a soft light and border glow that follow the cursor on cards (hover-capable devices only), plus tactile press states.
+   - **Charts with a finish:** gradient fills, rounded bars, and the series that matters glowing faintly in the accent.
+   - **A dark theme with real depth:** a near-black tinted toward the accent, a brighter accent than the light theme uses, and a faint lit gradient at the top of the page.
+   All of it honours `prefers-reduced-motion` and keeps text contrast. Ask yourself whether someone would screenshot this screen to show a friend. If not, the moment isn't strong enough yet.
 
 ## Route the request
 
@@ -18,17 +37,20 @@ Do only the steps the request needs. Read a reference file only when its row app
 
 | Request | Do | Load |
 |---|---|---|
-| Build a new app screen, dashboard or component | Direction → plan → build → verify | `direction.md`, then `passes.md` |
-| Build a landing page, hero, portfolio or marketing site (new or redesign) | Direction → pick a real reference → make it theirs → build → jury review | `landing.md` (+ `conversion.md` for a full page or its copy), then `techniques/INDEX.md` for any effect |
+| Build a new app screen, dashboard or component | Soul → direction → plan with intent → build → alive → test | `soul.md`, `direction.md`, `intent.md`, `passes.md`, `alive.md`, `testing.md` |
+| "Make it feel alive", animations that mean something, micro-interactions, transitions | Motion vocabulary from the product's verbs, heartbeat, continuity | `alive.md`, then `motion.md` |
+| "Design it like Apple / Meta / Linear / Stripe", or learning from the best products | Take each one's principle, not its look | `benchmarks.md` |
+| Test, QA or "make sure it's perfect" | The full protocol, with evidence | `testing.md` |
+| Build a landing page, hero, portfolio or marketing site (new or redesign) | Soul → direction → pick a real reference → make it theirs → build → test and jury review | `landing.md` (+ `conversion.md` for a full page or its copy), then `techniques/INDEX.md` for any effect |
 | A hero people remember and share, an interactive or "award-level" site, a creative portfolio or works gallery, tactile light product UI | One subject, one verb, quiet chrome; asset pipeline; sound; gallery shell | `living-subject.md` (with `landing.md`) |
 | A prompt or spec for Lovable, Bolt, v0, Cursor, Manus or AI Studio | Landing steps 1–3, then the spec template | `builders.md` |
-| Redesign, unslop, "make it look less AI" | Audit → decide how much to change → direction → passes → verify | `direction.md` (tells), `passes.md` |
+| Redesign, unslop, "make it look less AI" | Soul → audit → decide how much to change → direction → passes → alive → test | `soul.md`, `direction.md` (tells), `passes.md`, `alive.md`, `testing.md` |
 | Review or critique a design | Critique format; name the UX law each problem breaks | `reviews.md`, `laws.md` |
 | UX psychology: why a layout works, grouping, choices, defaults, onboarding, progress, flows | The 20 Laws of UX as checkable rules | `laws.md` |
 | Accessibility audit | WCAG pass and audit format | `a11y.md`, `reviews.md` |
-| Motion, animation, gestures, sheets, drag, springs | Motion rules | `motion.md` |
+| Motion, animation, gestures, sheets, drag, springs; hover lifts, ripples and cursor- or pointer-reactive effects | Motion rules (pointer-reactive section for hover and cursor effects) | `motion.md` |
 | A specific hero technique: background video, loops, scrims, liquid glass, premium buttons, split or scramble text, scroll stages, stacking cards, marquees, carousels, 3D model, shader backdrop | Take the tested recipe; don't improvise | `techniques/INDEX.md` |
-| Smooth scroll, GSAP timelines or ScrollTrigger, SplitText, Flip, Vanta backgrounds, React Bits components | Pick the library by the job; check each effect against the floor | `libraries.md` |
+| Smooth scroll, GSAP timelines or ScrollTrigger, SplitText, Flip, Vanta backgrounds, React Bits components; a ready component (21st.dev), a component system (Astryx) or a pointer-reactive line figure (Hairline) | Pick the library by the job; check each effect against the floor | `libraries.md` |
 | A signature hero effect, a "wow" moment, or one of: particle scatter, blueprint reveal, gravity page, exploded view, jelly scroll, page road, flavor spin, photo tunnel, spiral gallery, letter portal | Choose the effect from the product, then build it with a still fallback | `signature-effects.md`, then `motion.md` |
 | A textured background, or a design that feels "flat": felt, fluted glass, thermal gradients, water ripples, speckled graphite, single-hue landscapes, blueprint grids, halftone, grainy gradients, grass, dithered images, paper, contour lines, cloud sky, pixel mosaics, lens distortion, stippled gradients, square-dot grids, blurred photos, iridescent shapes, impressionist paintings, ASCII | Choose the background from the product's world, then build it with plain cards on top | `backgrounds.md` |
 | UX copy: buttons, errors, empty states | Copy rules (the Copy pass) | `passes.md` §4 |
@@ -38,26 +60,31 @@ Do only the steps the request needs. Read a reference file only when its row app
 
 ## The method
 
-1. **See it first.** Find the files that render the screen. Run it and screenshot it so you judge what people see, not only the code. If you only have a live URL, save it with `node scripts/snapshot.mjs <url> out/original.html` (add `--dark` or `--light`). If you only have a screenshot, rebuild it as one static HTML file first.
-2. **Direction before pixels.** Write the five-line direction from `direction.md`: product, character, world, moments, signature. Derive it from what the product does and who uses it, never from trends. For a redesign, show the audit and the direction and wait for a yes before editing, unless the user said "just do it".
-3. **Plan the tokens.** 4–6 named colours, type roles and scale, spacing scale, radius, one easing curve. Then ask: would I produce this same plan for any similar product? Revise whatever would, and say what you changed.
-4. **Build in passes.** The order is spacing → color → icons → copy → type → layout → details → visuals → motion (`passes.md`). Each law in `laws.md` names the pass where it is checked. Finish each pass across the whole screen before starting the next. Keep the product's features, content and section order.
-5. **Verify.** Render and screenshot both themes, desktop and phone (at most three render rounds). `python3 scripts/shoot.py <file-or-url> shots/` takes desktop, mobile and first-paint shots and prints a QA report (console errors, failed requests, overflow, fonts, media). For motion, capture a few frames over time or a short video. Then run the quality floor below and the template check.
-6. **Report.** Give the direction, what changed per pass, what you checked and how, and what you didn't check.
+Do the steps the request needs (small fixes skip to step 5), but never skip step 1 for a new design or a redesign.
+
+1. **Immerse and find the soul** (`soul.md`). Run the product and use it like its person would, with real data, and screenshot each step. Read the data model, routes, README, copy and commits to learn its nouns, verbs and voice. Note who uses it, where and how they feel. Study two or three neighbours and one great product from another field (`benchmarks.md`). Then write the **soul brief**: essence, person (before → after feeling), verbs, world, heartbeat, value moment, personality, "never" list, truth to dramatise. If you only have a live URL, save it with `node scripts/snapshot.mjs <url> out/original.html` (add `--dark` or `--light`). If you only have a screenshot, rebuild it as one static HTML file first.
+2. **Direction from the soul** (`direction.md`). Translate the brief into the five-line direction (product, character, world, moments, signature) and the soul → layer table (colour meaning, type voice, shape, texture, a motion for each verb, copy voice). For a redesign, also audit the current screen against the tells. Show the soul brief, audit and direction, and wait for a yes before editing, unless the user said "just do it".
+3. **Plan with intent** (`intent.md`). Plan the tokens: 4–6 colours, each with a written meaning; type roles and scale; spacing; radius; the motion personality (curve, durations, overshoot or not); the motion vocabulary (one motion per verb). Keep the intent ledger: one line per component (job, form, motion, brief line). Then ask whether you'd produce this plan for any similar product, and revise whatever would.
+4. **Build in passes** (`passes.md`): spacing → colour → icons → copy → type → layout → details → visuals → motion. Each law in `laws.md` names the pass where it is checked. Finish each pass across the whole screen before starting the next. Keep the product's features, content and section order. Build responsive from the first line, not as a fix at the end.
+5. **Make it alive** (`alive.md`, technical rules in `motion.md`). Add the verb motions, the heartbeat (ambient motion only on what is genuinely live), instant press and hover response, continuity (shared-element and View Transitions, layout animation, numbers that tween), one entrance on the value moment, context awareness (theme, device, preferences), and earned, on-brand delight where the soul allows it.
+6. **Test rigorously** (`testing.md`). The matrix (360 to 2560, both themes, reduced motion, keyboard, touch, 200% zoom, slow network); data states (empty, one, many, extreme, loading, error, stale); press every control; capture motion mid-flight; accessibility; performance; the soul check, the intent ledger, Nielsen's heuristics and the five-person jury; regression (the project's tests, type check and lint). Fix what it finds and re-test. `python3 scripts/shoot.py <file-or-url> shots/` gives wide, desktop, tablet, mobile and first-paint shots plus a QA report.
+7. **Report** in the `testing.md` format: the soul in one line and how the design expresses it, what changed, what was tested and how (with counts), what testing caught and fixed, and what wasn't checked.
 
 ## Decisions that are already made
 
 These settle conflicts between the source skills, so don't re-debate them:
-- **Richness goes in one or two product moments, never in the chrome.** Chrome stays quiet: tinted neutrals, one accent covering a few percent of the screen.
+- **Richness goes in one or two product moments, never in the chrome.** Chrome stays quiet: tinted neutrals, one accent covering a few percent of the screen. The moments must be genuinely rich, though: see "Two failures" above. Restraint everywhere means nothing stands out.
 - **App surfaces stay near-neutral.** The world shows through the accent, the charts and the moments. Landing pages may tint their surfaces.
 - **Structure is information.** Numbering only for real sequences. Mono only for figures and meta. No ALL-CAPS tracked eyebrows, no "A · B · C" meta strings, no "→" on every link. Use one of these only when it encodes something true for this product.
 - **Landing pages start from a real reference.** A finished design (MotionSites MCP or `examples/`) plus real media beats a blank page. Keep its structure and precision; replace its copy, tokens and tells (`landing.md`).
 - **Heroes may break the app rules, once.** Parallax, cursor effects, mega type or a scrubbed video are allowed as the page's single signature on a landing page. They are never allowed in chrome or on app surfaces.
 - **Signature effects are the one moment.** For a landing page, pick the effect from `signature-effects.md` (or a hero technique from `techniques/`) whose mechanism acts out what the product does, and use at most one per page. The user can name one; otherwise choose it yourself and say why. Server-rendered HTML shows a still, and slow phones keep it.
 - **Textured backgrounds show the world.** Pick the one from `backgrounds.md` that is the product's own material, building it from real data where you can. Use one per page or section, on landing, hero, onboarding and empty states, never behind dense app work. Text sits on solid cards or is measured against the busiest point.
-- **Motion answers people.** At most one orchestrated moment on load. No loops on things that aren't live. Ambient motion only when it carries real state.
+- **Motion answers people.** Exactly one orchestrated moment on load (never zero on a redesign). No loops on things that aren't live. Ambient motion only when it carries real state.
 - **Springs: no overshoot by default** (critically damped). Allow a little bounce only after a gesture that carried momentum, such as a flick or a throw.
 - **Interruptible beats scripted** for anything a person can touch. Animate from the current on-screen value.
+- **The soul decides; trends serve it.** Use the latest techniques (View Transitions, scroll-driven animation, springs, shaders, Liquid Glass-style materials) only when they express this product's soul. Fashion that doesn't fit is a tell.
+- **Meaning over decoration.** Every colour has one meaning, every motion has a trigger, every element has a job (`intent.md`).
 - **Measure before decorating.** If an effect doesn't encode information (for example, a progress bar that's always full), remove it.
 - **Real content.** Plausible data, no invented claims or features. Ask before keeping unverifiable claims such as "10,000+ teams".
 
@@ -71,8 +98,8 @@ These settle conflicts between the source skills, so don't re-debate them:
 - Touch targets ≥ 44×44 (48dp on Android), with ≥ 8px between them. Respect safe areas. Inputs ≥ 16px on iOS.
 - 4px spacing grid. Equal things get equal sizes. Icons, labels and numbers each align in one column.
 - One icon set at one size and stroke. No emoji as icons.
-- Animate only transform and opacity. Honour `prefers-reduced-motion` (cross-fade instead of slide), and `prefers-reduced-transparency` and `prefers-contrast` where you use glass.
-- Responsive to 360px with no horizontal scroll. Empty, loading and error states are designed, not left blank.
+- Animate only transform and opacity. Honour `prefers-reduced-motion` (cross-fade instead of slide), and `prefers-reduced-transparency` and `prefers-contrast` where you use glass. Reveals start visible: content must show with scripts off or failing, so never ship `opacity:0` that only JavaScript undoes.
+- Fills the screen at 1920 and 2560 with no empty band (the content width grows with the viewport), and at the other end responsive to 360px with no horizontal scroll: `overflow-x: clip` on `html` and `body` (never `hidden`, never `100vw` widths), `minmax(0, 1fr)` on grid tracks that hold media, and `min-width: 0; overflow-wrap: break-word` on display headings. No card inside a card. Empty, loading and error states are designed, not left blank.
 - **Template check:** swap in another product's name. If the screen still fits, push the direction harder in the copy, the visual and the signature detail.
 
 ## Design database (search, don't read)

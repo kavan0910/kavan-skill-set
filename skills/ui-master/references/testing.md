@@ -17,6 +17,24 @@ Use the tools you have: `scripts/shoot.py` (screenshots + QA report), a Playwrig
 
 At each width: no horizontal scroll; no empty band on big screens (`contentSpan.emptyBand` in shoot.py); nothing overlaps or truncates badly; the type scale and spacing step up on big screens and down on phones; touch targets are at least 44px on touch widths.
 
+## 1b. Every component, one by one (the step that gets skipped)
+
+A full-page screenshot hides bad cards: an empty ring, a chart with no legend, a card that is 70% blank, a number like "−1496%". Real feedback: "this still does not look good, how is this monitoring and testing all the component". So:
+
+- **Screenshot each card or component on its own** (`locator.screenshot()`), on every page and every tab or section, in both themes and at phone width. Open and look at every image. Don't stop at the screen you changed.
+- **Judge each one against these questions:**
+  - Does it answer its question (`intent.md`)?
+  - Does every colour have a key or legend?
+  - Does every bar or point have a readable figure or tooltip?
+  - Is it more than about a third empty? If so, fill the space with something meaningful (context, what's usual, what's missing, the latest items), or resize it. Never pad it.
+  - Are the numbers human? Raw ISO dates (2026-12-02), percentages beyond about 300% or decimals like "$275.8" are bugs. Write the sentence a person would say instead.
+  - Does a visual (ring, bar, gauge) show nothing for zero, negative or missing values? Then it needs a designed state: a target marker, a hatched "below zero" track, or a plain sentence.
+  - Is the copy consistent with the visual (no "amber days" where the bars are green)?
+  - Is anything cut off or scrolling horizontally inside its card (table actions, long names)?
+- **Test with the person's real, awkward data,** such as a month that has only just started, a tiny income or one category, not only a full and healthy month.
+- **Re-run the whole audit after every round of changes.** A new hook placed after an early return crashed every other page; only clicking through all pages again caught it.
+- **Press every new control end to end.** For example: edit the value with the keyboard the way a person would, check that it saved, and check that it synced.
+
 ## 2. Data states (break it on purpose)
 
 Render the main screens with:

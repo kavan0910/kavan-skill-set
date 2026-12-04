@@ -3,6 +3,15 @@
 Usage:
   python scripts/shoot.py path/to/index.html [out_dir] [--wait 2.5] [--full]
   python scripts/shoot.py http://localhost:5173 [out_dir]
+  python scripts/shoot.py http://localhost:5173 shots --axe --mock '**/api/lock**={"required":false}'
+
+Options:
+  --wait S     seconds to let entrance animations settle (default 2.5)
+  --full       full-page screenshots
+  --dark       emulate a dark system theme (run once without it and once with it: bugs hide in one theme)
+  --axe        run axe-core (WCAG 2.2 A/AA rules) on each view and report violations
+  --mock P=J   answer requests matching glob P with JSON J (repeatable), e.g. to get past a
+               login or lock screen in a test without changing the real setting
 
 Writes wide (2560x1440), desktop (1440x900), tablet (820x1180) and mobile (390x844)
 screenshots after entrance
@@ -17,15 +26,23 @@ Falls back to headless Chrome (screenshots only, no QA) if Playwright is missing
 import json, os, shutil, subprocess, sys, time
 from pathlib import Path
 
-args = [a for a in sys.argv[1:] if not a.startswith("--")]
 flags = sys.argv[1:]
+# positional arguments are the target and the output folder; options with a value (--wait, --mock) take the next word
+args, _skip = [], False
+for _i, _a in enumerate(flags):
+    if _skip: _skip = False; continue
+    if _a in ("--wait", "--mock"): _skip = True; continue
+    if not _a.startswith("--"): args.append(_a)
 if not args:
     sys.exit(__doc__)
+wait = float(flags[flags.index("--wait") + 1]) if "--wait" in flags else 2.5
+full = "--full" in flags
+axe = "--axe" in flags
+dark = "--dark" in flags
+mocks = [flags[i + 1].split("=", 1) for i, f in enumerate(flags) if f == "--mock" and i + 1 < len(flags)]
 target = args[0]
 out = Path(args[1] if len(args) > 1 else "shots")
 out.mkdir(parents=True, exist_ok=True)
-wait = float(flags[flags.index("--wait") + 1]) if "--wait" in flags else 2.5
-full = "--full" in flags
 url = target if "://" in target else Path(target).resolve().as_uri()
 
 VIEWS = [("wide", 2560, 1440), ("desktop", 1440, 900), ("tablet", 820, 1180), ("mobile", 390, 844)]
@@ -81,7 +98,10 @@ def with_playwright():
         report["browser"] = engine
         for name, w, h in VIEWS:
             ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=1,
-                                      is_mobile=name == "mobile", has_touch=name == "mobile")
+                                      is_mobile=name == "mobile", has_touch=name == "mobile",
+                                      color_scheme="dark" if dark else "light")
+            for pat, body in mocks:
+                ctx.route(pat, lambda r, *_, b=body: r.fulfill(status=200, content_type="application/json", body=b))
             page = ctx.new_page()
             errors, failed = [], []
             page.on("console", lambda m: errors.append(m.text[:200]) if m.type == "error" else None)
@@ -99,6 +119,14 @@ def with_playwright():
             page.wait_for_timeout(int(wait * 1000))
             page.screenshot(path=str(out / f"{name}.png"), full_page=full)
             qa = page.evaluate(QA_JS)
+            if axe:
+                try:
+                    page.add_script_tag(url="https://cdn.jsdelivr.net/npm/axe-core@4/axe.min.js")
+                    res = page.evaluate("""async () => { const r = await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] } });
+                      return r.violations.map(v => ({ id: v.id, impact: v.impact, help: v.help, count: v.nodes.length, first: v.nodes[0] && v.nodes[0].target.join(' ') })) }""")
+                    qa["axe"] = res
+                except Exception as e:
+                    qa["axe"] = f"axe could not run: {str(e)[:120]}"
             if engine != "chrome" and any(v["error"] == 4 for v in qa["videos"]):
                 qa["videoNote"] = "This browser cannot decode the MP4; judge the video area from the poster/source, not as a bug."
             qa["consoleErrors"], qa["failedRequests"] = errors[:10], [f for f in failed if "ERR_ABORTED" not in f][:10]

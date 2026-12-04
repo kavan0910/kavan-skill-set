@@ -31,6 +31,16 @@ These come from real feedback ("its not responsive at all", "a boring simple des
    - **A dark theme with real depth:** a near-black tinted toward the accent, a brighter accent than the light theme uses, and a faint lit gradient at the top of the page.
    All of it honours `prefers-reduced-motion` and keeps text contrast. Ask yourself whether someone would screenshot this screen to show a friend. If not, the moment isn't strong enough yet.
 
+## Use the bundled tools (required, not optional)
+
+Real feedback: "you are not using any tools that was recommended". Opinions and hand-rolled scripts miss things these tools catch. On their first real run, they found big screens still broken in the light theme and 13 unlabelled dropdowns that every hand check had passed. For any build, redesign or review, run all three and name them in the report:
+
+1. **Design database:** `python3 scripts/search.py` with `--domain product`, `color`, `typography`, `chart` and `ux`, plus `--stack <detected stack>`, before planning tokens (method step 3). For each recommendation, write down whether you follow it or deliberately deviate for the product's soul, and why.
+2. **Screenshot QA with accessibility:** `python3 scripts/shoot.py <url> shots --axe` (wide, desktop, tablet and phone, with overflow, empty-band, console and axe reports), once in light and once with `--dark`. If the app is behind a lock or login, add `--mock '<glob>=<json>'` instead of changing the person's real settings. It needs Python Playwright: if `import playwright` fails, create a throwaway environment (`python3 -m venv <scratch>/pwenv && <scratch>/pwenv/bin/pip install playwright`). With Chrome installed, no browser download is needed. Never accept the screenshot-only fallback as a test.
+3. **axe on every page and section, not just the first screen** (inject `axe-core` with a browser tool). axe reports colour contrast as "incomplete" over gradients, so also compute the contrast of every text token on every surface from the hex values in both themes.
+
+Report a **Tools used** line: which commands ran, what each found and what changed because of it.
+
 ## Route the request
 
 Do only the steps the request needs. Read a reference file only when its row applies.
@@ -68,7 +78,7 @@ Do the steps the request needs (small fixes skip to step 5), but never skip step
 4. **Build in passes** (`passes.md`): spacing → colour → icons → copy → type → layout → details → visuals → motion. Each law in `laws.md` names the pass where it is checked. Finish each pass across the whole screen before starting the next. Keep the product's features, content and section order. Build responsive from the first line, not as a fix at the end.
 5. **Make it alive** (`alive.md`, technical rules in `motion.md`). Add the verb motions, the heartbeat (ambient motion only on what is genuinely live), instant press and hover response, continuity (shared-element and View Transitions, layout animation, numbers that tween), one entrance on the value moment, context awareness (theme, device, preferences), and earned, on-brand delight where the soul allows it.
 6. **Test rigorously** (`testing.md`). The matrix (360 to 2560, both themes, reduced motion, keyboard, touch, 200% zoom, slow network); data states (empty, one, many, extreme, loading, error, stale); press every control; capture motion mid-flight; accessibility; performance; the soul check, the intent ledger, Nielsen's heuristics and the five-person jury; regression (the project's tests, type check and lint). Fix what it finds and re-test. `python3 scripts/shoot.py <file-or-url> shots/` gives wide, desktop, tablet, mobile and first-paint shots plus a QA report.
-7. **Report** in the `testing.md` format: the soul in one line and how the design expresses it, what changed, what was tested and how (with counts), what testing caught and fixed, and what wasn't checked.
+7. **Report** in the `testing.md` format, including the **Tools used** line: the soul in one line and how the design expresses it, what changed, what was tested and how (with counts), what testing caught and fixed, and what wasn't checked.
 
 ## Decisions that are already made
 

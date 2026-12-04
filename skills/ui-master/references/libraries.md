@@ -65,5 +65,15 @@ gsap.ticker.lagSmoothing(0);
 
 The right column is exactly what `direction.md` lists as tells: glows, gradient text, orbs and cursor effects with no meaning. Use one only if the brief explicitly asks for it.
 
+## Components, design systems and figures (sources, not substitutes for direction)
+
+| Need | Use | Rules |
+|---|---|---|
+| A ready React/Tailwind component to adapt (pricing table, command menu, hero block) | **21st.dev MCP** ([21st-dev/magic-mcp](https://github.com/21st-dev/magic-mcp), ISC; `npx @21st-dev/cli@latest init --client claude`, needs a 21st.dev API key) | Search it before hand-building a common component. Then restyle it to the project's tokens, strip default glows and gradients, and run it through the floor. Never paste a component unchanged. |
+| A full, themable component system for app UI (React 19+) | **Astryx** ([meta/astryx](https://github.com/meta/astryx), MIT, beta; 150+ accessible components; `npx @astryxdesign/cli init` writes its agent guide into CLAUDE.md or AGENTS.md) | Choose it for an app or dashboard that needs breadth and accessibility fast. Theme it through its CSS custom properties from your direction's tokens, never its default look. Don't mix it with a second component system. |
+| A pointer-reactive line figure as a product moment (developer tools, infra, hardware: terminal, commit graph, rack, keyboard, phone exploded view) | **Hairline** ([lucasmarkes/hairline](https://github.com/lucasmarkes/hairline), MIT; `npm i @lucasmarkes/hairline`, no dependencies; 33 figures, React or any DOM) | One figure per screen, as the moment, picked from what the product actually is. Theme its six `--hairline-*` variables from the ramp, and set `label` for its accessible name. Its rules are in `motion.md` (pointer-reactive figures). |
+
+**Hallmark** ([Nutlope/hallmark](https://github.com/Nutlope/hallmark), MIT) is a complete design skill of its own, built around themes it deals. Don't install it alongside this one, because two design skills compete for every UI request. Its floor rules that add to this skill (content visible without scripts, `overflow-x: clip`, `minmax(0, 1fr)` tracks, no card inside a card, the 1280×800 fold, the wide-screen cap) are folded into `SKILL.md` and `landing.md`.
+
 ---
-Source: the four repositories featured in a reel by Fiona (@fifbuilds, 2026-09-20). Licences and status checked on GitHub on 2026-11-30: Lenis MIT (v1.3.29), GSAP free under its standard licence, Vanta MIT (last push 2024-03), React Bits MIT + Commons Clause.
+Source: the four repositories featured in a reel by Fiona (@fifbuilds, 2026-09-20). Licences and status checked on GitHub on 2026-11-30: Lenis MIT (v1.3.29), GSAP free under its standard licence, Vanta MIT (last push 2024-03), React Bits MIT + Commons Clause. Component, system and figure sources are from a reel by @agi_point (2026-12-02); 21st.dev MCP (ISC), Astryx (MIT, beta), Hairline (MIT) and Hallmark (MIT) were checked on GitHub on 2026-12-03.

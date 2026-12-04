@@ -42,6 +42,8 @@ These are hero-specific values. The general spacing, colour, type and motion val
 
 **Composition**
 - One idea per first screen: mark, nav, one headline, one sub, 1–2 CTAs and one media plane, plus at most one quiet strip (logos, stats or socials). No card grids in the first viewport unless they *are* the concept.
+- **Fold check:** the headline, its sentence and the primary action are all visible at 1280×800 without scrolling. Keep the headline to about 7 words and the sentence to about 12, and aim for about 80 words on any one screen.
+- **Wide screens:** cap the container and centre it. At 1920px the gutters grow, while the line length and the grids stay the same.
 - The media carries the design and the UI stays quiet: 3–5 nav links at 13–15px.
 - Anchor deliberately: bottom-anchored (headline bottom-left, secondary bottom-right), left column, editorial corners, or a centred stack. Centred is the safe choice, not the best one.
 - Text and subject never collide. Move the media (`object-position`, oversize to 110–120%, translate) before you shrink the text.

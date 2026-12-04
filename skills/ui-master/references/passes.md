@@ -80,6 +80,14 @@ Words exist to make the interface easier to understand and use. Write from the u
 - **Stat cards:** label, figure, change with its reference.
 - **Charts:** pick the type for the data (trend → line, comparison → bars, share → stacked bar or list, goal → progress). One main chart, two-thirds width and 280–360 tall. Supporting data in a smaller form of a different kind. Muted grid, mono labels, one accent on the series that matters. Use `--domain chart` to choose.
 - **States:** hover and focus stay inside the palette, with a visible focus ring. Active is a small surface step plus a hairline. Disabled is clearly disabled. Table header, current value, selection and focus each look distinct.
+- **Stock patterns get a considered alternative, unless the content truly needs them:**
+  - Accordion FAQ → a side-by-side question list or searchable help.
+  - A three-card testimonial carousel with dots → a masonry wall or one strong quote.
+  - Three-tower pricing → the recommended tier marked by colour and weight, not extra height.
+  - Modals for simple edits → inline editing or a slide-over.
+  - A sun-and-moon theme switch → follow the system setting, with a choice in settings.
+  - A four-column link-farm footer → the main paths plus the legal links.
+  - A single coloured border on one side of a card → all round or none.
 - The signature detail appears where it belongs and nowhere else.
 
 ## 8. Visuals

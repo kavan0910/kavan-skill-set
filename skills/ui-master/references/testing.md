@@ -35,6 +35,38 @@ A full-page screenshot hides bad cards: an empty ring, a chart with no legend, a
 - **Re-run the whole audit after every round of changes.** A new hook placed after an early return crashed every other page; only clicking through all pages again caught it.
 - **Press every new control end to end.** For example: edit the value with the keyboard the way a person would, check that it saved, and check that it synced.
 
+## 1c. Finish checks AI builds forget
+
+Walk these on every page. Each one is a small fix, but together they decide whether the page feels made or generated.
+- **Alignment that holds:**
+  - CTAs pinned to the bottom of each card, so a row of cards ends on one line.
+  - Feature lists in pricing or comparison columns start at the same height (fixed title and price blocks).
+  - Titles, figures and buttons line up across side-by-side items.
+  - One or two pixels of optical correction where maths looks wrong: an icon beside text, a play glyph in a circle, text in a button.
+- **Viewport and type:**
+  - `min-height: 100dvh` on full-screen sections, never `100vh` (iOS Safari jumps).
+  - `text-wrap: balance` on headings and `pretty` on body, so no single word sits alone on a line.
+- **Content realism:**
+  - Real-sounding, specific names with a different face for each person.
+  - Numbers with odd final digits rather than suspiciously round ones.
+  - Varied dates.
+  - Proof (logos, quotes, figures) placed next to the claim it supports, not stacked at the bottom.
+  - No invented facts.
+- **Wiring:**
+  - No button or link pointing at `#`: link it or visibly disable it.
+  - The current page is marked in the nav.
+  - Inline, specific errors, never `window.alert()`.
+  - A skip-to-content link.
+  - A branded 404.
+  - A way back from every page.
+- **Code:**
+  - Semantic landmarks (`nav`, `main`, `section`, `article`), no div soup.
+  - A z-index scale in the theme, not 9999.
+  - Every import exists in the project's dependencies.
+  - No inline styles mixed with classes.
+  - No commented-out dead code.
+  - `<title>`, description and `og:image` present.
+
 ## 2. Data states (break it on purpose)
 
 Render the main screens with:

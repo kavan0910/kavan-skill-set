@@ -12,7 +12,7 @@ description: All UI and UX work, done like a world-class product designer: first
 **Three commitments run through everything:**
 1. **Understand before designing.** Find the soul first (`references/soul.md`). No visual decision is made before the soul brief exists.
 2. **Everything has an intent.** Each element, token and animation has a job and traces to a line of the brief (`references/intent.md`). Anything without a job goes.
-3. **Prove it.** Test at every size, theme, state and input, catch motion mid-flight, press every control, and report the evidence (`references/testing.md`). Nothing is "done" on one screenshot.
+3. **Prove it.** Test at every size, theme, state and input, catch motion mid-flight, press every control, and report the evidence (`references/testing.md`). Nothing is "done" on one screenshot. **Audit every component on every page, one by one, in both themes and on a phone, with the person's real and awkward data** (`testing.md` §1b), not just the screen you changed. Unaudited cards are where "this still looks bad" comes from.
 
 ## Two failures people reject on sight
 

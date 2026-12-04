@@ -54,5 +54,7 @@ Accessibility: focus order, names and roles, keyboard, announcements
 Why: the reasoning behind any non-obvious decision
 ```
 
+**External audit of a live public page (optional):** SlopScan (slopscan.co, by Elaya) checks a published page against anti-slop rules and returns a fix prompt. Use it only on public URLs, never on private or unreleased work, and treat its findings as input to this skill's critique, not as the verdict.
+
 ## Test and verification report
 Whenever you verify UI, report: what was tested · how (tool or method per item, with the evidence) · results · what was **not** tested. Screenshots beat descriptions.

@@ -1,4 +1,4 @@
-# Prompts and specs for other builders (Lovable, Bolt, v0, Cursor, Manus, AI Studio, Kimi)
+# Prompts and specs for other builders (Lovable, Bolt, v0, Cursor, Manus, AI Studio, Kimi, Dora, Webild, Wix Studio, Claude Design)
 
 Use this when the deliverable is a prompt or spec instead of code. Do steps 1–3 of `landing.md` (direction, reference, make it theirs), write the spec below, adapt it for the tool, check it against the jury review in `landing.md` §7, and deliver.
 
@@ -11,6 +11,17 @@ When the user wants a prompt to paste into another AI builder, the spec **is** t
 | **v0** | "Next.js App Router + Tailwind + shadcn/ui; framer-motion for animation." | v0 is conservative with motion unless asked; spell out every animation. |
 | **Cursor / Claude Code** | The user's existing stack, or "a single index.html, no build step". | Can follow very long specs; include the file structure. |
 | **Manus / Kimi / Google AI Studio** | "Build a single standalone index.html (inline CSS and JS, no build step)." | Agentic builders do best with one self-contained file and every asset URL spelled out. |
+
+**No-code builders with native 3D and motion.** These are for when the person wants to publish without code. The deliverable is the same spec (direction, tokens, copy, media, the one moment, the mobile fallback) plus the tool-specific notes:
+
+| Tool | Best for | Notes |
+|---|---|---|
+| **Dora** (dora.run) | 3D objects as native page elements, with a scroll-timeline editor; can generate a first draft from a prompt | Spell out the one 3D object and its scroll path. Rebuild the generated palette and type from the tokens. Check the phone layout, because 3D-heavy sections get heavy on mobile. |
+| **Webild** (webild.io) | A complete multi-section site with hosting from one prompt | Give the soul brief, exact copy and the tokens up front; its defaults are its own house look. Then refine section by section in chat. |
+| **Wix Studio + Interactive Studio** (INSYNC apps: **Spline Control** for scroll-driven Spline scenes, **Motion Flow** for scroll-controlled video, **Aura Suite** for UI effects) | Agency sites on Wix that need scroll-driven 3D or video without WebGL code | Build the scene in Spline and paste its production URL into Spline Control. Keep one scroll-driven moment per page and give it a still fallback. Spline also documents a plain embed for Wix Studio. |
+| **Claude Design** (Anthropic) | Visual-first front-end prototypes from a prompt or sketch | Good for exploring directions fast. Hand the chosen one to code with this skill's spec. |
+
+Whatever the tool, publish, then run `scripts/shoot.py <url> shots --axe` on the live URL. Its output gets the same jury review as code.
 
 **Rules for any builder:**
 1. **Exact media URLs.** Paste every URL in full, with what it's for and how it's positioned. Builders invent media if you're vague.

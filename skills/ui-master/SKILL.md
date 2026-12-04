@@ -31,20 +31,45 @@ These come from real feedback ("its not responsive at all", "a boring simple des
    - **A dark theme with real depth:** a near-black tinted toward the accent, a brighter accent than the light theme uses, and a faint lit gradient at the top of the page.
    All of it honours `prefers-reduced-motion` and keeps text contrast. Ask yourself whether someone would screenshot this screen to show a friend. If not, the moment isn't strong enough yet.
 
+## Use the library (required for every build or redesign, apps included)
+
+Real feedback: "it has stuff but it does not use it, what good is that for". The skill holds studied material the person collected by hand: reels, a 64-work portfolio, award sites, finished designs and media. Material that is never opened is worth nothing. Before planning tokens (method step 3), open **every** catalog below and pick from each, for the surfaces where it belongs. An app is not exempt: its hero or value moment, landing page, onboarding, empty states and controls are where this material goes.
+
+| Catalog | What it holds | Pick at least |
+|---|---|---|
+| `references/backgrounds.md` | 22 textured backgrounds from a reel | one material for the hero or landing page (the product's own world) |
+| `references/techniques/INDEX.md` | 58 tested hero and section recipes | one type or text motion, and one scroll or section reveal |
+| `references/signature-effects.md` | 10 signature effects from a reel | one for a landing page, or a written reason it doesn't fit |
+| `references/living-subject.md` | Budarina's 64 works: subject-as-interface, tactile light UI, gallery shell | one idea (often §6 tactile controls for apps) |
+| `examples/INDEX.md` + `media/sheet-*.jpg` | finished designs and real hosted media | a reference to start a landing page from; look at the contact sheets |
+| `references/libraries.md` | GSAP, Lenis, React Bits, 21st.dev, Astryx, Hairline | the right tool per job, or the platform (CSS) and why |
+
+Write a **Library picks** table in the plan: catalog → the item picked → where it goes → why it fits the soul (or why every item was rejected, naming them). Apply the picks with the recipe's own values, adapted to the product's tokens. The report carries the same table. A report without it means the work isn't done.
+
+## Use the bundled tools (required, not optional)
+
+Real feedback: "you are not using any tools that was recommended". Opinions and hand-rolled scripts miss things these tools catch. On their first real run, they found big screens still broken in the light theme and 13 unlabelled dropdowns that every hand check had passed. For any build, redesign or review, run all three and name them in the report:
+
+1. **Design database:** `python3 scripts/search.py` with `--domain product`, `color`, `typography`, `chart` and `ux`, plus `--stack <detected stack>`, before planning tokens (method step 3). For each recommendation, write down whether you follow it or deliberately deviate for the product's soul, and why.
+2. **Screenshot QA with accessibility:** `python3 scripts/shoot.py <url> shots --axe` (wide, desktop, tablet and phone, with overflow, empty-band, console and axe reports), once in light and once with `--dark`. If the app is behind a lock or login, add `--mock '<glob>=<json>'` instead of changing the person's real settings. It needs Python Playwright: if `import playwright` fails, create a throwaway environment (`python3 -m venv <scratch>/pwenv && <scratch>/pwenv/bin/pip install playwright`). With Chrome installed, no browser download is needed. Never accept the screenshot-only fallback as a test.
+3. **axe on every page and section, not just the first screen** (inject `axe-core` with a browser tool). axe reports colour contrast as "incomplete" over gradients, so also compute the contrast of every text token on every surface from the hex values in both themes.
+
+Report a **Tools used** line: which commands ran, what each found and what changed because of it.
+
 ## Route the request
 
 Do only the steps the request needs. Read a reference file only when its row applies.
 
 | Request | Do | Load |
 |---|---|---|
-| Build a new app screen, dashboard or component | Soul → direction → plan with intent → build → alive → test | `soul.md`, `direction.md`, `intent.md`, `passes.md`, `alive.md`, `testing.md` |
+| Build a new app screen, dashboard or component | Soul → direction → library picks → plan with intent → build → alive → test | `soul.md`, `direction.md`, the library catalogs (above), `intent.md`, `passes.md`, `alive.md`, `testing.md` |
 | "Make it feel alive", animations that mean something, micro-interactions, transitions | Motion vocabulary from the product's verbs, heartbeat, continuity | `alive.md`, then `motion.md` |
 | "Design it like Apple / Meta / Linear / Stripe", or learning from the best products | Take each one's principle, not its look | `benchmarks.md` |
 | Test, QA or "make sure it's perfect" | The full protocol, with evidence | `testing.md` |
 | Build a landing page, hero, portfolio or marketing site (new or redesign) | Soul → direction → pick a real reference → make it theirs → build → test and jury review | `landing.md` (+ `conversion.md` for a full page or its copy), then `techniques/INDEX.md` for any effect |
 | A hero people remember and share, an interactive or "award-level" site, a creative portfolio or works gallery, tactile light product UI | One subject, one verb, quiet chrome; asset pipeline; sound; gallery shell | `living-subject.md` (with `landing.md`) |
 | A prompt or spec for Lovable, Bolt, v0, Cursor, Manus or AI Studio | Landing steps 1–3, then the spec template | `builders.md` |
-| Redesign, unslop, "make it look less AI" | Soul → audit → decide how much to change → direction → passes → alive → test | `soul.md`, `direction.md` (tells), `passes.md`, `alive.md`, `testing.md` |
+| Redesign, unslop, "make it look less AI" | Soul → audit → decide how much to change → direction → library picks → passes → alive → test | `soul.md`, `direction.md` (tells), the library catalogs (above), `passes.md`, `alive.md`, `testing.md` |
 | Review or critique a design | Critique format; name the UX law each problem breaks | `reviews.md`, `laws.md` |
 | UX psychology: why a layout works, grouping, choices, defaults, onboarding, progress, flows | The 20 Laws of UX as checkable rules | `laws.md` |
 | Accessibility audit | WCAG pass and audit format | `a11y.md`, `reviews.md` |
@@ -64,11 +89,11 @@ Do the steps the request needs (small fixes skip to step 5), but never skip step
 
 1. **Immerse and find the soul** (`soul.md`). Run the product and use it like its person would, with real data, and screenshot each step. Read the data model, routes, README, copy and commits to learn its nouns, verbs and voice. Note who uses it, where and how they feel. Study two or three neighbours and one great product from another field (`benchmarks.md`). Then write the **soul brief**: essence, person (before → after feeling), verbs, world, heartbeat, value moment, personality, "never" list, truth to dramatise. If you only have a live URL, save it with `node scripts/snapshot.mjs <url> out/original.html` (add `--dark` or `--light`). If you only have a screenshot, rebuild it as one static HTML file first.
 2. **Direction from the soul** (`direction.md`). Translate the brief into the five-line direction (product, character, world, moments, signature) and the soul → layer table (colour meaning, type voice, shape, texture, a motion for each verb, copy voice). For a redesign, also audit the current screen against the tells. Show the soul brief, audit and direction, and wait for a yes before editing, unless the user said "just do it".
-3. **Plan with intent** (`intent.md`). Plan the tokens: 4–6 colours, each with a written meaning; type roles and scale; spacing; radius; the motion personality (curve, durations, overshoot or not); the motion vocabulary (one motion per verb). Keep the intent ledger: one line per component (job, form, motion, brief line). Then ask whether you'd produce this plan for any similar product, and revise whatever would.
+3. **Library picks, then plan with intent** (`intent.md`). First open every catalog in "Use the library" and write the Library picks table. Plan the tokens: 4–6 colours, each with a written meaning; type roles and scale; spacing; radius; the motion personality (curve, durations, overshoot or not); the motion vocabulary (one motion per verb). Keep the intent ledger: one line per component (job, form, motion, brief line). Then ask whether you'd produce this plan for any similar product, and revise whatever would.
 4. **Build in passes** (`passes.md`): spacing → colour → icons → copy → type → layout → details → visuals → motion. Each law in `laws.md` names the pass where it is checked. Finish each pass across the whole screen before starting the next. Keep the product's features, content and section order. Build responsive from the first line, not as a fix at the end.
 5. **Make it alive** (`alive.md`, technical rules in `motion.md`). Add the verb motions, the heartbeat (ambient motion only on what is genuinely live), instant press and hover response, continuity (shared-element and View Transitions, layout animation, numbers that tween), one entrance on the value moment, context awareness (theme, device, preferences), and earned, on-brand delight where the soul allows it.
 6. **Test rigorously** (`testing.md`). The matrix (360 to 2560, both themes, reduced motion, keyboard, touch, 200% zoom, slow network); data states (empty, one, many, extreme, loading, error, stale); press every control; capture motion mid-flight; accessibility; performance; the soul check, the intent ledger, Nielsen's heuristics and the five-person jury; regression (the project's tests, type check and lint). Fix what it finds and re-test. `python3 scripts/shoot.py <file-or-url> shots/` gives wide, desktop, tablet, mobile and first-paint shots plus a QA report.
-7. **Report** in the `testing.md` format: the soul in one line and how the design expresses it, what changed, what was tested and how (with counts), what testing caught and fixed, and what wasn't checked.
+7. **Report** in the `testing.md` format, including the **Library picks** table and the **Tools used** line: the soul in one line and how the design expresses it, what changed, what was tested and how (with counts), what testing caught and fixed, and what wasn't checked.
 
 ## Decisions that are already made
 

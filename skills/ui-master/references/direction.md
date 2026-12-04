@@ -2,7 +2,7 @@
 
 ## The five-line direction
 
-Write these before touching anything. Derive each line from what the product does and who uses it.
+Write the soul brief first (`soul.md`); the direction is its translation into design. Derive each line from what the product does and who uses it, and point each line back to the brief.
 
 - **Product.** What it does and for whom, in one plain sentence. If the brief doesn't say, propose one subject, audience and main job, and confirm it.
 - **Character.** Two or three concrete words, such as `calm, exact, a little warm`. Banned: clean, modern, sleek, minimal, premium. They describe every template.
@@ -35,7 +35,7 @@ Audit first, using the tells below. List each one with where it lives.
 - The same type scale on every project → a scale chosen for this content.
 
 **Surfaces and colour**
-- Hue gradients on surfaces, buttons or the active nav item; gradient text; coloured glows or shadows; radial blobs; neon borders → remove them. Depth comes from surface steps and hairlines.
+- Hue gradients on surfaces, buttons or the active nav item; gradient text; coloured glows or shadows; radial blobs; neon borders → remove them. Depth comes from surface steps and hairlines. This is about the chrome (nav, buttons, every card at once). The hero moment may use a single-hue accent aurora, a faint glow on the one series that matters, and a pointer light; that is the budgeted richness, not a tell.
 - Five near-identical text tints → three text roles from one ramp.
 - Everything highlighted → one accent, used once or twice per screen.
 - Glass cards with a coloured shadow → a plain raised surface with a hairline.

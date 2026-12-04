@@ -1,5 +1,7 @@
 # Motion, gestures and materials
 
+What to animate and why (a motion vocabulary from the product's verbs, the heartbeat, continuity, delight) is in `alive.md`. This file is how: durations, easing, springs, gestures and accessibility.
+
 Motion exists to show what changed and to answer what the person did. An interface feels alive when motion:
 - starts from the current on-screen value
 - inherits the person's velocity and projects momentum forward

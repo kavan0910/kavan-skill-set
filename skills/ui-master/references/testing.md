@@ -61,6 +61,7 @@ Each must look designed, keep the layout and give the person a next step.
 - Interrupt: click again mid-transition, drag a sheet and reverse. Nothing snaps or gets stuck.
 - Reduced motion: everything is still usable, transitions become cross-fades, and ambient motion stops.
 - Ambient motion appears only on genuinely live elements and stops when the state ends.
+- An intro or hero opening: run the checks in `hero-reveals.md` § Verify. The headline is readable by 2.2s; any key, click or scroll skips; a same-tab reload doesn't replay; the page is complete with scripts off and under reduced motion.
 
 ## 5. Accessibility (WCAG 2.2 AA)
 

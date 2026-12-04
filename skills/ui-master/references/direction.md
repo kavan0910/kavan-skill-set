@@ -67,6 +67,7 @@ Audit first, using the tells below. List each one with where it lives.
 - Gradient logo tile → the wordmark plus a flat mark.
 
 **Heroes**
+- The AI hero: a big headline, one line of text, two buttons and a row of logos, all on the first frame → one of the seven openings in `hero-reveals.md`, chosen from the product's world.
 - A pill badge above the headline, everything centred, three or more buttons, avatar rows, floating orbs or grids → one primary and one secondary action, an asymmetric split or a scene, and one real visual.
 
 **Motion**

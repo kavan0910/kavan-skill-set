@@ -9,7 +9,8 @@ Code recipes for landing pages and heroes, from MotionSites (MIT). 58 tested rec
 - **Related files, so nothing is built twice:**
   - full textured backgrounds (halftone images, grainy gradients, dot grids, fluted glass and 18 more) → `../backgrounds.md`; §8 of `surfaces-and-buttons.md` here is only the thin overlay version (grain over video, noise in type);
   - product-driven three.js and matter.js signature effects (particle scatter, exploded view, gravity page and more) → `../signature-effects.md`;
-  - springs, gestures and material rules for app UI → `../motion.md`.
+  - springs, gestures and material rules for app UI → `../motion.md`;
+  - whole hero openings and intro reveals (expanding frame, shrinking hero, logo, type and circle reveals) with the shared skip-and-fallback harness → `../hero-reveals.md`. Use one of those for the opening, then these recipes for the parts.
 
 ## Techniques
 

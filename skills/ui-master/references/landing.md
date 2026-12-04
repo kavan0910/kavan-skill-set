@@ -29,6 +29,7 @@ Keep the reference's structure, layout, motion and level of detail. Replace ever
 - **Strip the reference's tells.** Examples often use ALL-CAPS tracked eyebrows, mono labels everywhere, "→" on every link, 800–900 mega type or gradient text. Under this skill's quality floor, keep one only when it encodes something true for this product (see "Decisions" in `SKILL.md`).
 - **Signature:** keep the reference's one memorable moment and tune it to the brand. To choose a different one, use `living-subject.md` (a subject the visitor acts on: look, reveal, transform, travel into, rotate), `signature-effects.md` (ten product-driven three.js and matter.js effects) or a technique from `techniques/INDEX.md`. Either way, use one per page.
 - **Media:** see §6.
+- **Opening (required):** choose one of the seven openings in `hero-reveals.md` from the product's world, and name it in the Library picks. The reference's own entrance counts only if it already is one. A first frame of a headline, one line, two buttons and a logo row is the AI hero, so never ship it as the opening.
 
 ## 4. Build
 
@@ -64,6 +65,7 @@ These are hero-specific values. The general spacing, colour, type and motion val
 - Grain: an SVG noise layer at 3–15% kills video banding (`techniques/surfaces-and-buttons.md` §8). Full textured backgrounds are in `backgrounds.md`.
 
 **Entrance**
+- If the page has an opening from `hero-reveals.md`, it replaces this default and uses the safety harness there (skip on any input, once per session, nothing hidden without JS). Otherwise:
 - Order: nav → H1 → sub → CTA → secondary strip, 0.1–0.2s apart, done by about 1.5s. Base move: opacity plus translateY 20–30px (optionally blur 10px → 0), 0.6–1.1s, `cubic-bezier(.22,1,.36,1)`.
 - Media fades in over about 500ms on `loadeddata`, and/or settles from scale 1.06 to 1 over 1.8s. The media is the ambient motion; nothing else loops.
 - The rest state must be visible if JS fails. Nothing stays at opacity 0.

@@ -1,6 +1,6 @@
 ---
 name: ui-master
-description: All UI and UX work, done like a world-class product designer: first understand the product's soul (people, purpose, verbs, world, what is live), then design every colour, component and animation to express it, make it feel alive, and test it rigorously at every size, theme and state. Build or redesign pages, app screens, dashboards and components; award-level landing pages, heroes and portfolios; interactive heroes; prompts for Lovable, Bolt, v0 or Cursor; unslop AI-looking UI. Covers reviews, WCAG audits, motion and springs, View Transitions, type, colour, layout, icons, UX copy, design systems, screenshot QA, Laws of UX, three.js effects, 58 hero techniques, GSAP and textured backgrounds. Use it whenever a task changes how something looks, moves, reads or is interacted with.
+description: All UI and UX work, done like a world-class product designer: first understand the product's soul (people, purpose, verbs, world, what is live), then design every colour, component and animation to express it, make it feel alive, and test it rigorously at every size, theme and state. Build or redesign pages, app screens, dashboards and components; award-level landing pages, heroes and portfolios; interactive heroes; prompts for Lovable, Bolt, v0 or Cursor; unslop AI-looking UI. Covers reviews, WCAG audits, motion and springs, View Transitions, type, colour, layout, icons, UX copy, design systems, screenshot QA, Laws of UX, three.js effects, seven studied hero openings and intro reveals (expanding frame, shrinking hero, logo, type and circle reveals), 58 hero techniques, GSAP and textured backgrounds. Use it whenever a task changes how something looks, moves, reads or is interacted with.
 ---
 
 # UI Master
@@ -38,6 +38,7 @@ Real feedback: "it has stuff but it does not use it, what good is that for". The
 | Catalog | What it holds | Pick at least |
 |---|---|---|
 | `references/backgrounds.md` | 22 textured backgrounds from a reel | one material for the hero or landing page (the product's own world) |
+| `references/hero-reveals.md` | 7 hero openings studied on award sites (expanding frame, shrinking hero, mark and swipe, bold type, abstract-shape video, logo reveal, circle reveal), with a tested safety harness | one opening for every landing page or marketing hero, chosen from the product's world; app screens write "n/a: value-moment entrance" |
 | `references/techniques/INDEX.md` | 58 tested hero and section recipes | one type or text motion, and one scroll or section reveal |
 | `references/signature-effects.md` | 10 signature effects from a reel | one for a landing page, or a written reason it doesn't fit |
 | `references/living-subject.md` | Budarina's 64 works: subject-as-interface, tactile light UI, gallery shell | one idea (often §6 tactile controls for apps) |
@@ -66,7 +67,7 @@ Do only the steps the request needs. Read a reference file only when its row app
 | "Make it feel alive", animations that mean something, micro-interactions, transitions | Motion vocabulary from the product's verbs, heartbeat, continuity | `alive.md`, then `motion.md` |
 | "Design it like Apple / Meta / Linear / Stripe", or learning from the best products | Take each one's principle, not its look | `benchmarks.md` |
 | Test, QA or "make sure it's perfect" | The full protocol, with evidence | `testing.md` |
-| Build a landing page, hero, portfolio or marketing site (new or redesign) | Soul → direction → pick a real reference → make it theirs → build → test and jury review | `landing.md` (+ `conversion.md` for a full page or its copy), then `techniques/INDEX.md` for any effect |
+| Build a landing page, hero, portfolio or marketing site (new or redesign) | Soul → direction → pick a real reference → make it theirs → choose the hero opening → build → test and jury review | `landing.md` (+ `conversion.md` for a full page or its copy), `hero-reveals.md`, then `techniques/INDEX.md` for any effect |
 | A hero people remember and share, an interactive or "award-level" site, a creative portfolio or works gallery, tactile light product UI | One subject, one verb, quiet chrome; asset pipeline; sound; gallery shell | `living-subject.md` (with `landing.md`) |
 | A prompt or spec for Lovable, Bolt, v0, Cursor, Manus or AI Studio | Landing steps 1–3, then the spec template | `builders.md` |
 | Redesign, unslop, "make it look less AI" | Soul → audit → decide how much to change → direction → library picks → passes → alive → test | `soul.md`, `direction.md` (tells), the library catalogs (above), `passes.md`, `alive.md`, `testing.md` |
@@ -74,6 +75,7 @@ Do only the steps the request needs. Read a reference file only when its row app
 | UX psychology: why a layout works, grouping, choices, defaults, onboarding, progress, flows | The 20 Laws of UX as checkable rules | `laws.md` |
 | Accessibility audit | WCAG pass and audit format | `a11y.md`, `reviews.md` |
 | Motion, animation, gestures, sheets, drag, springs; hover lifts, ripples and cursor- or pointer-reactive effects | Motion rules (pointer-reactive section for hover and cursor effects) | `motion.md` |
+| An intro, preloader or loading screen, an opening sequence, a hero reveal, or "a hero that doesn't look AI" | Pick one of the seven openings from the product's world; use the safety harness | `hero-reveals.md` |
 | A specific hero technique: background video, loops, scrims, liquid glass, premium buttons, split or scramble text, scroll stages, stacking cards, marquees, carousels, 3D model, shader backdrop | Take the tested recipe; don't improvise | `techniques/INDEX.md` |
 | Smooth scroll, GSAP timelines or ScrollTrigger, SplitText, Flip, Vanta backgrounds, React Bits components; a ready component (21st.dev), a component system (Astryx) or a pointer-reactive line figure (Hairline) | Pick the library by the job; check each effect against the floor | `libraries.md` |
 | A signature hero effect, a "wow" moment, or one of: particle scatter, blueprint reveal, gravity page, exploded view, jelly scroll, page road, flavor spin, photo tunnel, spiral gallery, letter portal | Choose the effect from the product, then build it with a still fallback | `signature-effects.md`, then `motion.md` |

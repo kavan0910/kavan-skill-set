@@ -99,5 +99,7 @@ Tested:      widths <list> · themes <list> · reduced motion <y/n> · keyboard 
              interaction <what was pressed> · motion frames <when> · a11y <tool/result> · perf <numbers if measured>
              project tests <n passed> · type check <ok>
 Found+fixed: <issues the testing caught and how they were fixed>
+Library:     <catalog → item → where → why, one row per catalog; rejected items named with the reason>
+Tools used:  search.py <domains> → <followed / deviated, why> · shoot.py --axe (light + --dark) → <findings> · axe on <n> pages → <findings>
 Not checked: <honest list>
 ```

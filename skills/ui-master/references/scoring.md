@@ -1,0 +1,69 @@
+# Score to ten: the compulsory review loop
+
+Every build, redesign, component, landing page or product scene is scored, fixed and re-scored **until every criterion is 10 out of 10**. Work is not done, and must not be reported as done, before that. This replaces any "good enough" threshold elsewhere in this skill.
+
+Why it's compulsory: telling the agent "get it to 10 out of 10" makes it check its own work instead of stopping at the first plausible result (Meng To's workflow). A 10 only counts when someone hunting for faults finds nothing in the frames (Stageshow's review rule).
+
+## The ten criteria and what a 10 means
+
+| # | Criterion | 10 means (all of it) |
+|---|---|---|
+| 1 | **First glance** | In 3 seconds a stranger can say what this is, for whom, and what to do next. Their eye lands on the one thing that matters first. |
+| 2 | **Soul and signature** | It could only be this product: one memorable moment drawn from its world (`soul.md`, `direction.md`). Swap in another product's name and it no longer fits. |
+| 3 | **Typography** | Deliberate faces and a real scale, size-specific tracking, balanced line breaks (no single word alone on a line), comfortable line length, tabular figures where numbers align. |
+| 4 | **Composition and space** | Clear hierarchy, rhythm on the 4px grid with tighter gaps inside groups than between them, aligned edges, and focal content filling its frame. It holds at 360, 390, 768, 1024, 1440, 1920 and 2560 with no empty band and no overflow. |
+| 5 | **Colour and light** | Every colour has one meaning. Every text token passes contrast in both themes (computed, not guessed). The dark theme has real depth. The richness is budgeted to the moment. |
+| 6 | **Content and media** | Real, specific copy in the product's voice. Plausible data with odd final digits. Media that loads, plays and is framed well. No placeholder text, no invented facts. |
+| 7 | **Motion** | Every animation answers a verb or a state. It's clean mid-flight (frames prove it), interruptible, transform and opacity only, with a working reduced-motion version. Any intro passes `hero-reveals.md` § Verify. |
+| 8 | **Interaction and states** | Every control has been pressed and works, with hover, focus, active and disabled states. Data states (empty, one, many, extreme, loading, error) are designed. No dead links. |
+| 9 | **Accessibility** | axe reports zero violations on every page and section. Everything works by keyboard and screen reader, at 200% zoom, with motion off, with visible focus. |
+| 10 | **Polish** | Every finish check in `testing.md` §1c holds and no tell from `direction.md` remains: the CTAs line up, optical alignment, nested radii, no stray pixels. Nothing a demanding designer would screenshot and send back with "what is this?". |
+
+For a Stageshow product scene, criteria 2, 4, 7 and 10 are judged against Stageshow's own `references/verify.md` (framing first, then hierarchy and density, then motion, then polish), and the closest gold example.
+
+## Scoring rules
+
+- **Score from frames, not code.** Render first with `scripts/shoot.py` (wide, desktop, tablet, mobile, first paint, `--axe`, both themes), plus mid-animation frames and per-component shots (`testing.md` §1b). A score with no frame behind it doesn't count.
+- **Any score under 10 lists its findings.** Each finding names what you'd screenshot, the frame file, and the fix in one line with exact values.
+- **A 10 needs zero findings and names the frames that prove it.**
+- **Blockers cap the criterion at 5** until they're fixed: console errors, failed requests, horizontal overflow, an axe violation, placeholder copy, a broken layout at any width, text that fails contrast, a control that doesn't work.
+- **Use a fresh eye.** When the Agent tool is available, the score comes from a subagent. Give it only the frames, this file, `testing.md` §1c, the quality floor in `SKILL.md`, and a one-line brief. Never give it your plan or reasons. When no subagent is available, before scoring each criterion, write the three things a hostile reviewer would screenshot, and score only after checking each in a frame.
+- **Never inflate.** Don't lower the bar, redefine a criterion, call a flaw "intentional" without re-judging it in a frame, hide a finding, or round 9.5 up. A fabricated 10 is worse than an honest 8.
+
+## The loop
+
+1. **Render** everything above.
+2. **Score** all ten criteria, with findings.
+3. **Fix** every finding, lowest score first. Each fix uses exact values.
+4. **Re-render and re-score all ten,** not only the ones you touched, because fixes cause regressions.
+5. **Repeat until all ten are 10.** There is no round limit.
+
+- **When a score stalls:** if a criterion hasn't risen in two consecutive rounds, stop tweaking. Change the approach for it: a different composition, typeface pairing, technique from the library, or reference.
+- **The only valid pause:** a missing input only the person can provide, such as a real photo, a true number, a brand asset or a decision between two good directions. Ask for exactly that, mark the criterion "waiting on: …", and keep improving everything else. The loop resumes when the input arrives. Effort, time or difficulty is never a reason to stop.
+- **Pictures before building (Meng To):** for each new section, sketch two or three options first (ASCII wireframes, quick renders or reference stills), pick one and say why. A loop that starts from a weak composition takes far more rounds.
+
+## When you truly can't render
+
+First try every route: the `shoot.py` fallbacks, a browser tool, Python Playwright in a throwaway venv, or system Chrome. If nothing can render (a sandbox blocking browsers or package installs), the loop **still runs**. It doesn't get skipped:
+- Score every criterion **provisionally** from what can be checked without pixels:
+  - computed contrast for every token pair in both themes;
+  - structure (tags, IDs, ARIA references, landmarks);
+  - CSS rules against the quality floor and `testing.md` §1c;
+  - copy against the tells;
+  - a hostile line-by-line read of the markup at each breakpoint.
+- Mark each provisional score `P` (for example `9P`). Loop exactly as above until every criterion is `10P`.
+- Report it as **provisional, unverified**: list what pixels must still confirm, and give the exact commands for the person to render and finish the check (`shoot.py … --axe`, light and `--dark`). Never call provisional scores verified, and never report the work as finished without saying it's unverified.
+
+## Report
+
+Show the score history and the evidence:
+
+| Round | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Fixed this round |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 8 | 6 | 9 | 7 | 9 | 8 | 7 | 9 | 8 | 7 | (findings, one line each) |
+| … | | | | | | | | | | | |
+| final | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | the frames that prove each 10 |
+
+Then:
+- **Who scored:** a subagent or a self-review, and which frames were used.
+- **Reusable patterns:** offer to add any pattern that reached 10 and could be reused to the library (`examples/` or the right catalogue), with the person's OK. Meng To: "when something works, turn it into a skill".

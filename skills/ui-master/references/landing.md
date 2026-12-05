@@ -125,7 +125,7 @@ Open `shots/desktop.png`, `shots/mobile.png` and `shots/desktop-early.png` and l
 9. Copy
 10. Polish
 
-Aim for an average of 8 or more, with nothing under 7. Fix every blocker, then the **two weakest** scores, each with exact values ("H1 to clamp(56px,8vw,128px), −0.04em"). Shoot once more. Do a second round only if a blocker remains. If you can't take screenshots, say so; never claim the page was checked.
+These ten are the landing view of the criteria in `scoring.md`, and the same rule applies: **loop until every score is 10**. Fix every blocker and every finding with exact values ("H1 to clamp(56px,8vw,128px), −0.04em"), shoot again, re-score all ten, and repeat with no round limit. Use a fresh-eye subagent where available. If you can't take screenshots, say so, never claim the page was checked, and don't report it as done.
 
 ## 8. Deliver
 

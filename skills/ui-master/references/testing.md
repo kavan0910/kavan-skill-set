@@ -116,6 +116,7 @@ Targets on a mid-range phone profile: LCP under 2.5s, CLS under 0.1, INP under 2
   4. *An accessibility auditor:* can I use it by keyboard and screen reader, at 200% zoom, with motion off?
   5. *An award juror:* is there one memorable, well-executed idea that belongs to this product? Would someone screenshot it to show a friend?
 - Fix anything a juror would mark down, then re-check that part.
+- **Then score to ten** (`scoring.md`): the ten criteria from frames, the fresh-eye reviewer, and the loop until every one is 10. This is compulsory; the work isn't done before it.
 
 ## 8. Regression (don't break the product)
 
@@ -132,6 +133,7 @@ Tested:      widths <list> · themes <list> · reduced motion <y/n> · keyboard 
              interaction <what was pressed> · motion frames <when> · a11y <tool/result> · perf <numbers if measured>
              project tests <n passed> · type check <ok>
 Found+fixed: <issues the testing caught and how they were fixed>
+Score:       <round-by-round table of the ten criteria from scoring.md, ending with the all-10 final row and its evidence frames; who scored>
 Library:     <catalog → item → where → why, one row per catalog; rejected items named with the reason>
 Tools used:  search.py <domains> → <followed / deviated, why> · shoot.py --axe (light + --dark) → <findings> · axe on <n> pages → <findings>
 Not checked: <honest list>

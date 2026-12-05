@@ -16,6 +16,12 @@ so any machine gets the same behaviour.
 | `find-skills` | Helps discover and install more agent skills. | [vercel-labs/skills](https://github.com/vercel-labs/skills) |
 
 Third-party skills are vendored copies; check their upstream repos for updates.
+
+`ui-master` also works with **Stageshow** (faux product UI, by Benji Taylor), which isn't vendored here because it bundles third-party app icons and brand artwork. Install it from upstream:
+
+```sh
+npx skills add benjitaylor/skills --skill stageshow
+```
 `video-shotcraft` ships without `node_modules`: after installing, run `npm install` in
 `~/.claude/skills/video-shotcraft/workbench` before rendering videos.
 

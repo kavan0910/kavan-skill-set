@@ -1,6 +1,6 @@
 ---
 name: ui-master
-description: "All UI and UX work, done like a world-class product designer: first understand the product's soul (people, purpose, verbs, world, what is live), then design every colour, component and animation to express it, make it feel alive, and test it rigorously at every size, theme and state. Build or redesign pages, app screens, dashboards and components; award-level landing pages, heroes and portfolios; interactive heroes; prompts for Lovable, Bolt, v0, Cursor, Dora, Webild or Wix Studio (Spline); unslop AI-looking UI. Covers reviews, WCAG audits, motion and springs, View Transitions, type, colour, layout, icons, UX copy, design systems, screenshot QA, Laws of UX, three.js effects, a compulsory score-to-ten review loop, faux product UI via Stageshow, seven studied hero openings and intro reveals (expanding frame, shrinking hero, logo, type and circle reveals), 58 hero techniques, GSAP and textured backgrounds. Use it whenever a task changes how something looks, moves, reads or is interacted with."
+description: "All UI and UX work, done like a world-class product designer: first understand the product's soul (people, purpose, verbs, world, what is live), then design every colour, component and animation to express it, make it feel alive, and test it rigorously at every size, theme and state. Build or redesign pages, app screens, dashboards and components; award-level landing pages, heroes and portfolios; interactive heroes; prompts for Lovable, Bolt, v0, Cursor, Dora, Webild or Wix Studio (Spline); unslop AI-looking UI. Covers reviews, WCAG audits, motion and springs, View Transitions, type, colour, layout, icons, UX copy, design systems, screenshot QA, Laws of UX, three.js effects, a compulsory score-to-ten review loop, faux product UI via Stageshow, seven studied hero openings, 51 Hallmark themes, Astryx, Hairline and 21st.dev, 58 hero techniques, GSAP and textured backgrounds. Use it whenever a task changes how something looks, moves, reads or is interacted with."
 ---
 
 # UI Master
@@ -13,7 +13,7 @@ description: "All UI and UX work, done like a world-class product designer: firs
 1. **Understand before designing.** Find the soul first (`references/soul.md`). No visual decision is made before the soul brief exists.
 2. **Everything has an intent.** Each element, token and animation has a job and traces to a line of the brief (`references/intent.md`). Anything without a job goes.
 3. **Prove it.** Test at every size, theme, state and input, catch motion mid-flight, press every control, and report the evidence (`references/testing.md`). Nothing is "done" on one screenshot. **Audit every component on every page, one by one, in both themes and on a phone, with the person's real and awkward data** (`testing.md` §1b), not just the screen you changed. Unaudited cards are where "this still looks bad" comes from.
-4. **Score to ten, every time.** No UI task is finished until all ten criteria in `references/scoring.md` score 10/10 from rendered frames (or `10P` provisional, labelled unverified, when nothing can render). Your final reply **must contain the score-history table**, every round to the all-10 row. A reply without it means the work isn't done, so keep looping instead of replying.
+4. **Score to ten, every time.** No UI task is finished until all ten criteria in `references/scoring.md` score 10/10 from rendered frames (or `10P` provisional, labelled unverified, when nothing can render). Your final reply **must contain the score-history table**, every round to the all-10 row, followed by the **Fixed, with values** list and the **Hostile review** list (`scoring.md` § Report). A reply without it means the work isn't done, so keep looping instead of replying.
 
 ## Two failures people reject on sight
 
@@ -39,23 +39,31 @@ Real feedback: "it has stuff but it does not use it, what good is that for". The
 | Catalog | What it holds | Pick at least |
 |---|---|---|
 | `references/backgrounds.md` | 22 textured backgrounds from a reel | one material for the hero or landing page (the product's own world) |
+| `references/themes/` via `scripts/theme.py` | Hallmark's 51 complete themes: register, OKLCH tokens, type voice, materials, range | one theme adapted as the starting material for any landing page or new product UI (or a written reason to reject the top three) |
 | `references/hero-reveals.md` | 7 hero openings studied on award sites (expanding frame, shrinking hero, mark and swipe, bold type, abstract-shape video, logo reveal, circle reveal), with a tested safety harness | one opening for every landing page or marketing hero, chosen from the product's world; app screens write "n/a: value-moment entrance" |
 | `references/techniques/INDEX.md` | 58 tested hero and section recipes | one type or text motion, and one scroll or section reveal |
 | `references/signature-effects.md` | 10 signature effects from a reel | one for a landing page, or a written reason it doesn't fit |
 | `references/living-subject.md` | Budarina's 64 works: subject-as-interface, tactile light UI, gallery shell | one idea (often §6 tactile controls for apps) |
 | `examples/INDEX.md` + `media/sheet-*.jpg` | finished designs and real hosted media | a reference to start a landing page from; look at the contact sheets |
 | stageshow skill: `examples/` (gold scenes) + `kit/` | ~60 studied faux product UI scenes (windows, phones, bento grids, cursor demos) with a React kit and a filming tool | any product shot, feature card, bento or demo on a landing page; app screens write "n/a" |
-| `references/libraries.md` | GSAP, Lenis, React Bits, 21st.dev, Astryx, Hairline | the right tool per job, or the platform (CSS) and why |
+| `references/libraries.md` | GSAP, Lenis, React Bits, 21st.dev MCP, Astryx, Hairline, Spline | the right tool per job, and an explicit used or not-used line for 21st.dev, Astryx and Hairline (bundled tools, item 5) |
 
 Write a **Library picks** table in the plan: catalog → the item picked → where it goes → why it fits the soul (or why every item was rejected, naming them). Apply the picks with the recipe's own values, adapted to the product's tokens. The report carries the same table. A report without it means the work isn't done.
 
 ## Use the bundled tools (required, not optional)
 
-Real feedback: "you are not using any tools that was recommended". Opinions and hand-rolled scripts miss things these tools catch. On their first real run, they found big screens still broken in the light theme and 13 unlabelled dropdowns that every hand check had passed. For any build, redesign or review, run all three and name them in the report:
+Real feedback: "you are not using any tools that was recommended". Opinions and hand-rolled scripts miss things these tools catch. On their first real run, they found big screens still broken in the light theme and 13 unlabelled dropdowns that every hand check had passed. For any build, redesign or review, run all of them and name them in the report:
 
 1. **Design database:** `python3 scripts/search.py` with `--domain product`, `color`, `typography`, `chart` and `ux`, plus `--stack <detected stack>`, before planning tokens (method step 3). For each recommendation, write down whether you follow it or deliberately deviate for the product's soul, and why.
 2. **Screenshot QA with accessibility:** `python3 scripts/shoot.py <url> shots --axe` (wide, desktop, tablet and phone, with overflow, empty-band, console and axe reports), once in light and once with `--dark`. If the app is behind a lock or login, add `--mock '<glob>=<json>'` instead of changing the person's real settings. It needs Python Playwright: if `import playwright` fails, create a throwaway environment (`python3 -m venv <scratch>/pwenv && <scratch>/pwenv/bin/pip install playwright`). With Chrome installed, no browser download is needed. Never accept the screenshot-only fallback as a test.
 3. **axe on every page and section, not just the first screen** (inject `axe-core` with a browser tool). axe reports colour contrast as "incomplete" over gradients, so also compute the contrast of every text token on every surface from the hex values in both themes.
+4. **Theme picker (Hallmark's 51 themes):** `python3 scripts/theme.py "<product, audience and world words from the soul brief>"` before planning tokens. Read the top three files in `references/themes/`, then adapt one as starting material or reject all three with a reason (`references/themes/README.md`).
+5. **The design plugins, checked every time** (`references/libraries.md`). For each, write *used* (what and where) or *not used* (why) in the Library picks:
+   - **21st.dev MCP:** if its tools are connected (`mcp__21st*`), search it before hand-building any common component (pricing, nav, command menu, testimonial, table). Then restyle what it returns to the tokens. If it isn't connected, say so; the setup is `npx @21st-dev/cli@latest init --client claude` with a 21st.dev API key.
+   - **Astryx:** for any app or dashboard in React 19+, decide whether its accessible component system (`npx @astryxdesign/cli init`) should carry the UI, themed from the tokens.
+   - **Hairline:** for a developer-tool, infrastructure or hardware product, consider one pointer-reactive line figure as the moment (`npm i @lucasmarkes/hairline`). Its motion rules in `motion.md` apply to every hover effect regardless.
+   - **Hallmark:** its themes via the picker (item 4), and its floor rules, which are already in the quality floor.
+   - **Unslop:** its audit is this skill's redesign route (`direction.md` tells, then the nine passes in `passes.md`). Run it on every redesign, and on your own build before scoring.
 
 Report a **Tools used** line: which commands ran, what each found and what changed because of it.
 

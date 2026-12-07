@@ -64,6 +64,10 @@ Show the score history and the evidence:
 | … | | | | | | | | | | | |
 | final | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | the frames that prove each 10 |
 
+Under the table, two required lists. Without them the history doesn't count:
+- **Fixed, with values:** one line per fix in the form `what → from → to`, for example `H1 tracking → 0 → −0.03em`, `muted text → #8a8f98 (3.9:1) → #6b7079 (5.2:1)`, `card gap → 22px → 24px`.
+- **Hostile review:** who reviewed (a subagent, or yourself in hostile mode when no subagent is available). For each criterion that started below 10, the screenshots a hostile reviewer would have sent back, each with its frame file or code line and what was done about it.
+
 Then:
 - **Who scored:** a subagent or a self-review, and which frames were used.
 - **Reusable patterns:** offer to add any pattern that reached 10 and could be reused to the library (`examples/` or the right catalogue), with the person's OK. Meng To: "when something works, turn it into a skill".

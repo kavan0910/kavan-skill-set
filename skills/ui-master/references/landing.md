@@ -125,7 +125,7 @@ Open `shots/desktop.png`, `shots/mobile.png` and `shots/desktop-early.png` and l
 9. Copy
 10. Polish
 
-These ten are the landing view of the criteria in `scoring.md`, and the same rules apply: **loop until every score is 10, for 10 rounds at most**, with a recommendation card per criterion (why, how to reach 10, what to protect) and no score drop without a frame-backed cause (`scoring.md` § No score drops without a cause). Fix regressions first, then every blocker and finding with exact values ("H1 to clamp(56px,8vw,128px), −0.04em"), keep the protect lines intact, shoot again and re-score all ten. Use a fresh-eye subagent where available. If you can't take screenshots, say so, never claim the page was checked, and don't report it as done.
+These ten are the landing view of the criteria in `scoring.md`, and the same rules apply: **loop until every score is 10, for 10 rounds at most**, with a recommendation card per criterion (why, how to reach 10, what to protect) and no score drop without a frame-backed cause (`scoring.md` § No score drops without a cause). Fix regressions first, then every blocker and finding with exact values ("H1 to clamp(56px,8vw,128px), −0.04em"), keep the protect lines intact, shoot again, re-score all ten, and repeat until all are 10 or round 10 ends (then report the open findings as they are). Use a fresh-eye subagent where available. If you can't take screenshots, say so, never claim the page was checked, and don't report it as done.
 
 ## 8. Deliver
 

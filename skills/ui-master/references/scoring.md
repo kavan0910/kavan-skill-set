@@ -1,6 +1,6 @@
 # Score to ten: the compulsory review loop
 
-Every build, redesign, component, landing page or product scene is scored, fixed and re-scored **until every criterion is 10 out of 10**. Work is not done, and must not be reported as done, before that. This replaces any "good enough" threshold elsewhere in this skill.
+Every build, redesign, component, landing page or product scene is scored, fixed and re-scored **until every criterion is 10 out of 10, or for 10 rounds at most**, whichever comes first. Before either, the work is not done and must not be reported as done. This replaces any "good enough" threshold elsewhere in this skill.
 
 Why it's compulsory: telling the agent "get it to 10 out of 10" makes it check its own work instead of stopping at the first plausible result (Meng To's workflow). A 10 only counts when someone hunting for faults finds nothing in the frames (Stageshow's review rule).
 
@@ -36,7 +36,7 @@ For a Stageshow product scene, criteria 2, 4, 7 and 10 are judged against Stages
 2. **Score** all ten criteria, with findings.
 3. **Fix** every finding, lowest score first. Each fix uses exact values.
 4. **Re-render and re-score all ten,** not only the ones you touched, because fixes cause regressions.
-5. **Repeat until all ten are 10.** There is no round limit.
+5. **Repeat until all ten are 10, capped at 10 rounds.** Count rounds from the first scored render of this task. If round 10 ends with any criterion below 10, stop anyway: report the score history, the latest scores as they are (never inflated) and the open findings as a short list the person can choose to continue on. The person can lift the cap for a task by asking for more rounds.
 
 - **When a score stalls:** if a criterion hasn't risen in two consecutive rounds, stop tweaking. Change the approach for it: a different composition, typeface pairing, technique from the library, or reference.
 - **The only valid pause:** a missing input only the person can provide, such as a real photo, a true number, a brand asset or a decision between two good directions. Ask for exactly that, mark the criterion "waiting on: …", and keep improving everything else. The loop resumes when the input arrives. Effort, time or difficulty is never a reason to stop.

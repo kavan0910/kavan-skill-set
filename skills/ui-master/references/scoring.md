@@ -25,17 +25,45 @@ For a Stageshow product scene, criteria 2, 4, 7 and 10 are judged against Stages
 
 - **Score from frames, not code.** Render first with `scripts/shoot.py` (wide, desktop, tablet, mobile, first paint, `--axe`, both themes), plus mid-animation frames and per-component shots (`testing.md` §1b). A score with no frame behind it doesn't count.
 - **Any score under 10 lists its findings.** Each finding names what you'd screenshot, the frame file, and the fix in one line with exact values.
+- **Every criterion gets a recommendation card, including the 10s** (format in § Recommendation cards). The card says why the score is what it is, exactly what would make it a 10, and what must be protected because it is already earning points.
 - **A 10 needs zero findings and names the frames that prove it.**
 - **Blockers cap the criterion at 5** until they're fixed: console errors, failed requests, horizontal overflow, an axe violation, placeholder copy, a broken layout at any width, text that fails contrast, a control that doesn't work.
-- **Use a fresh eye.** When the Agent tool is available, the score comes from a subagent. Give it only the frames, this file, `testing.md` §1c, the quality floor in `SKILL.md`, and a one-line brief. Never give it your plan or reasons. When no subagent is available, before scoring each criterion, write the three things a hostile reviewer would screenshot, and score only after checking each in a frame.
+- **Use a fresh eye.** When the Agent tool is available, the score comes from a subagent. Give it only the frames, this file, `testing.md` §1c, the quality floor in `SKILL.md`, and a one-line brief. Never give it your plan or reasons. It sees last round's ledger only after its blind score, to reconcile drops (§ No score drops without a cause). When no subagent is available, before scoring each criterion, write the three things a hostile reviewer would screenshot, and score only after checking each in a frame.
 - **Never inflate.** Don't lower the bar, redefine a criterion, call a flaw "intentional" without re-judging it in a frame, hide a finding, or round 9.5 up. A fabricated 10 is worse than an honest 8.
+
+## Recommendation cards
+
+The reviewer returns one card per criterion, every round:
+
+```
+### 4 Composition and space: 8/10 (round 3 was 9)
+Why:      the cut-off console card (r4/zd-run.png); "Review" label touches the edge at 768 (r4/w768-top.png)
+To reach 10: show the whole card with 64px below it; clamp labels 16px inside the stage
+Protect:  two-column hero from 1280; no empty band at 2560 (r4/hero-w.png) — these earn the current points
+Drop:     regression — this round's stage-height change cut the card (was whole in r3/zd-run.png)
+```
+
+- **Why** names the frames. **To reach 10** gives fixes with exact values. A 10 still gets a card: its **Protect** line is what keeps it a 10.
+- **Drop** appears only when the score is lower than last round (see the next section).
+
+## No score drops without a cause
+
+Scores that fall between rounds for the same criterion usually mean a fix broke something, or the reviewer judged differently. Neither is acceptable. Keep a **review ledger** for the task (`review-ledger.md` next to the frames): per round, the ten scores, each card's **Protect** and **To reach 10** lines, and the frames.
+
+1. **Fix inside the protect lines.** Before changing anything, read the ledger. A fix that touches a protected item must say so and re-check that item in a new frame before the round is scored.
+2. **Protect check before re-scoring.** After fixing, re-render and confirm every **Protect** line from last round still holds, frame by frame. Anything that broke is repaired, or its change reverted, before the reviewer sees the round.
+3. **Score blind, then reconcile.** The fresh reviewer scores from the frames first, without the ledger. Then it gets last round's scores and cards, and every drop must be explained with one of:
+   - **Regression:** a change this round broke it. Name the frame before and after. It becomes the first fix next round, ahead of every other finding.
+   - **Late find:** the flaw was already in last round's frame. Name that frame. The new score stands, and last round's score is marked as misjudged in the ledger.
+   - No frame-backed cause means it was judging noise: the criterion keeps last round's score, and the reviewer notes what it was unsure about.
+4. **Same checklist every round.** The reviewer judges each criterion against the full "10 means" row above and the card's previous **To reach 10** items, so the same things are checked each round and the bar doesn't shift.
 
 ## The loop
 
 1. **Render** everything above.
-2. **Score** all ten criteria, with findings.
-3. **Fix** every finding, lowest score first. Each fix uses exact values.
-4. **Re-render and re-score all ten,** not only the ones you touched, because fixes cause regressions.
+2. **Score** all ten criteria, with findings and a recommendation card for each.
+3. **Fix** regressions first, then every other finding, lowest score first. Each fix uses exact values and stays inside the protect lines.
+4. **Run the protect check, then re-render and re-score all ten,** not only the ones you touched, and reconcile any drop against the ledger.
 5. **Repeat until all ten are 10, capped at 10 rounds.** Count rounds from the first scored render of this task. If round 10 ends with any criterion below 10, stop anyway: report the score history, the latest scores as they are (never inflated) and the open findings as a short list the person can choose to continue on. The person can lift the cap for a task by asking for more rounds.
 
 - **When a score stalls:** if a criterion hasn't risen in two consecutive rounds, stop tweaking. Change the approach for it: a different composition, typeface pairing, technique from the library, or reference.
@@ -69,5 +97,7 @@ Under the table, two required lists. Without them the history doesn't count:
 - **Hostile review:** who reviewed (a subagent, or yourself in hostile mode when no subagent is available). For each criterion that started below 10, the screenshots a hostile reviewer would have sent back, each with its frame file or code line and what was done about it.
 
 Then:
+- **Recommendation cards** for the final round, so the person sees why each criterion scored what it did and how to take it to 10.
+- **Drops:** each drop in the history with its cause (regression or late find).
 - **Who scored:** a subagent or a self-review, and which frames were used.
 - **Reusable patterns:** offer to add any pattern that reached 10 and could be reused to the library (`examples/` or the right catalogue), with the person's OK. Meng To: "when something works, turn it into a skill".

@@ -1,0 +1,5 @@
+node_modules/
+out/
+# your own media (hook clip, logo, music) stays local
+public/*
+!public/.gitkeep

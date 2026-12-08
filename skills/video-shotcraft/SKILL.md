@@ -1,6 +1,6 @@
 ---
 name: video-shotcraft
-description: Create cinematic product videos from frontend projects or webpages with Remotion, real page captures, shot cards, the Ink Press template, beat sync and sound design. Use for full product promos, reproducing Ink Press, single shot-card effects, or finding, adding, replacing and aligning sound effects in an existing product video or shot, including candidate-only SFX searches. 用真实页面、镜头卡与 Ink Press 模板制作产品宣传片；用户要求用 video-shotcraft 做视频、复刻模板、制作单镜头，或给已完成的产品片/镜头找音效候选、加音效、换音效、对齐声音时使用。
+description: Create cinematic product videos and vertical "hire-me" brand-motion reels (Instagram/TikTok 9:16, selfie hook + letterboxed motion-design showcase of a company's products, beat-synced) from frontend projects, webpages or a brand brief with Remotion, real page captures, shot cards, the Ink Press template, beat sync and sound design. Use for full product promos, reproducing Ink Press, single shot-card effects, or finding, adding, replacing and aligning sound effects in an existing product video or shot, including candidate-only SFX searches. 用真实页面、镜头卡与 Ink Press 模板制作产品宣传片；用户要求用 video-shotcraft 做视频、复刻模板、制作单镜头，或给已完成的产品片/镜头找音效候选、加音效、换音效、对齐声音时使用。
 ---
 
 # video-shotcraft：电影感产品视频制作
@@ -9,6 +9,17 @@ description: Create cinematic product videos from frontend projects or webpages 
 画廊）、一支已验收的完整宣传片模板、可复用组件、Freesound 音效选材工具与 BGM 备选、六阶段工作流。
 当前 focus 是 web/桌面产品宣传片，但镜头卡本身是通用动效词汇——
 也可以单独抽卡做任意视频里的单个镜头。
+
+## Hire-me / brand-motion reel (check this first)
+
+If the user asks for a video "like that reel", a **hire-me reel**, a vertical/Instagram/TikTok
+**motion-design reel** pitching or showcasing a company (e.g. "<Company> will you hire me as
+your video editor"), or a polished 9:16 reel of a brand's AI/product UI: this is the user's
+preferred default outcome. Read `references/hire-me-reel.md` in full and build from the
+ready-made Remotion project `reel/` (edit `reel/src/config.ts`, measure music, adapt scenes,
+QA, render). Don't offer the three promo modes below and don't start from Ink Press.
+Ask once, in a single message, only for missing inputs (brand, hook clip, products to
+feature, music); if the user says "just make it", use the defaults and continue.
 
 ## 调用时先判断任务范围
 
@@ -222,6 +233,7 @@ node workbench/scripts/open.mjs <成片工程目录>   # 链接工程 → 起 de
 
 | 时机 | 读 |
 |------|----|
+| Hire-me / vertical brand-motion reel | references/hire-me-reel.md + `reel/` project (config → music → scenes → QA → render) |
 | 项目启动且模式未定 | 最小只读检查，然后提供三种完整宣传片模式并推荐 |
 | 自主自由创作 | pipeline.md（Agent 自主完成阶段 0–7，不逐阶段等待确认） |
 | 共同创作 | guided-free-creation.md（确认阶段 0–3），再从 pipeline.md 阶段 4 继续 |

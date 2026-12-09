@@ -1,5 +1,7 @@
 # 3D & WebGL
 
+**Contents** (read only the section you need): 1. Real 3D model hero (Three.js + GLB) · 2. Animated shader backdrop (swirl + pointer chroma blob + fluted glass + grain)
+
 Real-time 3D models and shader backdrops. Both are **heavy**: use one per page, as the signature, and always ship a static fallback.
 
 **Conventions.** Single-file, no build step. Pin library versions (`three@0.170.0`). Clamp the device pixel ratio, pause rendering off-screen, and render a still frame for `prefers-reduced-motion`. Opening the page over `file://` blocks model fetches, so serve it (`npx serve .` or `python3 -m http.server`) when testing; the fallback image appears otherwise.

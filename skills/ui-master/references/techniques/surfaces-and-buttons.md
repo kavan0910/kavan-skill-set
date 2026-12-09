@@ -1,5 +1,7 @@
 # Surfaces & buttons
 
+**Contents** (read only the section you need): 1. Liquid-glass surface (gradient hairline rim) · 2. Frosted glass UI kit over video (chips, accent badge, numbered panel, contact card) · 3. Premium button finishes (liquid-metal + sweep shine, halo pill, jewel pill) · 4. Text-roll button with rotating arrow chip · 5. Sliding-fill buttons (+ hard offset shadow) · 6. Animated gradient border ring (@property conic spin · hover ring) · 7. Media card hover: icon-to-label pill, zoom, frosted veil · 8. Texture overlays: film grain, noise inside type, halftone, dot grid
+
 Materials (glass, frost, grain) and the button and card finishes built on them.
 
 **Conventions.** Single-file, no build step, `*,*::before,*::after{box-sizing:border-box}`, dark page unless stated. Shared tokens (paste once):

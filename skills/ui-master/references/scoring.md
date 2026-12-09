@@ -1,8 +1,8 @@
-# Score to ten: the compulsory review loop
+# Score to ten: the review loop
 
-Every build, redesign, component, landing page or product scene is scored, fixed and re-scored **until every criterion is 10 out of 10, or for 10 rounds at most**, whichever comes first. Before either, the work is not done and must not be reported as done. This replaces any "good enough" threshold elsewhere in this skill.
+Every **full-tier** build, redesign, landing page or product scene (`SKILL.md` §1) is scored, fixed and re-scored **until every criterion is 10 out of 10, or for 10 rounds at most**, whichever comes first. Until then the work isn't reported as done. **Focused** renderable work runs one round, fixes what it finds and re-scores once (§ The loop still applies, capped at two rounds). Small fixes, questions and no-code directions skip the table and check against the quality floor.
 
-Why it's compulsory: telling the agent "get it to 10 out of 10" makes it check its own work instead of stopping at the first plausible result (Meng To's workflow). A 10 only counts when someone hunting for faults finds nothing in the frames (Stageshow's review rule).
+Why it matters: telling the agent "get it to 10 out of 10" makes it check its own work instead of stopping at the first plausible result (Meng To's workflow). A 10 only counts when someone hunting for faults finds nothing in the frames (Stageshow's review rule).
 
 ## The ten criteria and what a 10 means
 

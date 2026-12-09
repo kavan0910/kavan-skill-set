@@ -2,7 +2,7 @@
 
 51 complete design themes from Hallmark by Nutlope (MIT, https://github.com/Nutlope/hallmark), copied without their preview images. Each file holds a theme's register (what it is and is not), tokens (OKLCH colours, fonts, radii, rules), type voice, surfaces and materials, and its range (what it does without photographs).
 
-**How ui-master uses them (required for every build or redesign):**
+**How ui-master uses them (full-tier builds and redesigns, and every landing page):**
 1. Run `python3 scripts/theme.py "<product, audience, world words from the soul brief>"` and read the top three files.
 2. Pick the one whose material can carry this product, or reject all three with a reason in the Library picks.
 3. Treat the theme as starting material, not a finished design:

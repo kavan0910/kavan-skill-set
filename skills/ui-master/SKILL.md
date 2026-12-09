@@ -1,150 +1,116 @@
 ---
 name: ui-master
-description: "All UI and UX work, done like a world-class product designer: first understand the product's soul (people, purpose, verbs, world, what is live), then design every colour, component and animation to express it, make it feel alive, and test it rigorously at every size, theme and state. Build or redesign pages, app screens, dashboards and components; award-level landing pages, heroes and portfolios; interactive heroes; prompts for Lovable, Bolt, v0, Cursor, Dora, Webild or Wix Studio (Spline); unslop AI-looking UI. Covers reviews, WCAG audits, motion and springs, View Transitions, type, colour, layout, icons, UX copy, design systems, screenshot QA, Laws of UX, three.js effects, a compulsory score-to-ten review loop, faux product UI via Stageshow, seven studied hero openings, 51 Hallmark themes, Astryx, Hairline and 21st.dev, 58 hero techniques, GSAP and textured backgrounds. Use it whenever a task changes how something looks, moves, reads or is interacted with."
+description: "Product-designer workflow for any UI or UX work: build or redesign pages, app screens, dashboards, components, landing pages and heroes; design reviews and WCAG audits; motion, micro-interactions and springs; type, colour, layout, UX copy and design systems; unslop AI-looking UI; specs for AI site builders (Lovable, v0, Bolt, Cursor). Designs from the product's purpose, tests at every size and theme, and scores the result. Use it whenever a task changes how an interface looks, moves or reads, even a small fix: it scales its process to the task."
+compatibility: "Python 3 for scripts/ (search, theme, shoot). Screenshot QA needs Python Playwright (a throwaway venv works) or a browser tool. Optional: the stageshow skill (faux product UI), the 21st.dev MCP."
 ---
 
 # UI Master
 
-**Work as the best product designer alive would.** That designer doesn't start by moving pixels. They use the product, talk to its people (or read the evidence of them), find what it really is and how it should make someone feel, and only then design. Every colour, curve, word and animation they choose says something true about the product. The result feels alive and made by someone who loves it, because it was designed from its soul outward, then tested until it's right.
+Design like the best product designer alive: understand what the product is and who it's for, then make every colour, word and motion say something true about it, then prove it works. AI-made UI gives itself away through defaults nobody chose (even rhythm everywhere, the same type scale on every product, glows on the chrome, motion that means nothing). A great screen could only belong to this product. When the user's brief names a look, the brief wins.
 
-**The one rule: shape the UI around the soul of the product it shows, not around the model that built it.** AI-made UI gives itself away through defaults no one chose: even rhythm everywhere, the same type scale on every product, effects spread over the chrome, motion that means nothing. A great screen could only belong to this product. When the user's brief names a look, the brief wins.
+## 1. Size the task first
 
-**Four commitments run through everything:**
-1. **Understand before designing.** Find the soul first (`references/soul.md`). No visual decision is made before the soul brief exists.
-2. **Everything has an intent.** Each element, token and animation has a job and traces to a line of the brief (`references/intent.md`). Anything without a job goes.
-3. **Prove it.** Test at every size, theme, state and input, catch motion mid-flight, press every control, and report the evidence (`references/testing.md`). Nothing is "done" on one screenshot. **Audit every component on every page, one by one, in both themes and on a phone, with the person's real and awkward data** (`testing.md` §1b), not just the screen you changed. Unaudited cards are where "this still looks bad" comes from.
-4. **Score to ten, every time.** No UI task is finished until all ten criteria in `references/scoring.md` score 10/10 from rendered frames (or `10P` provisional, labelled unverified, when nothing can render), **or 10 scoring rounds have run**, whichever comes first. Your final reply **must contain the score-history table**, every round to the all-10 row or to round 10, followed by the **Fixed, with values** list and the **Hostile review** list (`scoring.md` § Report). Before either, keep looping instead of replying.
+The process exists to catch real problems, so its weight should match the work. Running the full method on a one-line fix wastes the person's time and tokens; running a quick check on a new landing page ships slop. Decide the tier before anything else, and say it in one line ("Tier: focused").
 
-## Two failures people reject on sight
+| Tier | What it covers | Do | Reply |
+|---|---|---|---|
+| **Small** | A tweak or fix to existing UI, a quick question, a single rule or value | Answer directly. Apply the **quality floor** (§6) to whatever you touch, and compute any contrast you change. No soul brief, catalogs or scoring loop. | The fix and its reason, briefly. Before/after values where they matter. |
+| **Focused** | One component or section, a motion or interaction recipe, a review or audit, a visual direction without code | Load only the references the route (§2) names. Short soul read (product, person, world, one signature). Floor plus template check. If you built something renderable, one scored review round (§5). | The work, the key decisions with values, and how it was checked (or what couldn't be). |
+| **Full** | A new page, screen, landing page or app, a redesign, or anything the person calls production, polished or award-level | The whole method (§3), library picks from `references/catalog.md`, the bundled tools (§4) and the score-to-ten loop (`references/scoring.md`). | The `testing.md` report: score history, fixes with values, hostile review, library picks, tools used. |
 
-These come from real feedback ("its not responsive at all", "a boring simple design... slop"). Check both before you report.
+When unsure between two tiers, take the larger one only if the result will ship to real users.
 
-1. **Responsive comes first, at every size, not only phones.** A layout that stops at 1200px and leaves half of a 2560px screen empty is broken, not "restrained". Design for 360, 390, 768, 1024, 1440, 1920 and 2560 from the start:
-   - Content width grows with the screen in steps (for example 1280 → 1600 at ≥1700px → 1960 at ≥2200px), and the gutters, card padding, chart heights and type sizes grow with it. Use `clamp()` for display type and key figures.
-   - A sidebar app keeps the content next to the sidebar or centred in the space left over. It never pins a narrow column to the left.
-   - Dense rows (tabs, months, chips) scroll sideways on a phone and keep the selected item in view.
-   - Verify with `scripts/shoot.py`, which shoots wide, desktop, tablet and mobile and reports `emptyBand: FAIL` when the text stops short of the right edge. It needs Python Playwright; without it you only get screenshots, so run the same check in a browser tool or look at the 2560 shot yourself. Also capture one frame part-way through the entrance animation, because broken animations only show mid-flight.
-2. **Quiet chrome does not mean a flat screen.** "Richness only in moments" is a budget, not a ban. A redesign that is only hairlines, grey cards and one green accent reads as unfinished. Every app redesign ships these:
-   - **A signature hero moment at the value moment** from the soul brief, such as the period summary or the portfolio total: a statement headline in the product's voice, depth drawn from the product's world (a masked texture of its material, light that follows its data, a lit edge), the key figures set big, and real data drawn in (sparklines with the open period marked).
-   - **One orchestrated entrance** built from the product's verb motions (`alive.md`): for a ledger, figures count and settle and lines draw in; for a deploy tool, a status line runs and resolves. Supporting cards follow in a 40–60ms stagger, about 1.5s in total.
-   - **Living surfaces that answer the pointer:** a soft light and border glow that follow the cursor on cards (hover-capable devices only), plus tactile press states.
-   - **Charts with a finish:** gradient fills, rounded bars, and the series that matters glowing faintly in the accent.
-   - **A dark theme with real depth:** a near-black tinted toward the accent, a brighter accent than the light theme uses, and a faint lit gradient at the top of the page.
-   All of it honours `prefers-reduced-motion` and keeps text contrast. Ask yourself whether someone would screenshot this screen to show a friend. If not, the moment isn't strong enough yet.
+## 2. Route the request
 
-## Use the library (required for every build or redesign, apps included)
+Read a reference only when its row applies, and only the sections you need (long files have a contents list).
 
-Real feedback: "it has stuff but it does not use it, what good is that for". The skill holds studied material the person collected by hand: reels, a 64-work portfolio, award sites, finished designs and media. Material that is never opened is worth nothing. Before planning tokens (method step 3), open **every** catalog below and pick from each, for the surfaces where it belongs. An app is not exempt: its hero or value moment, landing page, onboarding, empty states and controls are where this material goes.
+| Request | Load |
+|---|---|
+| New app screen, dashboard or component | `soul.md`, `direction.md`, `intent.md`, `passes.md`, `alive.md`, `testing.md` |
+| Redesign, unslop, "make it look less AI" | `soul.md`, `direction.md` (the tells), `passes.md`, `alive.md`, `testing.md` |
+| Landing page, hero, portfolio or marketing site | `landing.md` (+ `conversion.md` for a full page or its copy), `hero-reveals.md`, `catalog.md` |
+| Award-level or interactive hero, creative portfolio, tactile light product UI | `living-subject.md` with `landing.md` |
+| Intro, preloader or hero reveal | `hero-reveals.md` (use its safety harness) |
+| A named hero technique (background video, liquid glass, split text, stacking cards, marquee, 3D model, shader) | `techniques/INDEX.md`, then only that recipe |
+| Signature "wow" effect (particle scatter, exploded view, page road and the rest) | `signature-effects.md`, then `motion.md` |
+| Textured background, or a design that feels flat | `backgrounds.md` |
+| "Make it feel alive", meaningful animation, transitions | `alive.md`, then `motion.md` |
+| Motion, gestures, sheets, drag, springs, hover and pointer effects | `motion.md` |
+| GSAP, Lenis, Vanta, React Bits, 21st.dev, Astryx, Hairline, Spline | `libraries.md` |
+| Faux product UI: product shots, bento grids, cursor demos | the **stageshow** skill (if missing: `npx skills add benjitaylor/skills --skill stageshow`), then `scoring.md` with its `verify.md` |
+| Spec or prompt for Lovable, Bolt, v0, Cursor, Manus, AI Studio, or Dora, Webild, Wix Studio/Spline | `builders.md` |
+| "Like Apple / Linear / Stripe", learning from the best | `benchmarks.md` |
+| Review or critique | `reviews.md`, `laws.md` |
+| UX psychology, flows, onboarding, choices | `laws.md` |
+| Accessibility audit | `a11y.md`, `reviews.md` |
+| Test, QA, "make sure it's perfect" | `testing.md`, `scoring.md` |
+| Score or "get it to 10/10" | `scoring.md` |
+| UX copy (buttons, errors, empty states) | `passes.md` §4 |
+| Design system audit, documentation, handoff | `reviews.md` |
+| Arabic, Hebrew, Persian or Urdu UI | `rtl.md` (wins over the passes) |
+| Palette, font pairing, style, chart type or stack rules | the design database (§7) |
 
-| Catalog | What it holds | Pick at least |
-|---|---|---|
-| `references/backgrounds.md` | 22 textured backgrounds from a reel | one material for the hero or landing page (the product's own world) |
-| `references/themes/` via `scripts/theme.py` | Hallmark's 51 complete themes: register, OKLCH tokens, type voice, materials, range | one theme adapted as the starting material for any landing page or new product UI (or a written reason to reject the top three) |
-| `references/hero-reveals.md` | 7 hero openings studied on award sites (expanding frame, shrinking hero, mark and swipe, bold type, abstract-shape video, logo reveal, circle reveal), with a tested safety harness | one opening for every landing page or marketing hero, chosen from the product's world; app screens write "n/a: value-moment entrance" |
-| `references/techniques/INDEX.md` | 58 tested hero and section recipes | one type or text motion, and one scroll or section reveal |
-| `references/signature-effects.md` | 10 signature effects from a reel | one for a landing page, or a written reason it doesn't fit |
-| `references/living-subject.md` | Budarina's 64 works: subject-as-interface, tactile light UI, gallery shell | one idea (often §6 tactile controls for apps) |
-| `examples/INDEX.md` + `media/sheet-*.jpg` | finished designs and real hosted media | a reference to start a landing page from; look at the contact sheets |
-| stageshow skill: `examples/` (gold scenes) + `kit/` | ~60 studied faux product UI scenes (windows, phones, bento grids, cursor demos) with a React kit and a filming tool | any product shot, feature card, bento or demo on a landing page; app screens write "n/a" |
-| `references/libraries.md` | GSAP, Lenis, React Bits, 21st.dev MCP, Astryx, Hairline, Spline | the right tool per job, and an explicit used or not-used line for 21st.dev, Astryx and Hairline (bundled tools, item 5) |
+## 3. The method (full tier; focused work uses the steps its route needs)
 
-Write a **Library picks** table in the plan: catalog → the item picked → where it goes → why it fits the soul (or why every item was rejected, naming them). Apply the picks with the recipe's own values, adapted to the product's tokens. The report carries the same table. A report without it means the work isn't done.
+1. **Find the soul** (`soul.md`). Use the product as its person would, with real data. Read its data model, routes, README and copy for its nouns, verbs and voice. Write the soul brief: essence, person (before → after feeling), verbs, world, heartbeat (what is genuinely live), value moment, personality, "never" list. Without this, every later choice defaults to generic. With only a URL, save it with `node scripts/snapshot.mjs <url> out/original.html`.
+2. **Direction** (`direction.md`). Turn the brief into the five-line direction (product, character, world, moments, signature) and the soul → layer table (colour meaning, type voice, shape, texture, one motion per verb, copy voice). For a redesign, audit the current screen against the tells. If the redesign changes a live product's look a lot, show the brief and direction and wait for a yes; for a new build, keep going and show them in the report.
+3. **Library picks, then plan with intent** (`catalog.md`, `intent.md`). Choose from the catalog index and open only the recipes you pick; write the Library picks table. The library exists because hand-collected, tested material beats what a model invents from scratch, so a pick of "none" needs a named reason. Plan tokens: 4–6 colours, each with one meaning; type roles and scale; spacing; radius; motion personality; one motion per verb. Keep the intent ledger (one line per component: job, form, motion, brief line), then ask whether this plan would fit any similar product, and revise what would. Sketch two or three options for each new section before building, and say why you chose one.
+4. **Build in passes** (`passes.md`): spacing → colour → icons → copy → type → layout → details → visuals → motion, each across the whole screen before the next. Keep the product's features, content and order. Build responsive from the first line.
+5. **Make it alive** (`alive.md`, rules in `motion.md`): verb motions, a heartbeat only on what is live, instant press and hover response, continuity (shared elements, View Transitions, tweened numbers), one entrance on the value moment, earned delight.
+6. **Test** (`testing.md`): 360 to 2560, both themes, reduced motion, keyboard, touch, 200% zoom; data states (empty, one, many, extreme, loading, error, stale); press every control; catch motion mid-flight; audit each component on its own, in both themes and at phone width, with real and awkward data. One full-page screenshot hides broken cards.
+7. **Score to ten** (`scoring.md`) from rendered frames, fix, re-score; up to 10 rounds. Report honestly; never inflate.
+8. **Report** in the `testing.md` format.
 
-## Use the bundled tools (required, not optional)
+### Two failures people reject on sight (check both on full-tier work)
 
-Real feedback: "you are not using any tools that was recommended". Opinions and hand-rolled scripts miss things these tools catch. On their first real run, they found big screens still broken in the light theme and 13 unlabelled dropdowns that every hand check had passed. For any build, redesign or review, run all of them and name them in the report:
+- **Not responsive at every size.** A layout that stops at 1200px and leaves half of a 2560px screen empty is broken, not restrained. Content width grows in steps (for example 1280 → 1600 at ≥1700px → 1960 at ≥2200px) along with gutters, padding, chart heights and `clamp()` display type. Sidebar apps keep content beside the sidebar or centred in the remaining space. Dense rows (tabs, chips) scroll sideways on phones with the selected item in view. `scripts/shoot.py` flags `emptyBand: FAIL`.
+- **Quiet chrome read as a flat screen.** Restraint is a budget, not a ban: hairlines, grey cards and one accent read as unfinished. An app redesign needs a signature moment at the value moment (statement headline, depth from the product's world, key figures set big, real data drawn in), one orchestrated entrance from its verb motions (40–60ms stagger, about 1.5s total), surfaces that answer the pointer on hover-capable devices, charts with a finish, and a dark theme with real depth (near-black tinted toward the accent, a brighter accent). All of it honours reduced motion and keeps contrast. Test: would someone screenshot this to show a friend?
 
-1. **Design database:** `python3 scripts/search.py` with `--domain product`, `color`, `typography`, `chart` and `ux`, plus `--stack <detected stack>`, before planning tokens (method step 3). For each recommendation, write down whether you follow it or deliberately deviate for the product's soul, and why.
-2. **Screenshot QA with accessibility:** `python3 scripts/shoot.py <url> shots --axe` (wide, desktop, tablet and phone, with overflow, empty-band, console and axe reports), once in light and once with `--dark`. If the app is behind a lock or login, add `--mock '<glob>=<json>'` instead of changing the person's real settings. It needs Python Playwright: if `import playwright` fails, create a throwaway environment (`python3 -m venv <scratch>/pwenv && <scratch>/pwenv/bin/pip install playwright`). With Chrome installed, no browser download is needed. Never accept the screenshot-only fallback as a test.
-3. **axe on every page and section, not just the first screen** (inject `axe-core` with a browser tool). axe reports colour contrast as "incomplete" over gradients, so also compute the contrast of every text token on every surface from the hex values in both themes.
-4. **Theme picker (Hallmark's 51 themes):** `python3 scripts/theme.py "<product, audience and world words from the soul brief>"` before planning tokens. Read the top three files in `references/themes/`, then adapt one as starting material or reject all three with a reason (`references/themes/README.md`).
-5. **The design plugins, checked every time** (`references/libraries.md`). For each, write *used* (what and where) or *not used* (why) in the Library picks:
-   - **21st.dev MCP:** if its tools are connected (`mcp__21st*`), search it before hand-building any common component (pricing, nav, command menu, testimonial, table). Then restyle what it returns to the tokens. If it isn't connected, say so; the setup is `npx @21st-dev/cli@latest init --client claude` with a 21st.dev API key.
-   - **Astryx:** for any app or dashboard in React 19+, decide whether its accessible component system (`npx @astryxdesign/cli init`) should carry the UI, themed from the tokens.
-   - **Hairline:** for a developer-tool, infrastructure or hardware product, consider one pointer-reactive line figure as the moment (`npm i @lucasmarkes/hairline`). Its motion rules in `motion.md` apply to every hover effect regardless.
-   - **Hallmark:** its themes via the picker (item 4), and its floor rules, which are already in the quality floor.
-   - **Unslop:** its audit is this skill's redesign route (`direction.md` tells, then the nine passes in `passes.md`). Run it on every redesign, and on your own build before scoring.
+## 4. Bundled tools (full tier; focused when they fit)
 
-Report a **Tools used** line: which commands ran, what each found and what changed because of it.
+Hand checks miss things these catch: on their first run they found big screens broken in the light theme and 13 unlabelled dropdowns every manual check had passed. Run from this skill's folder or with absolute paths, and name each in the report's **Tools used** line with what it found.
 
-## Route the request
+- **Design database:** `python3 scripts/search.py "<query>" --domain product|color|typography|chart|ux` plus `--stack <detected stack>`, before planning tokens. Note where you follow or deliberately deviate, and why.
+- **Theme picker:** `python3 scripts/theme.py "<soul words>"`, then read the top three themes.
+- **Screenshot QA:** `python3 scripts/shoot.py <file-or-url> shots --axe`, once light and once `--dark` (wide, desktop, tablet, phone; overflow, empty band, console and axe). Behind a login, add `--mock '<glob>=<json>'` rather than changing real settings. If `import playwright` fails, make a throwaway venv (`python3 -m venv <scratch>/pw && <scratch>/pw/bin/pip install playwright`); system Chrome avoids a browser download. A screenshot-only fallback is not a test.
+- **axe on every page and section**, not just the first screen. axe marks contrast over gradients "incomplete", so also compute every text token on every surface in both themes.
+- **Plugins** (21st.dev, Astryx, Hairline): decide per `catalog.md` §9.
+- **Unslop audit:** the tells in `direction.md` then the passes, on every redesign and on your own build before scoring.
 
-Do only the steps the request needs. Read a reference file only when its row applies.
+## 5. Scoring by tier
 
-| Request | Do | Load |
-|---|---|---|
-| Build a new app screen, dashboard or component | Soul → direction → library picks → plan with intent → build → alive → test | `soul.md`, `direction.md`, the library catalogs (above), `intent.md`, `passes.md`, `alive.md`, `testing.md` |
-| "Make it feel alive", animations that mean something, micro-interactions, transitions | Motion vocabulary from the product's verbs, heartbeat, continuity | `alive.md`, then `motion.md` |
-| "Design it like Apple / Meta / Linear / Stripe", or learning from the best products | Take each one's principle, not its look | `benchmarks.md` |
-| Test, QA or "make sure it's perfect" | The full protocol, with evidence, then score to ten | `testing.md`, `scoring.md` |
-| Score, rate, grade or "get it to 10/10"; any final review | The ten criteria, the fresh-eye reviewer and the loop until every criterion is 10 (10 rounds at most) | `scoring.md` |
-| Faux or mocked product UI: a product shot, feature-card or docs-hero illustration, bento grid of the app, a cursor walkthrough or demo animation | Use the **stageshow** skill (install with `npx skills add benjitaylor/skills --skill stageshow` if it's missing). Then this skill's tokens, and score to ten with Stageshow's `verify.md` | stageshow `SKILL.md`, `scoring.md` |
-| Build a landing page, hero, portfolio or marketing site (new or redesign) | Soul → direction → pick a real reference → make it theirs → choose the hero opening → build → test and jury review | `landing.md` (+ `conversion.md` for a full page or its copy), `hero-reveals.md`, then `techniques/INDEX.md` for any effect |
-| A hero people remember and share, an interactive or "award-level" site, a creative portfolio or works gallery, tactile light product UI | One subject, one verb, quiet chrome; asset pipeline; sound; gallery shell | `living-subject.md` (with `landing.md`) |
-| A prompt or spec for Lovable, Bolt, v0, Cursor, Manus or AI Studio; or a no-code 3D builder (Dora, Webild, Wix Studio with Spline Control, Claude Design) | Landing steps 1–3, then the spec template and the tool's notes | `builders.md` |
-| Redesign, unslop, "make it look less AI" | Soul → audit → decide how much to change → direction → library picks → passes → alive → test | `soul.md`, `direction.md` (tells), the library catalogs (above), `passes.md`, `alive.md`, `testing.md` |
-| Review or critique a design | Critique format; name the UX law each problem breaks | `reviews.md`, `laws.md` |
-| UX psychology: why a layout works, grouping, choices, defaults, onboarding, progress, flows | The 20 Laws of UX as checkable rules | `laws.md` |
-| Accessibility audit | WCAG pass and audit format | `a11y.md`, `reviews.md` |
-| Motion, animation, gestures, sheets, drag, springs; hover lifts, ripples and cursor- or pointer-reactive effects | Motion rules (pointer-reactive section for hover and cursor effects) | `motion.md` |
-| An intro, preloader or loading screen, an opening sequence, a hero reveal, or "a hero that doesn't look AI" | Pick one of the seven openings from the product's world; use the safety harness | `hero-reveals.md` |
-| A specific hero technique: background video, loops, scrims, liquid glass, premium buttons, split or scramble text, scroll stages, stacking cards, marquees, carousels, 3D model, shader backdrop | Take the tested recipe; don't improvise | `techniques/INDEX.md` |
-| Smooth scroll, GSAP timelines or ScrollTrigger, SplitText, Flip, Vanta backgrounds, React Bits components; a ready component (21st.dev), a component system (Astryx) a pointer-reactive line figure (Hairline) or an interactive 3D scene designed in Spline | Pick the library by the job; check each effect against the floor | `libraries.md` |
-| A signature hero effect, a "wow" moment, or one of: particle scatter, blueprint reveal, gravity page, exploded view, jelly scroll, page road, flavor spin, photo tunnel, spiral gallery, letter portal | Choose the effect from the product, then build it with a still fallback | `signature-effects.md`, then `motion.md` |
-| A textured background, or a design that feels "flat": felt, fluted glass, thermal gradients, water ripples, speckled graphite, single-hue landscapes, blueprint grids, halftone, grainy gradients, grass, dithered images, paper, contour lines, cloud sky, pixel mosaics, lens distortion, stippled gradients, square-dot grids, blurred photos, iridescent shapes, impressionist paintings, ASCII | Choose the background from the product's world, then build it with plain cards on top | `backgrounds.md` |
-| UX copy: buttons, errors, empty states | Copy rules (the Copy pass) | `passes.md` §4 |
-| Design system: audit, document, extend; handoff spec | Templates | `reviews.md` |
-| Arabic, Hebrew, Persian or Urdu UI | RTL rules (they win over the passes) | `rtl.md` |
-| Need a palette, font pairing, style, chart type or stack rules | Search the database (below) | none |
+- **Full:** the complete loop in `scoring.md`: ten criteria scored from frames, a fresh-eye subagent reviewer when available, fix and re-score until all ten are 10 or 10 rounds have run. The final reply carries the score-history table, **Fixed, with values** and **Hostile review**. If nothing can render, score provisionally (`9P`) and say it's unverified.
+- **Focused, renderable work:** one round of the ten criteria with a hostile-reviewer list, fix what it finds, re-score once. Report the two rows.
+- **Small, questions, and no-code directions:** no scoring table. Check against the quality floor and say what you couldn't verify.
 
-## The method
+## 6. Decisions already made, and the quality floor
 
-Do the steps the request needs (small fixes skip to step 5), but never skip step 1 for a new design or a redesign, and never skip step 7: every piece of UI work, small fixes included, ends with the score-to-ten loop.
+These settle conflicts between the source skills; don't re-debate them.
 
-1. **Immerse and find the soul** (`soul.md`). Run the product and use it like its person would, with real data, and screenshot each step. Read the data model, routes, README, copy and commits to learn its nouns, verbs and voice. Note who uses it, where and how they feel. Study two or three neighbours and one great product from another field (`benchmarks.md`). Then write the **soul brief**: essence, person (before → after feeling), verbs, world, heartbeat, value moment, personality, "never" list, truth to dramatise. If you only have a live URL, save it with `node scripts/snapshot.mjs <url> out/original.html` (add `--dark` or `--light`). If you only have a screenshot, rebuild it as one static HTML file first.
-2. **Direction from the soul** (`direction.md`). Translate the brief into the five-line direction (product, character, world, moments, signature) and the soul → layer table (colour meaning, type voice, shape, texture, a motion for each verb, copy voice). For a redesign, also audit the current screen against the tells. Show the soul brief, audit and direction, and wait for a yes before editing, unless the user said "just do it".
-3. **Library picks, then plan with intent** (`intent.md`). First open every catalog in "Use the library" and write the Library picks table. Plan the tokens: 4–6 colours, each with a written meaning; type roles and scale; spacing; radius; the motion personality (curve, durations, overshoot or not); the motion vocabulary (one motion per verb). Keep the intent ledger: one line per component (job, form, motion, brief line). Then ask whether you'd produce this plan for any similar product, and revise whatever would. Before building each new section, sketch two or three options (ASCII wireframes, quick renders or reference stills), pick one and say why (`scoring.md`, "Pictures before building").
-4. **Build in passes** (`passes.md`): spacing → colour → icons → copy → type → layout → details → visuals → motion. Each law in `laws.md` names the pass where it is checked. Finish each pass across the whole screen before starting the next. Keep the product's features, content and section order. Build responsive from the first line, not as a fix at the end.
-5. **Make it alive** (`alive.md`, technical rules in `motion.md`). Add the verb motions, the heartbeat (ambient motion only on what is genuinely live), instant press and hover response, continuity (shared-element and View Transitions, layout animation, numbers that tween), one entrance on the value moment, context awareness (theme, device, preferences), and earned, on-brand delight where the soul allows it.
-6. **Test rigorously** (`testing.md`). The matrix (360 to 2560, both themes, reduced motion, keyboard, touch, 200% zoom, slow network); data states (empty, one, many, extreme, loading, error, stale); press every control; capture motion mid-flight; accessibility; performance; the soul check, the intent ledger, Nielsen's heuristics and the five-person jury; regression (the project's tests, type check and lint). Fix what it finds and re-test. `python3 scripts/shoot.py <file-or-url> shots/` gives wide, desktop, tablet, mobile and first-paint shots plus a QA report.
-7. **Score to ten (compulsory)** (`scoring.md`). Score all ten criteria from frames, with a fresh-eye subagent when available. The reviewer returns a recommendation card per criterion (why, how to reach 10, what to protect). Fix regressions first, then every finding without breaking what is protected, re-render and re-score everything, and explain any score drop with a frame (`scoring.md` § No score drops without a cause). Repeat until every criterion is 10/10, for **10 rounds at most**. At the cap, stop and report the honest scores and the open findings; the person can ask for more rounds. If a score stalls for two rounds, change the approach. Pause only for an input only the person can give. Never inflate a score. If nothing can render, the loop still runs on provisional scores (`10P`), reported as unverified, with the commands to finish the check.
-8. **Report** in the `testing.md` format, including the **Score history** (every round to the all-10 final or round 10, with evidence frames), the final **recommendation cards** and the cause of every score drop, the **Library picks** table and the **Tools used** line: the soul in one line and how the design expresses it, what changed, what was tested and how (with counts), what testing caught and fixed, and what wasn't checked.
+- **Richness goes in one or two product moments, never the chrome.** Chrome stays quiet: tinted neutrals, one accent on a few percent of the screen. App surfaces stay near-neutral; the world shows through the accent, charts and moments. Landing pages may tint surfaces.
+- **Structure is information.** Numbering only for real sequences, mono only for figures and meta, no ALL-CAPS tracked eyebrows, no "A · B · C" meta strings, no "→" on every link, unless it encodes something true.
+- **Landing pages start from a real reference** (`examples/` or MotionSites) plus real media, then replace its copy, tokens and tells (`landing.md`).
+- **Heroes may break the app rules, once.** Parallax, cursor effects, mega type or a scrubbed video, as the page's single signature, never in chrome or app surfaces. A signature effect is the page's **one orchestrated moment**, chosen because its mechanism acts out what the product does, with a still fallback.
+- **Textured backgrounds show the world**: one per page or section, on landing, hero, onboarding and empty states, never behind dense work; text sits on solid cards.
+- **Motion answers people.** One orchestrated moment on load (never zero on a redesign), no loops on things that aren't live, ambient motion only for real state. Springs critically damped by default; a little bounce only after a flick or throw. Interruptible beats scripted: animate from the current on-screen value.
+- **The soul decides; trends serve it.** View Transitions, scroll-driven animation, shaders and glass only when they express this product.
+- **Meaning over decoration.** Every colour has one meaning, every motion a trigger, every element a job. An effect that encodes nothing (a progress bar that's always full) goes.
+- **Real content.** Plausible data, no invented claims or features; ask before keeping unverifiable claims such as "10,000+ teams".
 
-## Decisions that are already made
+**Quality floor** (every tier, every time):
 
-These settle conflicts between the source skills, so don't re-debate them:
-- **Richness goes in one or two product moments, never in the chrome.** Chrome stays quiet: tinted neutrals, one accent covering a few percent of the screen. The moments must be genuinely rich, though: see "Two failures" above. Restraint everywhere means nothing stands out.
-- **App surfaces stay near-neutral.** The world shows through the accent, the charts and the moments. Landing pages may tint their surfaces.
-- **Structure is information.** Numbering only for real sequences. Mono only for figures and meta. No ALL-CAPS tracked eyebrows, no "A · B · C" meta strings, no "→" on every link. Use one of these only when it encodes something true for this product.
-- **Landing pages start from a real reference.** A finished design (MotionSites MCP or `examples/`) plus real media beats a blank page. Keep its structure and precision; replace its copy, tokens and tells (`landing.md`).
-- **Heroes may break the app rules, once.** Parallax, cursor effects, mega type or a scrubbed video are allowed as the page's single signature on a landing page. They are never allowed in chrome or on app surfaces.
-- **Signature effects are the one moment.** For a landing page, pick the effect from `signature-effects.md` (or a hero technique from `techniques/`) whose mechanism acts out what the product does, and use at most one per page. The user can name one; otherwise choose it yourself and say why. Server-rendered HTML shows a still, and slow phones keep it.
-- **Textured backgrounds show the world.** Pick the one from `backgrounds.md` that is the product's own material, building it from real data where you can. Use one per page or section, on landing, hero, onboarding and empty states, never behind dense app work. Text sits on solid cards or is measured against the busiest point.
-- **Motion answers people.** Exactly one orchestrated moment on load (never zero on a redesign). No loops on things that aren't live. Ambient motion only when it carries real state.
-- **Springs: no overshoot by default** (critically damped). Allow a little bounce only after a gesture that carried momentum, such as a flick or a throw.
-- **Interruptible beats scripted** for anything a person can touch. Animate from the current on-screen value.
-- **The soul decides; trends serve it.** Use the latest techniques (View Transitions, scroll-driven animation, springs, shaders, Liquid Glass-style materials) only when they express this product's soul. Fashion that doesn't fit is a tell.
-- **Meaning over decoration.** Every colour has one meaning, every motion has a trigger, every element has a job (`intent.md`).
-- **Measure before decorating.** If an effect doesn't encode information (for example, a progress bar that's always full), remove it.
-- **Real content.** Plausible data, no invented claims or features. Ask before keeping unverifiable claims such as "10,000+ teams".
+- **No tells:** hue-to-hue gradients, gradient text or glows on chrome · emoji as icons · greeting headlines ("Welcome back, Sam"; name the page or period) · exclamation marks or hype words (supercharge, seamless, unlock, AI-powered) · ALL-CAPS tracked labels · 800–900 heading weights · mixed number formats · `transition: all` or `hover:scale` on cards · off-grid spacing (13px, 22px).
+- Text contrast ≥ 4.5:1 (≥ 3:1 for large text, icons and control borders) in both themes, computed, not guessed.
+- Visible keyboard focus on everything interactive; tab order matches the visual order; every icon-only button has a label. Status never by colour alone.
+- Touch targets ≥ 44×44 (48dp Android), ≥ 8px apart; safe areas respected; inputs ≥ 16px on iOS.
+- 4px spacing grid; equal things get equal sizes; icons, labels and numbers align in columns; tabular figures where numbers compare. One icon set, one size and stroke.
+- Animate only transform and opacity. Honour `prefers-reduced-motion` (cross-fade instead of slide), and `prefers-reduced-transparency` and `prefers-contrast` where you use glass. Content is visible with scripts off: never ship `opacity:0` that only JavaScript undoes.
+- No empty band at 1920 and 2560; no horizontal scroll down to 360 (`overflow-x: clip` on `html` and `body`, never `hidden` or `100vw` widths; `minmax(0, 1fr)` on tracks holding media; `min-width: 0; overflow-wrap: break-word` on display headings). No card inside a card. Empty, loading and error states are designed.
+- **Template check:** swap in another product's name. If the screen still fits, push the copy, visual and signature harder.
 
-## Quality floor (check every time)
+## 7. Design database (search, don't read)
 
-- **Never ship these tells:** hue-to-hue gradients, gradient text or glows on chrome · emoji as icons · greeting headlines ("Welcome back, Sam") — name the page or period instead · exclamation marks or hype words (supercharge, seamless, unlock, AI-powered) · ALL-CAPS tracked labels · 800–900 heading weights · mixed number formats · `transition: all` or `hover:scale` on cards · off-grid spacing (13px, 22px).
-
-- Text contrast ≥ 4.5:1 (≥ 3:1 for large text, icons and control borders), in both themes.
-- Visible keyboard focus on everything interactive. Tab order matches what you see. Every icon-only button has a label.
-- Status never shown by colour alone: pair it with an icon or a word.
-- Touch targets ≥ 44×44 (48dp on Android), with ≥ 8px between them. Respect safe areas. Inputs ≥ 16px on iOS.
-- 4px spacing grid. Equal things get equal sizes. Icons, labels and numbers each align in one column.
-- One icon set at one size and stroke. No emoji as icons.
-- Animate only transform and opacity. Honour `prefers-reduced-motion` (cross-fade instead of slide), and `prefers-reduced-transparency` and `prefers-contrast` where you use glass. Reveals start visible: content must show with scripts off or failing, so never ship `opacity:0` that only JavaScript undoes.
-- Fills the screen at 1920 and 2560 with no empty band (the content width grows with the viewport), and at the other end responsive to 360px with no horizontal scroll: `overflow-x: clip` on `html` and `body` (never `hidden`, never `100vw` widths), `minmax(0, 1fr)` on grid tracks that hold media, and `min-width: 0; overflow-wrap: break-word` on display headings. No card inside a card. Empty, loading and error states are designed, not left blank.
-- **Template check:** swap in another product's name. If the screen still fits, push the direction harder in the copy, the visual and the signature detail.
-
-## Design database (search, don't read)
-
-`scripts/search.py` queries a local database: 80 styles, 194 product profiles, 74 font pairings, 141 UX rules, icons, GSAP presets, 25 chart types and 23 stack guides. Each query returns about 500 tokens, so search instead of guessing. Never read `data/` directly.
+`scripts/search.py` queries a local database (80 styles, 194 product profiles, 74 font pairings, 141 UX rules, icons, GSAP presets, 25 chart types, 23 stack guides). Each query returns about 500 tokens; never read `data/` directly.
 
 ```bash
 python3 scripts/search.py "<2-5 words, one intent>" --domain <ux|style|color|typography|google-fonts|product|landing|chart|icons|gsap|react|web>
@@ -152,8 +118,6 @@ python3 scripts/search.py "<keyword>" --stack <react|nextjs|vue|svelte|astro|swi
 python3 scripts/search.py "<product type + keywords>" --design-system [-p "Name"] [--variance 1-10 --motion 1-10 --density 1-10] [--tokens css|dtcg]
 ```
 
-Check the top result actually fits the product and platform. Retry once with a narrower query. If nothing fits, say the guidance is a fallback, not a database match. Detect the stack from the project (package.json, pubspec.yaml, Package.swift); never assume it. Run the commands from this skill's folder or use the absolute path.
+Check the top result fits the product and platform; retry once with a narrower query; if nothing fits, say the guidance is a fallback. Detect the stack from the project (package.json, pubspec.yaml, Package.swift); never assume it.
 
-## Credits
-
-This skill combines and condenses the sources listed in `CREDITS.md`, where their licences and required credits are kept.
+Sources, licences and credits: `CREDITS.md`.

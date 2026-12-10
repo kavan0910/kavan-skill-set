@@ -32,6 +32,7 @@ gsap.ticker.lagSmoothing(0);
 [greensock/GSAP](https://github.com/greensock/GSAP). Since Webflow's acquisition it is 100% free, including every former paid plugin, even for commercial use.
 - **Plugins worth knowing:** ScrollTrigger (scroll-linked timelines, pinning, scrub), SplitText (lines, words and characters, now with masking and screen-reader-safe output), Flip (animate layout changes), Observer (unified wheel, touch and pointer input), MorphSVG, MotionPath, Draggable. Register each with `gsap.registerPlugin(...)`.
 - **Version:** pin a current 3.x release (3.13 or later has the free plugins and the rewritten SplitText). Older pins in `techniques/` (`gsap@3.12.5`) work but lack those.
+- **Official GSAP skills (companion, load before writing GSAP):** `greensock/gsap-skills` (gsap-core, -timeline, -scrolltrigger, -plugins, -react, -frameworks, -performance, -utils) teach the current API, because models often write old GSAP that silently breaks. Install with `npx skills add greensock/gsap-skills`. For three.js, the companion is `cloudai-x/threejs-skills` (see `website-kit.md`).
 - **Presets:** `python3 scripts/search.py "<intent>" --domain gsap` returns tuned durations, eases and snippets from the database. Use it before writing tweens by hand.
 - **Rules:**
   - Animate transforms and opacity only (the floor).

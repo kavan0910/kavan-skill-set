@@ -1,5 +1,20 @@
 # Type & text motion
 
+## Contents
+- 1. Staggered blur-rise load choreography (+ settle-zoom media)
+- 2. Fail-safe entrance system with a motion vocabulary
+- 3. Word-by-word blur-in headline
+- 4. Split-text headline entrances (masked line/word pull-up · soft word rise · per-character cascade)
+- 5. Serif-italic accent words inside a headline
+- 6. Gradient-clipped text: static metallic and animated shine sweep
+- 7. Scramble / decode text (entrance + hover)
+- 8. Typewriter with zero-reflow caret, two-tone text and a depth-of-field lead-in
+- 9. Rotating word slot (zero-reflow)
+- 10. Scroll-linked word-by-word (or char-by-char) opacity reveal
+- 11. Giant display type as image (ghost word behind subject · edge-to-edge wordmark · watermark · scattered words)
+- 12. Geometric SVG wordmark assembly
+- 13. Count-up statistics & counter preloader
+
 Entrance choreography, headline effects, display type as image, and animated numbers.
 
 **Conventions.** Single-file, no build step, dark page unless stated. Shared tokens and helpers (paste once):

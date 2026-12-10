@@ -1,5 +1,14 @@
 # Scroll
 
+## Contents
+- 1. Viewport-triggered staggered reveal (+ directional corner decor)
+- 2. Sticky cinematic stage with CSS-variable choreography (scroll windows, split-frame parting, depth-of-field, tint)
+- 3. Panel slide-over hero + viewport-scaled scattered gallery + blend outro
+- 4. Pinned heading with counter-drifting parallax columns (+ single-element parallax)
+- 5. Sticky stacking cards that scale down
+- 6. Scroll-linked opposing marquee rows
+- 7. 3D tilted text crawl on scroll (spring-smoothed)
+
 Reveals, pinned stages, parallax and scroll-linked motion. (Scroll-scrubbed video lives in video-and-media.md; the scroll-linked word reveal in type-and-text-motion.md.)
 
 **Conventions.** Single-file, no build step. Shared tokens (paste once):

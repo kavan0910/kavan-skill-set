@@ -1,5 +1,16 @@
 # Video & media
 
+## Contents
+- 1. Cinematic background video layer (autoplay, HLS, off-screen pause, settle-in)
+- 2. Seamless video loop with rAF opacity fades (manual loop, optional playlist)
+- 3. Background-video framing & art direction
+- 4. Edge-blend scrims & text protection over video
+- 5. Progressive bottom blur (masked backdrop-filter)
+- 6. Cursor-scrubbed video (delta scrub · split dual-video)
+- 7. Scroll-scrubbed video with canvas frame cache
+- 8. Boomerang (ping-pong) video loop
+- 9. Crossfading multi-video scene switcher with adaptive text tone
+
 Background footage, loops, scrubbing and the overlays that keep text legible on top of it.
 
 **Conventions.** Every snippet runs in a single `index.html` with no build step. Code assumes `*,*::before,*::after{box-sizing:border-box}`, a dark page, and these shared tokens (paste once):

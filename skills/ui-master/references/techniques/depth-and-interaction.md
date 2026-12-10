@@ -1,5 +1,15 @@
 # Depth & interaction
 
+## Contents
+- 1. Depth carousel with role slots and background-colour crossfade
+- 2. Magnetic hover (element drifts toward the cursor)
+- 3. Pointer parallax depth layers
+- 4. Cursor-following spotlight reveal mask
+- 5. Cursor image trail
+- 6. Exclusion-blend overlay UI & custom cursor
+- 7. Orbit rings with counter-rotating avatars
+- 8. Sand-dissolve image transition (SVG turbulence) + auto-cycling index list
+
 Pointer-driven depth, cursor effects and interactive showcases.
 
 **Conventions.** Single-file, no build step, dark page unless stated. Shared tokens (paste once):

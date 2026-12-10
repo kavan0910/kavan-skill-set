@@ -1,0 +1,25 @@
+# Toolkit: how to run each required tool
+
+`SKILL.md` lists *which* tools run and when. This file is *how*: commands, flags, fallbacks and what to record. Each tool exists because hand checks missed what it catches. On its first real run, the screenshot QA found big screens still broken in the light theme and 13 unlabelled dropdowns that every hand check had passed.
+
+## Contents
+1. Design database · 2. Screenshot QA · 3. axe everywhere · 4. Theme picker · 5. Design plugins (21st.dev, Astryx, Hairline, Hallmark, Unslop) · 6. Impeccable slop detector · 7. Companion skills · 8. Book diagnostics · Reporting
+
+1. **Design database:** `python3 scripts/search.py` with `--domain product`, `color`, `typography`, `chart` and `ux`, plus `--stack <detected stack>`, before planning tokens (method step 3). For each recommendation, write down whether you follow it or deliberately deviate for the product's soul, and why.
+2. **Screenshot QA with accessibility:** `python3 scripts/shoot.py <url> shots --axe` (wide, desktop, tablet and phone, with overflow, empty-band, console and axe reports), once in light and once with `--dark`. If the app is behind a lock or login, add `--mock '<glob>=<json>'` instead of changing the person's real settings. It needs Python Playwright: if `import playwright` fails, create a throwaway environment (`python3 -m venv <scratch>/pwenv && <scratch>/pwenv/bin/pip install playwright`). With Chrome installed, no browser download is needed. Never accept the screenshot-only fallback as a test.
+3. **axe on every page and section, not just the first screen** (inject `axe-core` with a browser tool). axe reports colour contrast as "incomplete" over gradients, so also compute the contrast of every text token on every surface from the hex values in both themes.
+4. **Theme picker (Hallmark's 51 themes):** `python3 scripts/theme.py "<product, audience and world words from the soul brief>"` before planning tokens. Read the top three files in `references/themes/`, then adapt one as starting material or reject all three with a reason (`references/themes/README.md`).
+5. **The design plugins, checked every time** (`references/libraries.md`). For each, write *used* (what and where) or *not used* (why) in the Library picks:
+   - **21st.dev MCP:** if its tools are connected (`mcp__21st*`), search it before hand-building any common component (pricing, nav, command menu, testimonial, table). Then restyle what it returns to the tokens. If it isn't connected, say so; the setup is `npx @21st-dev/cli@latest init --client claude` with a 21st.dev API key.
+   - **Astryx:** for any app or dashboard in React 19+, decide whether its accessible component system (`npx @astryxdesign/cli init`) should carry the UI, themed from the tokens.
+   - **Hairline:** for a developer-tool, infrastructure or hardware product, consider one pointer-reactive line figure as the moment (`npm i @lucasmarkes/hairline`). Its motion rules in `motion.md` apply to every hover effect regardless.
+   - **Hallmark:** its themes via the picker (item 4), and its floor rules, which are already in the quality floor.
+   - **Unslop:** its audit is this skill's redesign route (`direction.md` tells, then the nine passes in `passes.md`). Run it on every redesign, and on your own build before scoring.
+
+6. **Impeccable slop detector** (`references/anti-slop/impeccable-rules.md`): `npx impeccable detect <url>` on the running page and `npx impeccable detect <src dir>` on the source, on every build and redesign, before scoring. Exit code 2 means findings; 1 means it couldn't scan (never clean). If the CLI can't run, walk all 63 rules by hand from that file, and say in the report that the check was manual. Then apply Meng To's `anti-slop/no-ai-design-slop.md` gate, and for a full review `anti-slop/audit-ai-design-slop.md`. Fix every finding or waive it with a reason from the soul brief.
+7. **Companion skills from the website kit** (`references/website-kit.md` §1). Before writing GSAP code, load the **GSAP skills**. Before writing three.js, load the **Three.js skills**. For press, hover, menu, sheet and toast motion and any animation review, load **Emil Kowalski's skills**. Check each is installed (`~/.claude/skills/` or `.claude/skills/`); if one is missing, give the user its install line from `website-kit.md` and carry on with this skill's own rules. Write *used* or *not needed* for each in the Library picks.
+8. **Book diagnostics** (`references/books/README.md`): run the Quick Diagnostic of every framework that applies (always Refactoring UI, Web Typography, UX Heuristics and the Steve Jobs review; Top Design for landing pages; Microinteractions, Everyday Things, Apple HIG and Lean UX when the surface matches). Report a **Frameworks** table (framework → score/10 → failed checks → fix). Anything below 8 is a scoring finding.
+
+## Reporting
+
+End every report with a **Tools used** line: which commands ran, what each found and what changed because of it. A tool that couldn't run is reported as *not run* with the reason and the command to run it; never as passed.

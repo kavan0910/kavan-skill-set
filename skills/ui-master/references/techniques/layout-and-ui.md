@@ -1,5 +1,18 @@
 # Layout & UI patterns
 
+## Contents
+- 1. Hero composition patterns
+- 2. Viewport-locked single-frame hero (height-based design units)
+- 3. Floating pill navigation
+- 4. Expanding glass capsule menu
+- 5. Mobile menu: burger morph + staggered overlay / drawer / bottom sheet
+- 6. Overlapping avatar trust cluster with pill
+- 7. Selectable chip group with spring check and auto-height summary
+- 8. In-page product UI mockup (app-window chrome)
+- 9. Desktop grid that becomes a mobile scroll-snap rail
+- 10. Seamless infinite marquee (logos, image strip, giant text) with edge-fade mask
+- 11. Infinite looping card slider (triple clone + instant re-centre)
+
 Hero compositions, navigation, menus, proof elements, carousels and other components.
 
 **Conventions.** Single-file, no build step, dark page unless stated. Shared tokens (paste once):

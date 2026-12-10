@@ -11,7 +11,7 @@ Source: Joanna Stoffregen's guide "9 Claude skills for websites that don't look 
 | 3 | **Impeccable** (`pbakaus/impeccable`, Apache-2.0) | Reviewer, after building | **Required tool:** `npx impeccable detect <url>` and `npx impeccable detect <src dir>` on every build and redesign, before scoring. If the CLI can't run, walk `anti-slop/impeccable-rules.md` (all 63 rules) by hand and say so. Its steering words (*bolder, quieter, distill, polish, harden, typeset, layout, colorize, delight*) are valid requests that map onto the passes in `passes.md`. |
 | 4 | **UI UX Pro Max** (`nextlevelbuilder/ui-ux-pro-max-skill`, MIT) | Designer, picking a direction | Already bundled as `scripts/search.py` + `data/` (styles, palettes, font pairs). Use it when the feeling is known but the route isn't ("calm and luxurious", "loud and playful"). |
 | 5 | **GSAP skills** (`greensock/gsap-skills`, MIT; official) | Animator | **Companion skill:** before writing any GSAP code, load it so the code uses current APIs (models often write old GSAP that silently breaks). It covers scroll-revealed words, parallax, pinned sections and timelines. Rules for when to use GSAP stay in `libraries.md`. |
-| 6 | **Emil Kowalski's skills** (`emilkowalski/skills`, MIT) | Animator | **Companion skill:** entrances, touch response, interruptible motion, and *when not to animate*. `apple-design` is already folded into `motion.md`. For buttons, menus, sheets, toasts and any animation review, load `review-animations`, `improve-animations`, `animation-vocabulary` or `interrupt-ui` as the job needs. |
+| 6 | **Emil Kowalski's skills** (`emilkowalski/skills`, MIT) | Animator | **Companion skill:** entrances, touch response, interruptible motion, and *when not to animate*. `apple-design` is already folded into `motion.md`. For buttons, menus, sheets, toasts and any animation review, load `animate`, `choreograph`, `gestures`, `review-animations`, `improve-animations`, `interrupt-ui` or `animation-vocabulary` as the job needs; `break-ui` joins the worst-case data tests. Install only the motion and testing skills: `emil-design-eng`, `apple-design`, `pick-ui-library` and `ask-emil` cover the same ground as ui-master as a whole and would compete with it for every UI request. |
 | 7 | **Three.js skills** (`cloudai-x/threejs-skills`, MIT) | Animator | **Companion skill:** any 3D on the page (objects that follow the pointer, a turning product, floating forms). Load `threejs-fundamentals` plus the topic skill (`-interaction`, `-performance`, `-react-three-fiber`, `-shaders` …) before writing three.js. |
 | 8 | **ThreeUI** (`MengTo/threeui`, MIT; browse threeui.com) | Library | **Catalogue:** 160+ ready 3D sections, backgrounds and landing pages. For a 3D hero or background, browse threeui.com, pick one, take its source (React: `npm install @designcodeio/threeui`) and fit it to the tokens. |
 | 9 | **Meng To's Skills** (`MengTo/Skills`, MIT) | Library | **Catalogue:** `mengto-catalog.md` indexes about 180 single-effect skills (liquid glass, ink reveals, rain on glass, 3D scroll tours, illustration styles). Pick the one effect the page needs, never the whole repo. Its `no-ai-design-slop` gate is bundled in `anti-slop/`. |
@@ -19,9 +19,10 @@ Source: Joanna Stoffregen's guide "9 Claude skills for websites that don't look 
 **Companion skills: check they're installed** (`~/.claude/skills/` or the project's `.claude/skills/`). If one is missing, give the user the install line and continue with this skill's own rules in the meantime:
 
 ```bash
-npx skills add greensock/gsap-skills
-npx skills@latest add emilkowalski/skills
-npx skills add cloudai-x/threejs-skills
+npx skills add greensock/gsap-skills -g -a claude-code -y
+npx skills@latest add emilkowalski/skills -g -a claude-code -y
+npx skills remove emil-design-eng apple-design pick-ui-library ask-emil -g -a claude-code -y   # keep ui-master the one design skill
+npx skills add cloudai-x/threejs-skills -g -a claude-code -y
 ```
 
 Install order when several are missing: designer first, then animator, then library, so a break is traceable.

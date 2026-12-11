@@ -2,7 +2,7 @@
 
 Ten large, interactive hero effects, taken from the reel "10 website effects AI won't add unless you ASK" (@ryannaghib, Nov 2026). Each one was shown on its own demo site. The original prompt was: *"Add one of these to my site with three.js. Keep it smooth, use a still image on slow phones."*
 
-A signature effect is the page's **one orchestrated moment** (see SKILL.md). Use one per page, in the hero or one story section, never in the chrome. It has to say something true about the product. If it would fit any other product, it is decoration, so pick another one or none.
+A signature effect is the page's **headline moment** (see SKILL.md and `motion-system.md`). Use one as the hero signature, plus at most two supporting ones with different mechanisms in story sections, in the hero or one story section, never in the chrome. It has to say something true about the product. If it would fit any other product, it is decoration, so pick another one or none.
 
 ## 1. Choose the effect from the product
 

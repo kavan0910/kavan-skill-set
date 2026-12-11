@@ -7,7 +7,7 @@ Source: Joanna Stoffregen's guide "9 Claude skills for websites that don't look 
 | # | Skill (repo, licence) | Role | How it's used here |
 |---|---|---|---|
 | 1 | **Frontend Design** (`anthropics/skills`, Apache-2.0) | Designer, before code | Already folded into this skill's direction method. It enforces the **design plan gate** (§2) before any code. |
-| 2 | **Taste** (`Leonxlnx/taste-skill`, MIT) | Designer, while building | Its rules apply during the build: real photos and real product screens (or honest placeholders), animation kept to a few strong moments, and the finished page opened in a browser at desktop and phone width (`scripts/shoot.py`). Not installed alongside ui-master, because two full design skills compete. |
+| 2 | **Taste** (`Leonxlnx/taste-skill`, MIT) | Designer, while building | Its rules apply during the build: real photos and real product screens (or honest placeholders), animation that is strong rather than scattered (motion density itself comes from `motion-system.md`), and the finished page opened in a browser at desktop and phone width (`scripts/shoot.py`). Not installed alongside ui-master, because two full design skills compete. |
 | 3 | **Impeccable** (`pbakaus/impeccable`, Apache-2.0) | Reviewer, after building | **Required tool:** `npx impeccable detect <url>` and `npx impeccable detect <src dir>` on every build and redesign, before scoring. If the CLI can't run, walk `anti-slop/impeccable-rules.md` (all 63 rules) by hand and say so. Its steering words (*bolder, quieter, distill, polish, harden, typeset, layout, colorize, delight*) are valid requests that map onto the passes in `passes.md`. |
 | 4 | **UI UX Pro Max** (`nextlevelbuilder/ui-ux-pro-max-skill`, MIT) | Designer, picking a direction | Already bundled as `scripts/search.py` + `data/` (styles, palettes, font pairs). Use it when the feeling is known but the route isn't ("calm and luxurious", "loud and playful"). |
 | 5 | **GSAP skills** (`greensock/gsap-skills`, MIT; official) | Animator | **Companion skill:** before writing any GSAP code, load it so the code uses current APIs (models often write old GSAP that silently breaks). It covers scroll-revealed words, parallax, pinned sections and timelines. Rules for when to use GSAP stay in `libraries.md`. |
@@ -45,7 +45,7 @@ When the user is in the loop on a new site, **show the plan and wait for an OK**
 
 - Real images only, or clearly labelled placeholders the user can swap.
 - No invented logos, numbers, customer names or reviews.
-- Animation only where it adds something; respect `prefers-reduced-motion` (the reduced branch shows the end state).
+- Motion is a core layer: all six layers of `motion-system.md`, each effect acting out the product; respect `prefers-reduced-motion` (the reduced branch shows the end state).
 - It must look good on a phone first; heavy 3D gets a still fallback on phones, save-data and no WebGL.
 - Motion: GSAP for scroll animation (with Lenis when the page is editorial, per `libraries.md`); Three.js or a ThreeUI section only when a section truly needs 3D.
 - Finish with the Impeccable review (§1, #3), fix what it finds, then show screenshots at desktop and phone width.

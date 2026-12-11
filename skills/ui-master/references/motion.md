@@ -9,7 +9,7 @@ Motion exists to show what changed and to answer what the person did. An interfa
 
 ## Two kinds of motion
 - **Answering motion** (user-triggered): opening, expanding, confirming, dragging. Welcome. It should be instant and continuous.
-- **Unprompted motion** (on load, ambient): spend it once. Use one orchestrated moment, or ambient motion only when it carries live state (a working indicator, a live status). Never loop decoration.
+- **Unprompted motion** (on load, ambient), on app surfaces: spend it once. (Websites follow `motion-system.md`, where motion is a core layer.) Use one orchestrated moment, or ambient motion only when it carries live state (a working indicator, a live status). Never loop decoration.
 
 ## Durations and easing (CSS)
 | Use | Duration | Notes |

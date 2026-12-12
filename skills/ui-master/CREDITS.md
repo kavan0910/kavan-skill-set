@@ -42,3 +42,6 @@ MIT licence notice for Hallmark: Copyright (c) 2026 Hallmark contributors. Permi
 MIT licence notice for Wondel.ai Skills: Copyright (c) 2025 Wondel.ai sp. z o.o. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the Software without restriction, subject to including this copyright and permission notice in all copies or substantial portions. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
 
 MIT licence notice for Meng To's Skills: Copyright (c) 2026 Meng To. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the Software without restriction, subject to including this copyright and permission notice in all copies or substantial portions. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+## Claude Motion Designer toolkit
+Curated by Artem Novitckii (novitckii.com/resources/claude-motion-designer/). Tools: cinetic (Leonxlnx, MIT), reanimate (Niaz Morshed, MIT), motionmaxxing (Tejas Makwana, Apache-2.0), librosa (ISC), WhisperX (Max Bain, BSD-2). See `references/motion-designer.md`.

@@ -50,8 +50,11 @@ Real feedback shaped this section: "it has stuff but it does not use it, what go
 | the **stageshow** skill (`examples/`, `kit/`) | any product shot, feature card, bento or demo; apps write "n/a" |
 | `references/website-kit.md` + `references/motion-system.md` | for websites: the reference site, the design plan, and an effect for each of the six motion layers |
 | `references/libraries.md` | the library per job; a used or not-used line for 21st.dev, Astryx and Hairline |
+| `references/motion-designer.md` | Claude Motion Designer toolkit: cinetic, reanimate, motionmaxxing, librosa, WhisperX | **always read on any task with motion, a hero, an intro, a demo or video**; write a used or not-used line for each tool in the Library picks |
 
 **Tools: run each one and name it** in the report's **Tools used** line. Commands, flags and fallbacks are in `references/toolkit.md`.
+
+**Always-on: Claude Motion Designer toolkit.** On every task with motion, a hero, an intro, a demo or a video, read `references/motion-designer.md` (cinetic, reanimate, motionmaxxing, librosa, WhisperX) and put a used or not-used line for each in the report. Never skip it.
 
 | # | Tool | When |
 |---|---|---|

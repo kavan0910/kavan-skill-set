@@ -1,6 +1,6 @@
 # Laws of UX: the why behind the rules
 
-Twenty design-psychology laws, each turned into a rule you can check. Use them two ways:
+Twenty-nine design-psychology laws, each turned into a rule you can check. Use them two ways:
 - **While building:** run the check in the pass named on each law.
 - **In reviews:** name the law a problem breaks, so the fix has a reason ("Breaks proximity: the label sits 24px from its field and 8px from the next one").
 
@@ -39,6 +39,20 @@ Where another file already enforces a law, that file holds the values; this file
 | **Default effect** | Keep whatever is pre-selected | Make the pre-selected option the one that is best for the user, never a dark pattern: no pre-ticked marketing boxes, no costly upgrades selected by default | Details |
 | **Parkinson's law** | Let a task expand to fill the time it seems to need | Make tasks quicker than people expect: autofill, short forms, one-tap actions, and say how long a task takes ("About 2 minutes") | Copy |
 
+## Speed, targets and expectations
+
+| Law | What people do | Rule | Pass |
+|---|---|---|---|
+| **Fitts's law** | Take longer to hit targets that are small or far away | The main action is large and near where the eye and hand already are. Targets at least 44px, 8px apart. A destructive action never sits right beside the main one | Layout |
+| **Hick's law** | Decide more slowly as choices grow in number and complexity | Few choices at each step, one of them recommended. Group long menus. Split a big decision into small ones | Layout |
+| **Jakob's law** | Expect your product to work like the others they use | Use the familiar pattern for navigation, search, tables, forms and dialogs. Spend novelty on the signature moment, never on basic controls | Layout |
+| **Miller's law** | Hold only a few items in mind at once | Chunk content into small labelled groups. The number seven is not a menu limit: visible options do not have to be remembered | Layout |
+| **Doherty threshold** | Stay in flow when the system answers within about 400ms | Acknowledge every press at once (within 100ms). Use optimistic updates and skeletons. Never let an animation delay the result | Motion |
+| **Postel's law** | Type things in many formats and make mistakes | Accept any reasonable input and tidy it. Say what is wrong next to the field, keep what was typed, offer undo | Copy |
+| **Selective attention** | Look only for what serves their goal and ignore what looks like an advert | Put status and errors where the person is already looking. Never move or change something important outside that area without a cue there | Layout |
+| **Mental models** | Carry an idea of how the thing works | Use the words people use for the objects, in the order they meet them. No internal or system names in the interface | Copy |
+| **Flow** | Lose focus when interrupted or when the next step is unclear | After every action show what happened and what comes next. No blocking dialog where an undo will do | Details |
+
 ## Motivation and emotion
 
 | Law | What people do | Rule | Pass |
@@ -54,3 +68,4 @@ Where another file already enforces a law, that file holds the values; this file
 
 ---
 Source: the 20 principles in a reel by Charles Liu (@charles.unemployed, 2026-11-22), which draws on Jon Yablonski's Laws of UX (lawsofux.com). The rules above are written for this skill.
+The nine rows under "Speed, targets and expectations" (added 2026-12-21) are common knowledge from the same field, not taken from a reel.

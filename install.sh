@@ -25,5 +25,10 @@ for t in "${targets[@]}"; do
     echo "installed $name -> $t/$name"
   done
 done
+# Claude Code subagent definitions
+if [ -d "$HERE/agents" ]; then
+  mkdir -p "$BASE/.claude/agents"
+  for a in "$HERE"/agents/*.md; do cp "$a" "$BASE/.claude/agents/"; echo "installed subagent $(basename "$a" .md) -> $BASE/.claude/agents/"; done
+fi
 command -v node >/dev/null || echo "note: lavish needs Node (npx -y lavish-axi). Install Node first."
 echo "Done. Start a new Claude Code session, then try /grill-me or /lavish."

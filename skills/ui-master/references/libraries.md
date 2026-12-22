@@ -1,5 +1,7 @@
 # Animation libraries: Lenis, GSAP, Vanta, React Bits
 
+> **The full 20-tool motion and 3D stack (Three.js, GSAP, Spline, Rive, Motion, React Three Fiber, Lenis, Lottie, WebGL, shaders, OGL, Theatre.js, React Bits, Aceternity UI, Magic UI, shadcn/ui, PixiJS, p5.js, Babylon.js, Anime.js) lives in the `web-motion-stack` skill: `~/.claude/skills/web-motion-stack/`. Load it with the Skill tool on every website with motion. This file keeps the quality-floor view of Lenis, GSAP, Vanta and React Bits; that skill picks the tool per job, gives tested recipes and a QA script.**
+
 Four free GitHub libraries cover most premium web motion. Pick by the job, not by the demo, and run every result through the quality floor in `SKILL.md`. A library effect that breaks a rule is still a tell.
 
 | Job | Use | Not for |

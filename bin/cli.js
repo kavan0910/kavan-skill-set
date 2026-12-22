@@ -6,6 +6,7 @@ const os = require("os");
 const path = require("path");
 
 const SKILLS = path.join(__dirname, "..", "skills");
+const SUBAGENTS = path.join(__dirname, "..", "agents"); // Claude Code subagent definitions (*.md)
 const HELP = `kavan-skill-set: install Kavan's Claude Code skill set
 
 Usage: npx kavan-skill-set [options]
@@ -14,7 +15,9 @@ Usage: npx kavan-skill-set [options]
   --project [DIR]  install into DIR/.claude/skills (default DIR: current directory)
   --agents         also install into the matching .agents/skills (Codex etc.)
   --only a,b       install only the named skills
-  --list           list the bundled skills and exit
+  --list           list the bundled skills and subagents, then exit
+
+Subagents in agents/ go to ~/.claude/agents (or DIR/.claude/agents); --only skips them.
   -h, --help       show this help
 `;
 
@@ -26,7 +29,11 @@ for (let i = 0; i < args.length; i++) {
   const a = args[i];
   if (a === "-h" || a === "--help") { console.log(HELP); process.exit(0); }
   else if (a === "--agents") agents = true;
-  else if (a === "--list") { console.log(fs.readdirSync(SKILLS).join("\n")); process.exit(0); }
+  else if (a === "--list") {
+    console.log(fs.readdirSync(SKILLS).join("\n"));
+    if (fs.existsSync(SUBAGENTS)) console.log(fs.readdirSync(SUBAGENTS).filter((f) => f.endsWith(".md")).map((f) => `${f.slice(0, -3)} (subagent)`).join("\n"));
+    process.exit(0);
+  }
   else if (a === "--project") {
     const next = args[i + 1];
     base = path.resolve(next && !next.startsWith("-") ? (i++, next) : ".");
@@ -51,6 +58,14 @@ for (const t of targets) {
     fs.rmSync(dest, { recursive: true, force: true });
     fs.cpSync(path.join(SKILLS, n), dest, { recursive: true });
     console.log(`installed ${n} -> ${dest}`);
+  }
+}
+if (!only && fs.existsSync(SUBAGENTS)) {
+  const dir = path.join(base, ".claude", "agents");
+  fs.mkdirSync(dir, { recursive: true });
+  for (const f of fs.readdirSync(SUBAGENTS).filter((f) => f.endsWith(".md"))) {
+    fs.copyFileSync(path.join(SUBAGENTS, f), path.join(dir, f));
+    console.log(`installed subagent ${f.slice(0, -3)} -> ${path.join(dir, f)}`);
   }
 }
 console.log("Lavish runs through `npx -y lavish-axi`, so it needs Node.");

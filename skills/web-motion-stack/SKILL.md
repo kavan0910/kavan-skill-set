@@ -40,11 +40,11 @@ Full table with install lines, weight, licences and "used / not used on the refe
 ## 2. How to use this skill
 
 1. Read the soul brief and plan from ui-master (method steps 1 to 3).
-2. In the **Library picks** table, add a **Motion stack** block: for each job above that the page needs, name the tool you chose and why, and for every row you skipped write one line (for example "Spline: no authored scene").
+2. In the **Library picks** table, add a **Motion stack** block: for each job above that the page needs, name the tool you chose and why. Leave out the rows the page doesn't need.
 3. Load the companion skills named in §1 before writing code with that tool.
 4. Build from `references/recipes.md`. Each recipe is tested and carries the failure modes found in practice. Do not improvise a pinned story, a Lenis setup or a three.js lifecycle.
 5. Run `python3 scripts/qa.py <url>` before scoring (see §4). Fix what it reports.
-6. In the final report, add a **Motion stack used** line: tools and skills actually loaded, tools skipped with a reason, and the qa.py result.
+6. In the final report, add a **Motion stack used** line: tools and skills actually loaded, and the qa.py result.
 
 ## 3. The quality floor still wins
 

@@ -1,8 +1,10 @@
-# Score to ten: the compulsory review loop
+# Score to ten: the review loop for full work
 
-Every build, redesign, component, landing page or product scene is scored, fixed and re-scored **until every criterion is 10 out of 10, or for 10 rounds at most**, whichever comes first. Before either, the work is not done and must not be reported as done. This replaces any "good enough" threshold elsewhere in this skill.
+This loop is for full work as `SKILL.md` § Size the work first defines it. A small edit gets one check and one fix pass, with no scores.
 
-Why it's compulsory: telling the agent "get it to 10 out of 10" makes it check its own work instead of stopping at the first plausible result (Meng To's workflow). A 10 only counts when someone hunting for faults finds nothing in the frames (Stageshow's review rule).
+Every new build, redesign, new component, landing page or product scene is scored, fixed and re-scored **until every criterion is 10 out of 10, or for 10 rounds at most**, whichever comes first. Before either, the work is not done and must not be reported as done. This replaces any "good enough" threshold elsewhere in this skill.
+
+Why full work needs it: telling the agent "get it to 10 out of 10" makes it check its own work instead of stopping at the first plausible result (Meng To's workflow). A 10 only counts when someone hunting for faults finds nothing in the frames (Stageshow's review rule).
 
 ## The ten criteria and what a 10 means
 
@@ -82,9 +84,9 @@ First try every route: the `shoot.py` fallbacks, a browser tool, Python Playwrig
 - Mark each provisional score `P` (for example `9P`). Loop exactly as above until every criterion is `10P`.
 - Report it as **provisional, unverified**: list what pixels must still confirm, and give the exact commands for the person to render and finish the check (`shoot.py … --axe`, light and `--dark`). Never call provisional scores verified, and never report the work as finished without saying it's unverified.
 
-## Report
+## Report (full work)
 
-Show the score history and the evidence:
+Start with the short summary (`SKILL.md` step 8): what changed, the final scores, what is still open or unverified. Then show the score history and the evidence:
 
 | Round | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Fixed this round |
 |---|---|---|---|---|---|---|---|---|---|---|---|

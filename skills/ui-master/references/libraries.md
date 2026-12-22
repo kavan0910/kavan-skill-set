@@ -1,5 +1,7 @@
 # Animation libraries: Lenis, GSAP, Vanta, React Bits
 
+> **The full 20-tool motion and 3D stack (Three.js, GSAP, Spline, Rive, Motion, React Three Fiber, Lenis, Lottie, WebGL, shaders, OGL, Theatre.js, React Bits, Aceternity UI, Magic UI, shadcn/ui, PixiJS, p5.js, Babylon.js, Anime.js) lives in the `web-motion-stack` skill: `~/.claude/skills/web-motion-stack/`. Load it with the Skill tool on every website with motion. This file keeps the quality-floor view of Lenis, GSAP, Vanta and React Bits; that skill picks the tool per job, gives tested recipes and a QA script.**
+
 Four free GitHub libraries cover most premium web motion. Pick by the job, not by the demo, and run every result through the quality floor in `SKILL.md`. A library effect that breaks a rule is still a tell.
 
 | Job | Use | Not for |
@@ -32,6 +34,7 @@ gsap.ticker.lagSmoothing(0);
 [greensock/GSAP](https://github.com/greensock/GSAP). Since Webflow's acquisition it is 100% free, including every former paid plugin, even for commercial use.
 - **Plugins worth knowing:** ScrollTrigger (scroll-linked timelines, pinning, scrub), SplitText (lines, words and characters, now with masking and screen-reader-safe output), Flip (animate layout changes), Observer (unified wheel, touch and pointer input), MorphSVG, MotionPath, Draggable. Register each with `gsap.registerPlugin(...)`.
 - **Version:** pin a current 3.x release (3.13 or later has the free plugins and the rewritten SplitText). Older pins in `techniques/` (`gsap@3.12.5`) work but lack those.
+- **Official GSAP skills (companion, load before writing GSAP):** `greensock/gsap-skills` (gsap-core, -timeline, -scrolltrigger, -plugins, -react, -frameworks, -performance, -utils) teach the current API, because models often write old GSAP that silently breaks. Install with `npx skills add greensock/gsap-skills`. For three.js, the companion is `cloudai-x/threejs-skills` (see `website-kit.md`).
 - **Presets:** `python3 scripts/search.py "<intent>" --domain gsap` returns tuned durations, eases and snippets from the database. Use it before writing tweens by hand.
 - **Rules:**
   - Animate transforms and opacity only (the floor).

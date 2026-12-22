@@ -57,7 +57,7 @@ Everything else is still. A pulsing dot on something that isn't live is a lie.
 
 ## 5. One entrance, then quiet
 
-On the first load of the main screen, one orchestrated entrance introduces the value moment: about 1–1.5s in total, the hero first, then supporting content in a 40–60ms stagger. Figures count, lines draw, the background texture fades up. After that the screen is still, and motion only answers people and real state. Never replay the entrance on every tab switch. Use a short cross-fade instead.
+(App surfaces. Websites build the full motion system in `motion-system.md`.) On the first load of the main screen, one orchestrated entrance introduces the value moment: about 1–1.5s in total, the hero first, then supporting content in a 40–60ms stagger. Figures count, lines draw, the background texture fades up. After that the screen is still, and motion only answers people and real state. Never replay the entrance on every tab switch. Use a short cross-fade instead.
 
 ## 6. Context awareness
 

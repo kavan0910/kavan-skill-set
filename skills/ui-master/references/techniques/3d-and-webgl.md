@@ -1,6 +1,8 @@
 # 3D & WebGL
 
-**Contents** (read only the section you need): 1. Real 3D model hero (Three.js + GLB) · 2. Animated shader backdrop (swirl + pointer chroma blob + fluted glass + grain)
+## Contents
+- 1. Real 3D model hero (Three.js + GLB)
+- 2. Animated shader backdrop (swirl + pointer chroma blob + fluted glass + grain)
 
 Real-time 3D models and shader backdrops. Both are **heavy**: use one per page, as the signature, and always ship a static fallback.
 

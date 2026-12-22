@@ -2,7 +2,7 @@
 
 Pick from this page; open the source file only for the items you pick, and then only their section. Each source file has the full recipe, values and code. Every pick must come from the product's world (the soul brief), never because it looks impressive.
 
-**Library picks table** (full tier, and any landing page): one row per catalog below → item picked (or "none", naming the items rejected and why) → where it goes → why it fits the soul.
+**Library picks table** (full work, `SKILL.md` § Size the work first): one row per item you use (catalogue → item → where it goes → why it fits the soul). Skip catalogues this job has no place for.
 
 ## 1. Textured backgrounds → `backgrounds.md` §2 (one per page or section; never behind dense app work)
 
@@ -33,7 +33,7 @@ Pick from this page; open the source file only for the items you pick, and then 
 
 Best when it encodes real data (contour lines = real terrain or tide, dot grid = real uptime).
 
-## 2. Hero openings → `hero-reveals.md` (landing pages: pick one; apps write "n/a: value-moment entrance")
+## 2. Hero openings → `hero-reveals.md` (landing pages and marketing heroes: pick one)
 
 | # | Opening | Says | Fits |
 |---|---|---|---|
@@ -98,5 +98,8 @@ Read only the top three it returns; adapt one as starting material or reject all
 | Hairline | one pointer-reactive line figure | dev tools, infra, hardware products |
 | Spline | designed interactive 3D scene | lazy-load, poster fallback |
 | Stageshow skill | faux product UI, bento grids, cursor demos | product shots on landing pages |
+| **web-motion-stack** skill | one tool per motion or 3D job (Three.js, GSAP, Lenis, Motion, OGL, Spline, Rive, Lottie and more), tested recipes, `qa.py` | required on any website with motion or 3D: load it before choosing an approach |
 
-Full tier: state used or not used (and why) for 21st.dev, Astryx and Hairline in one line each, so the decision is visible.
+Full work: give the status of 21st.dev, Astryx and Hairline in one short line of the report (for example "21st.dev: not connected; Astryx, Hairline: not needed").
+
+More effects: `signature-effects.md` above, `mengto-catalog.md` (~180) and threeui.com (3D sections). Video, demos and audio-synced motion: `motion-designer.md`.

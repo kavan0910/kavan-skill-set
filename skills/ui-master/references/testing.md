@@ -116,7 +116,7 @@ Targets on a mid-range phone profile: LCP under 2.5s, CLS under 0.1, INP under 2
   4. *An accessibility auditor:* can I use it by keyboard and screen reader, at 200% zoom, with motion off?
   5. *An award juror:* is there one memorable, well-executed idea that belongs to this product? Would someone screenshot it to show a friend?
 - Fix anything a juror would mark down, then re-check that part.
-- **Then score to ten** (`scoring.md`): the ten criteria from frames, the fresh-eye reviewer with a recommendation card per criterion, the review ledger with its protect check before every re-score, and the loop until every one is 10 (10 rounds at most). Any score drop needs a frame-backed cause. This is compulsory; the work isn't done before it.
+- **Then score to ten** (`scoring.md`): the ten criteria from frames, the fresh-eye reviewer with a recommendation card per criterion, the review ledger with its protect check before every re-score, and the loop until every one is 10 (10 rounds at most). Any score drop needs a frame-backed cause. Full work isn't done before it. A small edit skips the scoring (`SKILL.md` § Size the work first).
 
 ## 8. Regression (don't break the product)
 
@@ -126,7 +126,12 @@ Targets on a mid-range phone profile: LCP under 2.5s, CLS under 0.1, INP under 2
 
 ## Report format
 
+**Small edit:** a few lines, no template: what changed, what you checked and at which sizes, what you didn't check.
+
+**Full work:** the summary comes first, so the person can stop there. Leave out any line that has nothing in it.
+
 ```
+Summary:     <2–4 lines: what changed, final scores, what is still open or unverified>
 Soul:        <essence in one line> → how the design expresses it (2–3 points)
 Changed:     <per pass, short>
 Tested:      widths <list> · themes <list> · reduced motion <y/n> · keyboard <y/n> · states <list>
@@ -136,7 +141,7 @@ Found+fixed: <issues the testing caught and how they were fixed>
 Score:       <round-by-round table of the ten criteria from scoring.md, ending with the all-10 row or round 10, with evidence frames; who scored>
 Cards:       <final round's recommendation card per criterion: why, to reach 10, protect>
 Drops:       <every score that fell between rounds, with its cause: regression (fixed first) or late find; or "none">
-Library:     <catalog → item → where → why, one row per catalog; rejected items named with the reason>
+Library:     <catalog → item → where → why, one row per item used>
 Tools used:  search.py <domains> → <followed / deviated, why> · shoot.py --axe (light + --dark) → <findings> · axe on <n> pages → <findings>
 Not checked: <honest list>
 ```

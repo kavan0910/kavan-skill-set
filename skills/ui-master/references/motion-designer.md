@@ -1,6 +1,6 @@
-# Claude Motion Designer toolkit (always consulted)
+# Claude Motion Designer toolkit (video, demos and audio-synced motion)
 
-Source: https://novitckii.com/resources/claude-motion-designer/ (Artem Novitckii, 10 Dec 2026). Five open-source tools that make Claude a motion designer. Read this file on **every** UI task that has motion, a hero, an intro, a demo or a video. For each task write *used* (what, where) or *not used* (why) for each tool in the Library picks table. Nothing here is installed by default: check `ls ~/.claude/skills` first, and install only what the job needs.
+Source: https://novitckii.com/resources/claude-motion-designer/ (Artem Novitckii, 10 Dec 2026). Five open-source tools that make Claude a motion designer. Read this file when the job is a video, a product demo, an intro film, or motion synced to audio or speech; ordinary interface and website motion doesn't need it. Put the tools you use in the Library picks table. Nothing here is installed by default: check `ls ~/.claude/skills` first, and install only what the job needs.
 
 Needs: Claude Code; Node 22+ (cinetic, motionmaxxing); Bun 1.1+ (reanimate); ffmpeg 6+ (cinetic, motionmaxxing); Google Chrome (motionmaxxing); Python + pip (librosa, WhisperX).
 
